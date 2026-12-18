@@ -128,7 +128,7 @@ Use the project rubric if `AGENTS.md` defines one; otherwise:
   "priority": <n>,
   "verify": "<runnable PoC/tool command sequence>",
   "status": "FAIL",
-  "notes": "profile=solidity-audit; contract=skills/.harness/contracts/<AUDIT-NNN>.md"
+  "notes": "profile=solidity-audit; contract=docs/harness/contracts/<AUDIT-NNN>.md"
 }
 ```
 

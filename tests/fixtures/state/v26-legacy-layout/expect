@@ -1,0 +1,4 @@
+exit=0
+line=PASS  every PENDING_REVIEW feature has a contract file
+line=PASS  contract impact map: 1 [GROUNDED] path(s) verified
+line=PASS  RED: recorded and failed on an assertion

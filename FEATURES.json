@@ -18,40 +18,40 @@
       "name": "Publish gates, post-execute review, product-facing create-pull-request skill (v2.6)",
       "priority": 1,
       "verify": "[ \"$(ls rules/*.mdc | wc -l | tr -d ' ')\" = 9 ] && test -f rules/post-execute-review.mdc && test -f rules/pr-creation.mdc && test -f skills/create-pull-request/SKILL.md && grep -q 'create-pull-request' skills/sprint-contract/SKILL.md && grep -q 'pull_request_template' scripts/setup-harness-kit.sh && grep -q 'Kit v2.6' README.md && ./scripts/verify-harness.sh && python3 -m json.tool FEATURES.json >/dev/null",
-      "status": "PENDING_REVIEW",
-      "notes": "Nine rules; create-pull-request skill; sprint contract no longer requires contract paste in PR body; setup installs .github/pull_request_template.md when missing."
+      "status": "PASS",
+      "notes": "PASS recorded 2026-12-18 on David's decision ('Proceed'); work is on master at 0b2c0b7. Nine rules; create-pull-request skill; sprint contract no longer requires contract paste in PR body; setup installs .github/pull_request_template.md when missing."
     },
     {
       "id": "KIT-ADOPT-001",
       "name": "Local contracts, consumer-aware gate, human-read PR review, human commit authorship",
       "priority": 1,
       "verify": "test -z \"$(git ls-files skills/.harness)\" && git check-ignore -q skills/.harness/contracts && grep -q '2.5.0' scripts/build-bootstrap.sh && grep -q 'Kit version 2.5.0' BOOTSTRAP.md && grep -q '.cursor/rules' scripts/verify-harness.sh && grep -q 'Commit authorship' rules/no-stage-harness-files.mdc && grep -q 'PR body (required)' skills/sprint-contract/templates/SPRINT_CONTRACT.md && ! grep -qi 'cursor\\|co-authored-by' .github/workflows/harness.yml && [ \"$(ls rules/*.mdc | wc -l | tr -d ' ')\" = 6 ] && ./scripts/build-bootstrap.sh >/dev/null && python3 -m json.tool FEATURES.json >/dev/null && ./scripts/verify-harness.sh",
-      "status": "PENDING_REVIEW",
-      "notes": "Contract: skills/.harness/contracts/KIT-ADOPT-001.md (local, not tracked \u2014 it is in the PR body). EXECUTE+VERIFY 2026-08-29 on feat/kit-adopt-001-local-contracts; gate 10/10, 0 skipped; awaiting human PASS"
+      "status": "PASS",
+      "notes": "PASS recorded 2026-12-18 on David's decision ('Proceed'); work is on master at 0b2c0b7. Contract: skills/.harness/contracts/KIT-ADOPT-001.md (local, not tracked \u2014 it is in the PR body). EXECUTE+VERIFY 2026-08-29 on feat/kit-adopt-001-local-contracts; gate 10/10, 0 skipped; awaiting human PASS"
     },
     {
       "id": "KIT-GATES-002",
       "name": "Gate reads structure not prose: impact-map parse replaces the path heuristic; STATE inbox drift check",
       "priority": 2,
       "verify": "! grep -q '[*].md|[*].sh' scripts/verify-harness.sh && grep -qi inbox scripts/verify-harness.sh && ./scripts/verify-harness.sh && grep -q '2.4.0' BOOTSTRAP.md && python3 -m json.tool FEATURES.json >/dev/null",
-      "status": "PENDING_REVIEW",
-      "notes": "Contract: skills/.harness/contracts/KIT-GATES-002.md; profile: ops-docs; EXECUTE+VERIFY green 2026-08-28 on feat/kit-gates-002-tighten-gate; 4 declared deviations incl. Q2 corrected by the gate itself"
+      "status": "PASS",
+      "notes": "PASS recorded 2026-12-18 on David's decision ('Proceed'); work is on master at 0b2c0b7. Contract: skills/.harness/contracts/KIT-GATES-002.md; profile: ops-docs; EXECUTE+VERIFY green 2026-08-28 on feat/kit-gates-002-tighten-gate; 4 declared deviations incl. Q2 corrected by the gate itself"
     },
     {
       "id": "KIT-GATES-001",
       "name": "Deterministic gates: RED/BASELINE/GREEN artifacts, verify-harness.sh, CI re-running VERIFY",
       "priority": 1,
       "verify": "test -x scripts/verify-harness.sh && ./scripts/verify-harness.sh && test -f .github/workflows/harness.yml && ! grep -q 'Expected RED output' skills/sprint-contract/templates/SPRINT_CONTRACT.md && grep -q '2.3.0' BOOTSTRAP.md && ./scripts/build-bootstrap.sh >/dev/null && python3 -m json.tool FEATURES.json >/dev/null",
-      "status": "PENDING_REVIEW",
-      "notes": "Contract: skills/.harness/contracts/KIT-GATES-001.md; profile: ops-docs; EXECUTE+VERIFY green 2026-08-28 on feat/kit-gates-001-deterministic-gates; contracts now tracked; awaiting human PASS"
+      "status": "PASS",
+      "notes": "PASS recorded 2026-12-18 on David's decision ('Proceed'); work is on master at 0b2c0b7. Contract: skills/.harness/contracts/KIT-GATES-001.md; profile: ops-docs; EXECUTE+VERIFY green 2026-08-28 on feat/kit-gates-001-deterministic-gates; contracts now tracked; awaiting human PASS"
     },
     {
       "id": "KIT-RULES-001",
       "name": "rules/ directory as .mdc with AGENTS.md assembly, plus ERD routing before contract drafting",
       "priority": 1,
       "verify": "test $(ls rules/*.mdc | wc -l) -eq 6 && test -f rules/README.md && grep -q 'harness-kit:rules:start' scripts/setup-harness-kit.sh && grep -q 'BOOT \u2192 ERD?' skills/harness-onboard/templates/AGENT_PROCESS.md && grep -q '2.2.0' BOOTSTRAP.md && ./scripts/build-bootstrap.sh >/dev/null && python3 -m json.tool FEATURES.json >/dev/null",
-      "status": "PENDING_REVIEW",
-      "notes": "Contract: skills/.harness/contracts/KIT-RULES-001.md; profile: ops-docs; EXECUTE+VERIFY green 2026-08-28 on feat/kit-rules-001-rules-and-erd-routing; 4 declared deviations; awaiting human PASS"
+      "status": "PASS",
+      "notes": "PASS recorded 2026-12-18 on David's decision ('Proceed'); work is on master at 0b2c0b7. Contract: skills/.harness/contracts/KIT-RULES-001.md; profile: ops-docs; EXECUTE+VERIFY green 2026-08-28 on feat/kit-rules-001-rules-and-erd-routing; 4 declared deviations; awaiting human PASS"
     },
     {
       "id": "KIT-ERD-001",
@@ -228,6 +228,86 @@
       "verify": "README has a concise Adoption concepts section; the legacy adoption doc is deleted; live references redirect to SETUP.md or README Adoption concepts; post-deletion grep shows only allowed historical audit strings; root FEATURES.json valid",
       "status": "PASS",
       "notes": "Superseded by KIT-SINGLE-LLM-001. Marked PASS under KIT-V13-001 cleanup."
+    },
+    {
+      "id": "KIT-WORKFLOW-003A1a",
+      "name": "Gate under characterization tests; committed docs/harness state with legacy fallback",
+      "priority": 1,
+      "verify": "bash tests/run.sh && ./scripts/verify-harness.sh",
+      "status": "PENDING_REVIEW",
+      "notes": "From ERD-KIT-027 slice 1a. PENDING_REVIEW 2026-12-18 by the executor: 36/36 fixtures, strict gate green with 0 skipped. Evidence: docs/harness/evidence/KIT-WORKFLOW-003A1a.md"
+    },
+    {
+      "id": "KIT-WORKFLOW-003A1b",
+      "name": "Intake in ERD S0, CON-n rules, criteria block, amendments, check 14",
+      "priority": 2,
+      "verify": "bash tests/run.sh trace",
+      "status": "FAIL",
+      "notes": "From ERD-KIT-027 slice 1b"
+    },
+    {
+      "id": "KIT-WORKFLOW-003A1c",
+      "name": "EVIDENCE.md and checks 15-17; PASS evidence fields",
+      "priority": 4,
+      "verify": "bash tests/run.sh evidence",
+      "status": "FAIL",
+      "notes": "From ERD-KIT-027 slice 1c"
+    },
+    {
+      "id": "KIT-TEST-001",
+      "name": "Test-plan skill and checks 11-13",
+      "priority": 3,
+      "verify": "bash tests/run.sh testplan",
+      "status": "FAIL",
+      "notes": "From ERD-KIT-027 slice 2"
+    },
+    {
+      "id": "KIT-WORKFLOW-003A2",
+      "name": "Proof controls: prove-fix, changed tests, additive API, claims, manifest, threat model, findings, agent log",
+      "priority": 5,
+      "verify": "bash tests/run.sh proof",
+      "status": "FAIL",
+      "notes": "From ERD-KIT-027 slice 3; v2.7-rc after this"
+    },
+    {
+      "id": "KIT-WORKFLOW-003B",
+      "name": "Independent review record and bypass rule",
+      "priority": 6,
+      "verify": "bash tests/run.sh review",
+      "status": "FAIL",
+      "notes": "From ERD-KIT-027 slice 4"
+    },
+    {
+      "id": "KIT-WORKFLOW-003C",
+      "name": "publish-verify.sh",
+      "priority": 7,
+      "verify": "bash tests/run.sh publish",
+      "status": "FAIL",
+      "notes": "From ERD-KIT-027 slice 5"
+    },
+    {
+      "id": "KIT-WORKFLOW-003D",
+      "name": "Daily review with fingerprint dedupe",
+      "priority": 8,
+      "verify": "bash tests/run.sh daily-review",
+      "status": "FAIL",
+      "notes": "From ERD-KIT-027 slice 6"
+    },
+    {
+      "id": "KIT-ONBOARD-027",
+      "name": "Brownfield ONBOARD O1-O6: learn repo conventions into an as-is ERD; precedence over kit defaults",
+      "priority": 9,
+      "verify": "bash tests/run.sh onboard",
+      "status": "FAIL",
+      "notes": "From ERD-KIT-027 slice 7; v2.7-rc after this"
+    },
+    {
+      "id": "KIT-RELEASE-027",
+      "name": "v2.7 end-to-end dry run and release",
+      "priority": 10,
+      "verify": "bash tests/run.sh e2e",
+      "status": "FAIL",
+      "notes": "From ERD-KIT-027 slice 7; tag is human"
     }
   ]
 }

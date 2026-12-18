@@ -1,0 +1,1 @@
+mkrepo; contract skills/.harness/contracts FX-001 "| \`src/a.ts\` | new | new |"; echo "Background: see README.md" >> skills/.harness/contracts/FX-001.md; state skills/.harness skills/.harness/contracts/FX-001.md; git checkout -q -b feat/x; echo more >> README.md; git commit -qam r

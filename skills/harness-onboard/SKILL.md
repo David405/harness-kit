@@ -29,10 +29,12 @@ Ordinary feature work — that starts at `sprint-contract`.
 2. **Scaffold, preserving what exists.** `AGENTS.md` is filled from `templates/AGENTS.md` with the
    process from `templates/AGENT_PROCESS.md` embedded — **never overwrite** a filled `AGENTS.md`;
    scaffold only what is missing.
-3. **Seed** `FEATURES.json` and `skills/.harness/STATE.md` from their templates if absent.
+3. **Seed** `FEATURES.json` and `docs/harness/STATE.md` from their templates if absent.
+   If the repo already keeps state in `skills/.harness/`, leave it there and say how to move it.
 4. **README safety.** If the root `README.md` holds real project setup, move it to a project setup
    doc and link it before writing the slim pointer. Never destroy project content.
-5. **Gitignore** `skills/.harness/` so contracts and state stay local working files.
+5. **Commit state, ignore scratch.** `docs/harness/` (contracts, evidence, reviews, `STATE.md`) is
+   committed so CI can check it; gitignore only `skills/.harness/` for local scratch.
 6. **Verify:** `AGENTS.md` names the stack, the default branch and real verify commands;
    `FEATURES.json` parses; the skill symlinks resolve.
 

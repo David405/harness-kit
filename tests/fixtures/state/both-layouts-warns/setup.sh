@@ -1,0 +1,1 @@
+mkrepo; contract docs/harness/contracts FX-001 "| \`README.md\` | edit | [GROUNDED] |"; state docs/harness docs/harness/contracts/FX-001.md; mkdir -p skills/.harness; echo x > skills/.harness/STATE.md; git checkout -q -b feat/x

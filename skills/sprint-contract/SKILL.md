@@ -40,7 +40,8 @@ A Solidity security review → `solidity-audit`. A periodic quality audit → `c
 
 ## Opening the PR
 
-Contracts stay **local** (`skills/.harness/` is gitignored). When the human asks to publish, use
+Contracts are **committed** under `docs/harness/contracts/` with the change they govern, so CI checks
+them. Their IDs still stay out of the PR body. When the human asks to publish, use
 the **`create-pull-request`** skill — a detailed, product-facing PR body only.
 
 Do **not** paste this contract, feature ledger IDs, harness-review output, or contract HTML markers

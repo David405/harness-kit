@@ -17,8 +17,8 @@ Focus on correctness over style. Challenge assumptions. Review the change like t
 
 Before deep code review, locate and read the relevant contract:
 
-0. **Locate the contract** — local path (`skills/.harness/contracts/<ID>.md` or as `AGENTS.md` declares).
-   It is **not** in the PR diff. Read it from disk; flag tool attribution in PR title, body, or commits.
+0. **Locate the contract** — committed at `docs/harness/contracts/<ID>.md` (in the PR diff), or the
+   legacy local path `docs/harness/contracts/<ID>.md` for repos not yet moved. Read it from disk; flag tool attribution in PR title, body, or commits.
 1. **Identify contract** — from branch name, commit messages, session context, or `FEATURES.json`
    (`PENDING_REVIEW` entry). Use `AUDIT_CONTRACT` for `solidity-audit`.
 2. **Work-type profile** — note which profile was declared; apply only the gates that apply.

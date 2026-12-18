@@ -2,20 +2,45 @@ name: harness
 
 # Deliberately narrow. CI checks what lives in the repo; it does not read anything
 # authored in a pull request body, and it does not execute a contract's VERIFY
-# block. Contracts are local working state, and the review gate is a person
-# reading the PR — not a machine reading the repo.
+# block. Since v2.7 harness state is committed under docs/harness/, so the
+# contract checks (grounded paths, scope containment, RED) run here too.
+
+permissions:
+  contents: read
 
 on:
   pull_request:
   workflow_dispatch:
 
 jobs:
+  fixtures-macos:
+    # macOS /bin/sh is bash 3.2; Linux sh is dash. The gate must work on both:
+    # a here-document with backticks inside $( ) broke bash 3.2 and Linux CI never saw it.
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Gate fixtures on macOS sh
+        run: |
+          sh --version | head -1 || true
+          bash tests/run.sh
+          if FIXTURES_DIR=tests/selftest bash tests/run.sh >/dev/null; then
+            echo "runner self-test: a wrong expectation was not caught" >&2; exit 1
+          fi
+
   verify:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0          # scope containment needs the merge base
+
+      - name: Gate fixtures (every check has a passing and a failing case)
+        run: |
+          bash tests/run.sh
+          # the runner must catch a wrong expectation, or a green run means nothing
+          if FIXTURES_DIR=tests/selftest bash tests/run.sh >/dev/null; then
+            echo "runner self-test: a wrong expectation was not caught" >&2; exit 1
+          fi
 
       - name: Harness discipline
         run: |
@@ -27,11 +52,9 @@ jobs:
         run: |
           cat <<'NOTE'
           Not covered by CI, by design:
-            - contract impact map, scope containment, RED artifact
-              (contracts are local; the agent runs these before staging)
-            - the contract's own VERIFY block
-            - harness-review output (reported in chat, not in the PR body)
+            - the contract's own VERIFY block (CI never executes commands taken from a contract)
+            - contract checks for repos still on legacy local state (skills/.harness/): those skip
 
-          The reviewer reads the contract locally and the PR diff on GitHub. A green run here is not
-          a statement that the contract was honoured.
+          A green run here says the discipline checks passed. It is not a review: the reviewer
+          still reads the contract, its evidence and the diff.
           NOTE

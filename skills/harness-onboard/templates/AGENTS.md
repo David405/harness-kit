@@ -1,7 +1,7 @@
 # AGENTS.md — <PROJECT NAME>
 
 > Canonical context for any AI agent working in this repo. **Read at the start of every session.**
-> Also read `FEATURES.json`, `skills/.harness/STATE.md`, and the active sprint or audit contract.
+> Also read `FEATURES.json`, `docs/harness/STATE.md`, and the active sprint or audit contract.
 > Humans use `<PROJECT_SETUP>.md` (e.g. `DEVELOPMENT.md`, `BACKEND.md`) for local setup — not this file.
 > Open standard: read natively by most coding agents. Keep accurate; keep under ~400 lines.
 > (Optional tool pointer files — `CLAUDE.md`, `.cursor/rules` — may symlink here; do not duplicate content.)
@@ -58,7 +58,7 @@ src/           # <or crates/, contracts/, …>
 - **Test command:** <must pass before merge — stack-specific>
 - **Lint / typecheck / clippy / fmt:** <as applicable>
 - **Commits:** <convention, e.g. conventional commits>
-- **Sprint contracts:** `skills/.harness/contracts/<feature-id>.md` (or `.harness/contracts/` if this repo already uses it)
+- **Sprint contracts:** `docs/harness/contracts/<feature-id>.md`, committed (legacy repos: `docs/harness/contracts/`)
 - **Audit contracts:** the `solidity-audit` skill → contracts path
 - **Work-type profiles:** `service` | `http-api` | `solidity-build` | `solidity-audit` | `ops-docs` | `code-audit` | `product-erd`
 - **Always-on rules:** linked into the editor's rules directory and assembled into this file below;
@@ -135,7 +135,7 @@ Audit → `AUDIT_CONTRACT`. Optional Research does not create a second approved 
 #### 1. BOOT
 
 1. Confirm cwd + git branch
-2. Read `git log` (~10), `FEATURES.json`, `skills/.harness/STATE.md`
+2. Read `git log` (~10), `FEATURES.json`, `docs/harness/STATE.md`
 3. Highest-priority `FAIL`
 4. Baseline: declared test/lint commands when practical
 5. Re-read this file

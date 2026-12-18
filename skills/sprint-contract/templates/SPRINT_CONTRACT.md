@@ -24,7 +24,8 @@ Pick **one**:
 
 ## Pull request (when human asks to publish)
 
-Contracts stay **local** — not in git. When opening a PR, use the **`create-pull-request`** skill.
+This contract is **committed** at `docs/harness/contracts/<ID>.md` with the change, so CI can check it.
+When opening a PR, use the **`create-pull-request`** skill.
 Write a detailed, product-facing description (Summary, Problem, Solution, behaviour table, files,
 risk, test plan).
 

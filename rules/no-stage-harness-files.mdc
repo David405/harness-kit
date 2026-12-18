@@ -6,11 +6,14 @@ globs: ""
 
 # Staging policy
 
-## Never stage
+## Committed state vs scratch
 
-Harness working state: the contracts directory, local session state, the feature ledger when it is used
-as working memory, and local notes. Keep them local unless the human explicitly asks to commit a
-specific one.
+**Stage with the change it documents:** the contract, its evidence and its review record under
+`docs/harness/`, and `docs/harness/STATE.md`. They are part of the record a reviewer and CI check.
+
+**Never stage:** local scratch: `skills/.harness/` (drafts, session notes, temp files), editor or tool
+working files, and anything holding a secret. A repo still on the legacy layout (contracts in
+`skills/.harness/`) keeps them local until it moves them to `docs/harness/` in its own change.
 
 ## Stage after execute
 
@@ -43,4 +46,5 @@ The commit records what changed and why. What typed it is not part of the record
 Say briefly what was staged and what was left unstaged. Do not commit, push, or open a pull request
 unless the human explicitly requests that step.
 
-When staging a feature branch, exclude harness paths even when they appear beside real changes.
+When staging a feature branch, exclude local scratch (`skills/.harness/`) even when it appears beside
+real changes.

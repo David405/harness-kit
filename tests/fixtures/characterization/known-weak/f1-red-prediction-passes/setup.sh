@@ -1,0 +1,1 @@
+mkrepo; mkdir -p skills/.harness/contracts; printf "### RED (recorded before EXECUTE)\nExpected: the test should fail once written\n" > skills/.harness/contracts/FX-001.md; state skills/.harness skills/.harness/contracts/FX-001.md; git checkout -q -b feat/x
