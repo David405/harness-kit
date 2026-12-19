@@ -1,0 +1,5 @@
+# Harness state the agent must not approve for itself (KIT-WORKFLOW-003A1a, D1-R).
+# A change to a contract or ERD needs the owner's review. GitHub enforces this only when
+# branch protection has "Require review from Code Owners" turned on (a human setting).
+/docs/harness/contracts/ @David405
+/docs/harness/erd/ @David405

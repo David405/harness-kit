@@ -36,10 +36,13 @@ It checks ledger integrity, that skills and rules will load, that every `[GROUND
 the diff is contained by the impact map, and that RED was recorded and failed on an assertion.
 **CI runs it again** — a local green is not evidence.
 
-Contracts are local (`skills/.harness/` is gitignored), so the checks that need one — impact-map
-containment, RED evidence, `STATE.md` agreement — **skip in CI with a stated reason** rather than
-passing silently. Those are the human reviewer's, reading the contract locally and the PR diff on GitHub. CI never
-executes anything it read from a PR.
+Harness state is committed under `docs/harness/` (contracts, evidence, reviews, `STATE.md`), so CI
+runs the contract checks too: grounded paths, impact-map containment, RED evidence. Repos still on the
+legacy local layout (`skills/.harness/`) keep working; there those checks **skip in CI with a stated
+reason** rather than passing silently. CI never executes anything it read from a PR.
+
+The gate itself is tested: every check has a passing and a failing fixture under `tests/fixtures/`,
+and `bash tests/run.sh` runs them (CI does too).
 
 > Gate it if a command can enforce it, skill it if it is procedural, rule it only if it holds everywhere.
 
@@ -74,7 +77,9 @@ Each skill bundles its forms in `skills/<name>/templates/`.
 
 - **`AGENTS.md`** (in the consumer repo) — the single agent entrypoint; tool-agnostic, read natively.
 - **`FEATURES.json`** — the ledger. `FAIL` → `PENDING_REVIEW` → `PASS`; every `verify` is a runnable command.
-- **`skills/.harness/`** — working state: contracts and `STATE.md`. Gitignored, local to the repo.
+- **`docs/harness/`** — committed state: contracts, evidence, reviews and `STATE.md`. Reviewable, and
+  checked in CI. **`skills/.harness/`** is local scratch only (gitignored); older repos that still keep
+  contracts there are read as a fallback.
 - **Work-type profiles** — `service` · `http-api` · `solidity-build` · `solidity-audit` · `ops-docs` · `code-audit` · `product-erd`.
   The profile decides which quality gates are in force and which are N/A.
 

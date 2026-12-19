@@ -148,9 +148,27 @@ if [ -f AGENTS.md ] && [ -d "$kit/rules" ]; then
   echo "harness-kit: assembled rules into AGENTS.md"
 fi
 
-# --- gitignore the working directory -----------------------------------------
+# --- harness state ------------------------------------------------------------
+# v2.7: contracts, evidence, reviews and STATE.md are committed under docs/harness/
+# so CI can check them. Only scratch stays local (skills/.harness/, gitignored).
+# A repo that already keeps state in skills/.harness/ is left alone: creating
+# docs/harness/ there would make the gate read an empty folder instead.
+if [ -d skills/.harness/contracts ] || [ -f skills/.harness/STATE.md ]; then
+  if [ ! -d docs/harness ]; then
+    echo "harness-kit: state is in skills/.harness/ (legacy, local). To commit it, move it to"
+    echo "  docs/harness/ (contracts/, STATE.md) in its own change; the gate reads docs/harness/ first."
+  fi
+else
+  mkdir -p docs/harness/contracts docs/harness/evidence docs/harness/reviews
+  for d in contracts evidence reviews; do
+    [ -n "$(ls -A "docs/harness/$d" 2>/dev/null)" ] || : > "docs/harness/$d/.gitkeep"
+  done
+  echo "harness-kit: harness state lives in docs/harness/ (committed)"
+fi
+
+# --- gitignore local scratch ---------------------------------------------------
 if [ -f .gitignore ] && ! grep -qx 'skills/.harness/' .gitignore; then
-  printf '\n# harness working state — contracts, local templates, session state\nskills/.harness/\n' >> .gitignore
+  printf '\n# harness scratch — drafts and session notes; committed state is docs/harness/\nskills/.harness/\n' >> .gitignore
 fi
 
 # --- optional: GitHub PR template from create-pull-request skill ---------------

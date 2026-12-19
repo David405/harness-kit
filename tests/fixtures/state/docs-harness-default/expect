@@ -1,0 +1,3 @@
+exit=1
+line=state: docs/harness
+line=FAIL  contract impact map: paths do not exist: src/nope.ts

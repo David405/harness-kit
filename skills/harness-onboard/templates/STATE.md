@@ -1,7 +1,7 @@
 # HARNESS STATE — <PROJECT>
 
 > Working memory between agent sessions. Distinct from `FEATURES.json` (feature status).
-> Lives at `skills/.harness/STATE.md` (gitignored). The agent forgets; this file does not.
+> Lives at `docs/harness/STATE.md` (committed). The agent forgets; this file does not.
 
 ## Last run
 
@@ -10,7 +10,7 @@
 ## Current contract
 
 - **Feature ID:** <AREA-NNN or AUDIT-NNN or "none">
-- **Path:** `skills/.harness/contracts/<feature-id>.md`
+- **Path:** `docs/harness/contracts/<feature-id>.md`
 - **Profile:** <service | http-api | solidity-build | solidity-audit | ops-docs | none>
 - **Status:** <draft / awaiting human approval / approved / implementing / verify / PENDING_REVIEW>
 

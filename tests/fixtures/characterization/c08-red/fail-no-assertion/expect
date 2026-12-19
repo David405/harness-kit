@@ -1,0 +1,2 @@
+exit=1
+line=FAIL  RED: recorded but no assertion-shaped failure

@@ -1,0 +1,1 @@
+mkrepo; contract skills/.harness/contracts FX-001 "| \`src/**\` | new | new |"; state skills/.harness skills/.harness/contracts/FX-001.md; git checkout -q -b feat/x; mkdir -p src/a; echo x > src/a/b.ts; git add src && git commit -q -m a

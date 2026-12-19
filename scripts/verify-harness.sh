@@ -9,6 +9,9 @@
 #   ./verify-harness.sh --contract <id> # check a specific contract
 #   ./verify-harness.sh --base <ref>    # diff base for scope containment (default: origin/HEAD)
 #
+# Harness state (contracts, STATE.md) is read from the first of:
+#   $HARNESS_DIR · docs/harness (committed, v2.7 default) · skills/.harness · .harness (legacy)
+#
 # CI and any editor hook invoke THIS script. Never reimplement a check elsewhere.
 set -u
 
@@ -32,17 +35,39 @@ skip() {
   else printf '  SKIP  %s\n' "$1"; skips=$((skips + 1)); fi
 }
 
-CONTRACTS_DIR=skills/.harness/contracts
-[ -d "$CONTRACTS_DIR" ] || CONTRACTS_DIR=.harness/contracts
-STATE=skills/.harness/STATE.md
-[ -f "$STATE" ] || STATE=.harness/STATE.md
+# State resolution. Committed state (docs/harness) lets CI run the contract checks
+# instead of skipping them; the legacy local paths keep v2.6 consumers working.
+legacy_note=""
+if [ -n "${HARNESS_DIR:-}" ]; then
+  HDIR=$HARNESS_DIR
+elif [ -d docs/harness ]; then
+  HDIR=docs/harness
+  [ -d skills/.harness ] && legacy_note="legacy state in skills/.harness is ignored (docs/harness wins)"
+else
+  HDIR=""
+fi
+if [ -n "$HDIR" ]; then
+  CONTRACTS_DIR=$HDIR/contracts
+  STATE=$HDIR/STATE.md
+else
+  CONTRACTS_DIR=skills/.harness/contracts
+  [ -d "$CONTRACTS_DIR" ] || CONTRACTS_DIR=.harness/contracts
+  STATE=skills/.harness/STATE.md
+  [ -f "$STATE" ] || STATE=.harness/STATE.md
+fi
 
 echo "harness verify"
+if [ -n "$HDIR" ]; then echo "  state: $HDIR"
+elif [ -d skills/.harness ]; then echo "  state: skills/.harness (legacy, local)"
+elif [ -d .harness ]; then echo "  state: .harness (legacy, local)"
+else echo "  state: none (looked in docs/harness, skills/.harness, .harness)"; fi
+[ -n "$legacy_note" ] && echo "  note: $legacy_note"
 
 # --- 1. ledger integrity ------------------------------------------------------
 if [ -f FEATURES.json ]; then
   if python3 -m json.tool FEATURES.json >/dev/null 2>&1; then
-    bad=$(python3 - <<'PY'
+    # Python runs from a function: a here-document inside $( ) breaks bash 3.2 (macOS sh) when it holds backticks.
+    _py1() { python3 - <<'PY'
 import json
 d = json.load(open("FEATURES.json"))
 legend = set(d.get("legend", {}).get("status") or ["FAIL", "PENDING_REVIEW", "PASS"])
@@ -58,7 +83,8 @@ for f in d.get("features", []):
         out.append("%s: verify does not look like a command" % fid)
 print("\n".join(out))
 PY
-)
+    }
+    bad=$(_py1)
     if [ -z "$bad" ]; then pass "FEATURES.json: parses, statuses legal, verify fields runnable"
     else printf '%s\n' "$bad" | while IFS= read -r l; do [ -n "$l" ] && printf '        %s\n' "$l"; done
          fail "FEATURES.json: invalid entries (above)"; fi
@@ -71,7 +97,8 @@ fi
 
 # --- 2. every PENDING_REVIEW has a contract ----------------------------------
 if [ -f FEATURES.json ] && [ -d "$CONTRACTS_DIR" ]; then
-  missing=$(python3 - "$CONTRACTS_DIR" <<'PY'
+  # Python runs from a function: a here-document inside $( ) breaks bash 3.2 (macOS sh) when it holds backticks.
+  _py2() { python3 - "$@" <<'PY'
 import json, os, sys
 d = json.load(open("FEATURES.json"))
 out = [f["id"] for f in d.get("features", [])
@@ -79,7 +106,8 @@ out = [f["id"] for f in d.get("features", [])
        and not os.path.exists(os.path.join(sys.argv[1], f["id"] + ".md"))]
 print(" ".join(out))
 PY
-)
+  }
+  missing=$(_py2 "$CONTRACTS_DIR")
   if [ -z "$missing" ]; then pass "every PENDING_REVIEW feature has a contract file"
   else fail "PENDING_REVIEW without a contract: $missing"; fi
 else
@@ -141,7 +169,8 @@ fi
 # cell only. Scanning for [GROUNDED] anywhere also picks up Context and Decisions
 # tables, and guessing which backticked token is a path misfires both ways.
 if [ -n "$contract_file" ] && [ -f "$contract_file" ]; then
-  result=$(python3 - "$contract_file" <<'PYEOF'
+  # Python runs from a function: a here-document inside $( ) breaks bash 3.2 (macOS sh) when it holds backticks.
+  _py3() { python3 - "$@" <<'PYEOF'
 import re, sys, glob, os
 
 text = open(sys.argv[1], encoding="utf-8").read().splitlines()
@@ -192,14 +221,15 @@ elif missing:
 else:
     print("OK %d [GROUNDED] path(s) verified" % len(rows))
 PYEOF
-)
+  }
+  result=$(_py3 "$contract_file")
   case "$result" in
     OK*)   pass "contract impact map: ${result#OK }" ;;
     SKIP*) skip "contract impact map (${result#SKIP })" ;;
     *)     fail "contract impact map: ${result#FAIL }" ;;
   esac
 else
-  skip "contract impact map (contract is local — run this before pushing; a human reviews the output)"
+  skip "contract impact map (no active contract: name it in STATE.md or pass --contract)"
 fi
 
 # --- 7. diff is contained by the impact map ----------------------------------
@@ -208,8 +238,33 @@ if [ -n "$contract_file" ] && [ -f "$contract_file" ] && git rev-parse --git-dir
   [ -n "$base" ] || base=$(git rev-parse --abbrev-ref origin/HEAD 2>/dev/null || echo origin/master)
   if git rev-parse --verify -q "$base" >/dev/null; then
     undeclared=""
+    # Glob rows in the impact map (e.g. `tests/fixtures/**`) declare every file they match,
+    # the same way check 6 already reads them.
+    # Plain single-quoted python (no here-document inside $( ): bash 3.2, which is
+    # macOS's sh, misparses that and runs the wrong branch).
+    # shellcheck disable=SC2016  # the backticks are a Python regex, not expansion
+    globs=$(python3 -c 'import re, sys
+inside = False
+for line in open(sys.argv[1], encoding="utf-8").read().splitlines():
+    if re.match(r"^##+\s+Impact map", line, re.I):
+        inside = True
+        continue
+    if inside and re.match(r"^##+\s+", line):
+        break
+    if inside and line.lstrip().startswith("|"):
+        cell = line.strip().strip("|").split("|")[0]
+        m = re.search(r"`([^`]+)`", cell)
+        if m and "*" in m.group(1):
+            print(m.group(1).strip())' "$contract_file")
     for f in $(git diff --name-only "$base"...HEAD 2>/dev/null); do
-      grep -qF "$f" "$contract_file" || undeclared="$undeclared $f"
+      grep -qF "$f" "$contract_file" && continue
+      if [ -n "$globs" ] && printf '%s\n' "$globs" | python3 -c '
+import sys, fnmatch
+f = sys.argv[1]
+sys.exit(0 if any(fnmatch.fnmatchcase(f, g.strip()) for g in sys.stdin if g.strip()) else 1)' "$f"; then
+        continue
+      fi
+      undeclared="$undeclared $f"
     done
     if [ -z "$undeclared" ]; then pass "diff is contained by the contract impact map"
     else fail "changed but not declared in the contract:$undeclared"; fi
@@ -217,7 +272,7 @@ if [ -n "$contract_file" ] && [ -f "$contract_file" ] && git rev-parse --git-dir
     skip "scope containment (base $base unresolvable)"
   fi
 else
-  skip "scope containment (contract is local — run before pushing)"
+  skip "scope containment (no active contract: name it in STATE.md or pass --contract)"
 fi
 
 # --- 8. RED was recorded, and failed for the right reason --------------------
@@ -234,13 +289,14 @@ if [ -n "$contract_file" ] && [ -f "$contract_file" ]; then
     skip "RED artifact (contract predates the recording format)"
   fi
 else
-  skip "RED artifact (contract is local — run before pushing)"
+  skip "RED artifact (no active contract: name it in STATE.md or pass --contract)"
 fi
 
 # --- 10. STATE inbox does not reference finished work ------------------------
 # FEATURES.json rot is checked above; STATE.md rots the same way and nothing saw it.
 if [ -f "$STATE" ] && [ -f FEATURES.json ]; then
-  result=$(python3 - "$STATE" <<'PYEOF'
+  # Python runs from a function: a here-document inside $( ) breaks bash 3.2 (macOS sh) when it holds backticks.
+  _py4() { python3 - "$@" <<'PYEOF'
 import json, re, sys
 
 text = open(sys.argv[1], encoding="utf-8").read().splitlines()
@@ -276,7 +332,8 @@ if done:
 else:
     print("OK inbox references only open work")
 PYEOF
-)
+  }
+  result=$(_py4 "$STATE")
   case "$result" in
     OK*)   pass "STATE inbox: ${result#OK }" ;;
     SKIP*) skip "STATE inbox (${result#SKIP })" ;;

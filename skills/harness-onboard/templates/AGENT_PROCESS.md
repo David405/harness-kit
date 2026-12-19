@@ -1,7 +1,7 @@
 ## Agent process
 
 > **Agent process (merged into AGENTS.md)** — never generate a separate `HARNESS.md`.
-> Agents read **`AGENTS.md` only** each session (plus `FEATURES.json`, `skills/.harness/STATE.md`,
+> Agents read **`AGENTS.md` only** each session (plus `FEATURES.json`, `docs/harness/STATE.md`,
 > and the active sprint or audit contract).
 >
 > **Universal spine:** the same loop works for TypeScript, Rust, Go, Solidity build, and Solidity
@@ -30,7 +30,7 @@ the enforceable form. See the kit's `rules/README.md` for the ownership tiers an
    paths, existing patterns, current progress — not abstract instructions.
 
 2. **Contract before code.** Every non-trivial task starts with a Sprint Contract at
-   `skills/.harness/contracts/<feature-id>.md` (or `AUDIT_CONTRACT` for solidity-audit).
+   `docs/harness/contracts/<feature-id>.md` (or `AUDIT_CONTRACT` for solidity-audit).
    Repos that already use `.harness/contracts/` may keep that path if `AGENTS.md` says so.
    The human approves before any test or production code. No exceptions.
 
@@ -119,7 +119,7 @@ BOOT → ERD? → RESEARCH? → CONTRACT → [HUMAN APPROVES + CONFIRMS BRANCH] 
 
 1. Confirm working directory + current git branch (note if on default branch — implementation
    must move to a feature branch after contract approval)
-2. Read `git log` (last ~10 commits), `FEATURES.json`, and `skills/.harness/STATE.md`
+2. Read `git log` (last ~10 commits), `FEATURES.json`, and `docs/harness/STATE.md`
 3. Identify highest-priority feature with status `FAIL`
 4. Confirm build / declared test commands from `AGENTS.md` run (baseline green when practical)
 5. Re-read `AGENTS.md` (including this **Agent process** section)
@@ -164,7 +164,7 @@ document that feeds many. Do not lock product decisions here. Do not write produ
 Before any test or production code: produce a **Sprint Contract** using
 the `sprint-contract` skill (or **Audit Contract** using
 `AUDIT_CONTRACT.md` for `solidity-audit`). Save under the contracts path declared in
-`AGENTS.md` (default `skills/.harness/contracts/<feature-id>.md`).
+`AGENTS.md` (default `docs/harness/contracts/<feature-id>.md`).
 
 The contract states: **work-type profile**, scope (in and out), **Branch**, Decisions,
 Tests first / PoC-first, grounded impact map, falsifiable success criteria, quality gates
@@ -174,7 +174,7 @@ Tests first / PoC-first, grounded impact map, falsifiable success criteria, qual
 > **Grounded vs educated:** mark paths `[GROUNDED]` only if verified in the repo. `[EDUCATED]`
 > guesses must be re-verified before implementing.
 
-Update `skills/.harness/STATE.md` → **Current contract** with the feature ID and path.
+Update `docs/harness/STATE.md` → **Current contract** with the feature ID and path.
 
 #### 5. HUMAN APPROVES (+ confirms branch)
 
@@ -191,7 +191,7 @@ After branch confirmation:
 
 1. Create and check out the confirmed feature branch from the repo's default branch (or check
    out if it already exists)
-2. Record the confirmed branch in `skills/.harness/STATE.md` → **Current branch**
+2. Record the confirmed branch in `docs/harness/STATE.md` → **Current branch**
 3. Verify `git branch --show-current` matches the contract's **Branch** section
 
 Never implement on the default branch. If already on the wrong branch, stop and confirm with

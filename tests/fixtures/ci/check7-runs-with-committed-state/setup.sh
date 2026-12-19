@@ -1,0 +1,1 @@
+mkrepo; contract docs/harness/contracts FX-001 "| \`src/a.ts\` | new | new |"; state docs/harness docs/harness/contracts/FX-001.md; git add -A; git commit -qm state; git push -q origin main; git checkout -q -b feat/x; mkdir -p src; echo x > src/a.ts; echo y > src/b.ts; git add src; git commit -qm a

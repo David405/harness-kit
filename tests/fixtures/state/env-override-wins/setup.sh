@@ -1,0 +1,1 @@
+mkrepo; contract docs/harness/contracts FX-001 "| \`README.md\` | edit | [GROUNDED] |"; state docs/harness docs/harness/contracts/FX-001.md; contract custom/contracts FX-002 "| \`src/nope.ts\` | edit | [GROUNDED] |"; state custom custom/contracts/FX-002.md; git checkout -q -b feat/x

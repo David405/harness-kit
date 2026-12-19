@@ -1,0 +1,3 @@
+exit=1
+line=status 'DONE' not in legend
+line=FAIL  FEATURES.json: invalid entries

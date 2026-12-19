@@ -1,0 +1,3 @@
+exit=1
+line=state: custom
+line=paths do not exist: src/nope.ts
