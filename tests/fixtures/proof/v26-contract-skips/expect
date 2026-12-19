@@ -1,0 +1,4 @@
+exit=0
+line=SKIP  changed tests (pre-2.7 contract: no criteria block)
+line=SKIP  api surface (pre-2.7 contract: no criteria block)
+line=SKIP  claims (pre-2.7 contract: no criteria block)

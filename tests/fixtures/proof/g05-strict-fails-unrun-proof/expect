@@ -1,0 +1,2 @@
+exit=1
+line=FAIL  proof (P-1: pass --prove to run the proof tests at base and head)

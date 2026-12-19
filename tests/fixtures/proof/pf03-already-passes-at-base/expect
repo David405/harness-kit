@@ -1,0 +1,2 @@
+line=FAIL  proof P-1: passes at base (exit 0), so it doesn't reproduce the bug
+line=prove-fix exit=1

@@ -38,6 +38,9 @@ A Solidity security review → `solidity-audit`. A periodic quality audit → `c
    At VERIFY, write `docs/harness/evidence/<ID>.md` from `templates/EVIDENCE.md`: one row per AC
    with the command, exit, SHA and time. It is also the work log. Gate check 15 blocks
    PENDING_REVIEW on a missing or failing row.
+   For a fix, name its **proof tests** in a ```proof block: each must fail on an assertion against
+   the original code and pass on yours (`scripts/prove-fix.sh`; gate `--prove`). Declare
+   `api-surface:` when the public API must stay additive.
    Plan them with the `test-plan` skill: a `## Test plan` table (one row per test, its level, the
    criterion it traces to, behaviour or proof), within the repo's layout and budget. Gate checks
    11-13 hold the change to the approved plan.

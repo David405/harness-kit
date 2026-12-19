@@ -277,6 +277,28 @@
       "passedAt": "2026-12-19",
       "mergeSha": "8b2de039d6fc8050eb89a2c54b431519d3a867ce",
       "reviewRef": "docs/harness/reviews/KIT-TEST-001.md"
+    },
+    {
+      "id": "KIT-WORKFLOW-003A1c",
+      "name": "EVIDENCE.md and checks 15-17; PASS evidence fields",
+      "priority": 4,
+      "verify": "bash tests/run.sh evidence",
+      "status": "PASS",
+      "notes": "From ERD-KIT-027 slice 1c. PASS 2026-12-19 on David's decision (\"proceed\"); merged as #26 (merge 99bd37f, change 2d0ff9c); CI green on Linux and macOS",
+      "passedAt": "2026-12-19",
+      "mergeSha": "99bd37f73a857739b1a54fdc5c43886dfc9c7005",
+      "reviewRef": "docs/harness/reviews/KIT-WORKFLOW-003A1c.md"
+    },
+    {
+      "id": "KIT-GATES-003",
+      "name": "Check 8: RED is a recorded run (F1); one default-branch lookup (F4, F6)",
+      "verify": "bash tests/run.sh gates",
+      "status": "PASS",
+      "priority": 4,
+      "notes": "Hotfix from slice 1a's findings, before slice 3. PASS 2026-12-19 on David's decision (\"proceed\"); merged as #27 (merge 4baaea4, change f81e368); CI green on Linux and macOS",
+      "passedAt": "2026-12-19",
+      "mergeSha": "4baaea409239591c07f070a3cab00a242e31dee1",
+      "reviewRef": "docs/harness/reviews/KIT-GATES-003.md"
     }
   ],
   "description": "PASS entries, moved out of FEATURES.json (v2.7). Entries marked \"evidence\": \"pre-2.7\" were accepted before PASS needed passedAt, mergeSha and reviewRef."

@@ -47,7 +47,8 @@ jobs:
           test -x scripts/verify-harness.sh || chmod +x scripts/verify-harness.sh
           # --run-verify: the active feature's FEATURES.json verify command runs here, where
           # its result can't be edited. It is repo content, like the fixtures; the job is read-only.
-          ./scripts/verify-harness.sh --base "origin/${{ github.base_ref }}" --run-verify
+          # --prove: the contract's proof tests and api-surface run at base and head, the same trust.
+          ./scripts/verify-harness.sh --base "origin/${{ github.base_ref }}" --run-verify --prove
 
       - name: What this run did not cover
         if: always()

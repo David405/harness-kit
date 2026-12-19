@@ -1,0 +1,2 @@
+line=FAIL  proof P-1: fails at head (exit 1)
+line=prove-fix exit=1

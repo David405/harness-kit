@@ -1,0 +1,2 @@
+exit=1
+line=FAIL  proof P-1: at base it fails on a setup error
