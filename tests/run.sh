@@ -11,6 +11,7 @@
 #   expect    lines: exit=<n> | line=<substring that must appear> | noline=<substring that must not>
 #   args      optional: gate arguments, one line
 #   env       optional: KEY=VALUE lines exported for the gate run
+#   cmd       optional: run this shell command instead of the gate (@KIT@ = kit root)
 set -uo pipefail
 
 KIT=$(cd "$(dirname "$0")/.." && pwd)
@@ -34,8 +35,13 @@ while IFS= read -r setup; do
     args=""; [ -f "$fx/args" ] && args=$(cat "$fx/args")
     # shellcheck disable=SC1091
     if [ -f "$fx/env" ]; then set -a; . "$fx/env"; set +a; fi
-    # shellcheck disable=SC2086
-    ${GATE_SH:-sh} "$GATE" $args 2>&1
+    if [ -f "$fx/cmd" ]; then
+      # a fixture may test another kit script instead of the gate (e.g. test-inventory.sh)
+      sh -c "$(sed "s#@KIT@#$KIT#g" "$fx/cmd")" 2>&1
+    else
+      # shellcheck disable=SC2086
+      ${GATE_SH:-sh} "$GATE" $args 2>&1
+    fi
     echo "__exit=$?"
   )
   rm -rf "$work"

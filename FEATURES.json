@@ -245,8 +245,11 @@
       "name": "Intake in ERD S0, CON-n rules, criteria block, amendments, check 14",
       "priority": 2,
       "verify": "bash tests/run.sh trace",
-      "status": "PENDING_REVIEW",
-      "notes": "From ERD-KIT-027 slice 1b. PENDING_REVIEW 2026-12-19 by the executor: 51/51 fixtures (dash and bash), strict gate green with 0 skipped, this contract passes check 14. Evidence: docs/harness/evidence/KIT-WORKFLOW-003A1b.md"
+      "status": "PASS",
+      "passedAt": "2026-12-19",
+      "mergeSha": "20afcb028bac207df52bfe9bbf7c30b439e3cf14",
+      "reviewRef": "docs/harness/reviews/KIT-WORKFLOW-003A1b.md",
+      "notes": "PASS 2026-12-19 on David's decision; merged as #24 (merge 20afcb0, change 3eff87c); CI green on Linux and macOS (bash 3.2.57, 51/51). From ERD-KIT-027 slice 1b. PENDING_REVIEW 2026-12-19 by the executor: 51/51 fixtures (dash and bash), strict gate green with 0 skipped, this contract passes check 14. Evidence: docs/harness/evidence/KIT-WORKFLOW-003A1b.md"
     },
     {
       "id": "KIT-WORKFLOW-003A1c",
@@ -261,8 +264,8 @@
       "name": "Test-plan skill and checks 11-13",
       "priority": 3,
       "verify": "bash tests/run.sh testplan",
-      "status": "FAIL",
-      "notes": "From ERD-KIT-027 slice 2"
+      "status": "PENDING_REVIEW",
+      "notes": "From ERD-KIT-027 slice 2. 2026-12-19: BASELINE 51/51, RED 0/22, GREEN 76/76; strict gate green; self-reviewed; awaiting David's PASS"
     },
     {
       "id": "KIT-WORKFLOW-003A2",

@@ -1,0 +1,1 @@
+tp_repo "$(tp_row 1 unit "refuses a key without the scope")"; mkdir -p test/unit; echo "it.only('refuses a key without the scope', () => {});" > test/unit/key.spec.ts; git add -A && git commit -q -m t

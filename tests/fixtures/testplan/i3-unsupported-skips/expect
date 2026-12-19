@@ -1,0 +1,2 @@
+exit=0
+line=SKIP  test-inventory: unrecognised runner output (supported: jest/vitest --json, go test -json, pytest --json-report)

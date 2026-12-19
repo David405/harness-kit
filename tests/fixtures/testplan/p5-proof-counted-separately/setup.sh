@@ -1,0 +1,1 @@
+r=(); for i in $(seq 1 12); do r+=("$(tp_row $i unit "case $i" behaviour)"); done; r+=("$(tp_row 13 e2e "proof one" proof)" "$(tp_row 14 e2e "proof two" proof)"); tp_repo "${r[@]}"; names=(); for i in $(seq 1 12); do names+=("case $i"); done; spec test/unit/many.spec.ts "${names[@]}"; spec test/e2e/proof.e2e-spec.ts "proof one" "proof two"; git add -A && git commit -q -m t

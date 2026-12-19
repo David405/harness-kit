@@ -35,6 +35,9 @@ A Solidity security review → `solidity-audit`. A periodic quality audit → `c
    Do not create or check out anything until the human replies. Never implement on the default branch.
 4. **Lock decisions**, or record them Open with an owner and a needed-by.
 5. **Tests first.** Name the failing tests and the repo's real verify commands from `AGENTS.md`.
+   Plan them with the `test-plan` skill: a `## Test plan` table (one row per test, its level, the
+   criterion it traces to, behaviour or proof), within the repo's layout and budget. Gate checks
+   11-13 hold the change to the approved plan.
    For behaviour-preserving refactors, characterization tests replace product TDD.
 6. **Impact map**, every path marked `[GROUNDED]` (verified in the repo) or `[EDUCATED]` (re-verify first).
 7. **Falsifiable success criteria** in the fenced `criteria` block, one line each:

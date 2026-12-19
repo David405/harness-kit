@@ -1,0 +1,1 @@
+cd ../link && sh @KIT@/scripts/test-inventory.sh before.json after.json

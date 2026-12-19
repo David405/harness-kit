@@ -123,3 +123,28 @@ contract27() {
   } > "docs/harness/contracts/$id.md"
   state docs/harness "docs/harness/contracts/$id.md"
 }
+
+# tp_repo [plan-row]...: v2.7 repo for test-plan fixtures. ERD-FX + contract FX-001 whose
+# Impact map covers src/** and test/**, a "## Test plan" table with the given rows, and
+# AGENTS.md from $TP_AGENTS (if set). Committed and pushed as main; leaves you on feat/x.
+tp_repo() {
+  mkrepo; erd27 ERD-FX
+  contract27 FX-001 "AC-1 | slice: ERD-FX#1 | traces: R-1, R-2, CON-1 | observable: fixture"
+  c=docs/harness/contracts/FX-001.md
+  # awk, not sed: a newline in a sed replacement differs between BSD and GNU sed
+  # shellcheck disable=SC2016  # literal Markdown backticks
+  awk '$0 == "| `src/a.ts` | new | new |" { print "| `src/**` | code | new |"; print "| `test/**` | tests | new |"; next } { print }' "$c" > "$c.tmp" && mv "$c.tmp" "$c"
+  { echo; echo "## Test plan"; echo
+    echo "| ID | Level | Behaviour | Traces to | Kind | Stand-ins | Why this level |"
+    echo "|---|---|---|---|---|---|---|"
+    for r in "$@"; do echo "$r"; done; } >> "$c"
+  [ -n "${TP_AGENTS:-}" ] && printf '%s\n' "$TP_AGENTS" > AGENTS.md
+  git add -A && git commit -q -m base && git push -q origin HEAD:main
+  git checkout -q -b feat/x
+}
+
+# tp_row <n> <level> <behaviour> [kind]: one plan row
+tp_row() { echo "| T$1 | $2 | $3 | AC-1 | ${4:-behaviour} | none | fixture |"; }
+
+# spec <path> <name>...: a Jest-style spec file with one it() per name
+spec() { mkdir -p "$(dirname "$1")"; f=$1; shift; { for n in "$@"; do echo "it('$n', () => {});"; done; } > "$f"; }
