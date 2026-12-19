@@ -1,0 +1,1 @@
+tp_repo; c=docs/harness/contracts/FX-001.md; git checkout -q main; echo "Test plan: N/A — gate fixtures only, no product tests" >> $c; git commit -qam na; git push -q -f origin HEAD:main; git checkout -q -B feat/x main

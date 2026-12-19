@@ -30,6 +30,10 @@ Before deep code review, locate and read the relevant contract:
 5a. **Traceability** — read gate check 14's output: each criterion cites a real ERD slice, its traced
    IDs exist, and every ERD requirement is covered. A criterion that traces to the wrong requirement
    (passes the gate, misses the intent) is a finding only a reviewer can catch.
+5b. **Tests vs plan** — read gate checks 11-13, then run `scripts/test-inventory.sh` on the runner's
+   JSON before and after the change. Every ADDED test is a planned row; every REMOVED or RENAMED one
+   is explained in the evidence. A planned test that asserts something other than its Behaviour
+   cell, or a fake that hides the behaviour it stands in for, is a finding the gate cannot see.
 6. **Success criteria** — walk each falsifiable criterion; mark **Pass / Fail / Untested**. Quote the
    observable (command output, status + body, revert, log field, finding ID, etc.).
 7. **Quality gates** — trust-boundary, partial/optional, http-api schema/envelope, solidity-build,

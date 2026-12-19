@@ -56,6 +56,18 @@ src/           # <or crates/, contracts/, …>
 - **Branch naming:** <e.g. `feat/<id>-short-desc>` or `audit/<id>-…` — agent proposes; **human confirms before checkout**
 - **Install / run:** <e.g. `bun install && bun dev` / `cargo build` / `forge build`>
 - **Test command:** <must pass before merge — stack-specific>
+- **Tests:** planned in each contract with the `test-plan` skill (gate checks 11-13). This repo's
+  conventions, learned at ONBOARD, override the kit defaults; delete lines that match the default:
+
+```tests
+# Where tests live, how many a contract may add, how they fake things. Omit a key to use the kit default.
+roots: <test/unit test/integration test/e2e test/live test/support — or this repo's layout, e.g. src (colocated specs)>
+budget.behaviour: <12>
+budget.e2e: <5>
+budget.integration: <4>
+mocking.module-path: <banned | allowed>
+# Not settable here (CON-13): focused tests, skips without a ledger ID, the test plan itself.
+```
 - **Lint / typecheck / clippy / fmt:** <as applicable>
 - **Commits:** <convention, e.g. conventional commits>
 - **Sprint contracts:** `docs/harness/contracts/<feature-id>.md`, committed (legacy repos: `skills/.harness/contracts/`, local)

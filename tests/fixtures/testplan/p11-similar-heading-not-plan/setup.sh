@@ -1,0 +1,1 @@
+tp_repo; c=docs/harness/contracts/FX-001.md; git checkout -q main; awk '$0 == "## Test plan" { print "### Test plan first"; print; next } { print }' $c > $c.t && mv $c.t $c; echo "Test plan: N/A — fixture" >> $c; git commit -qam h; git push -q -f origin HEAD:main; git checkout -q -B feat/x main

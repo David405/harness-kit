@@ -1,0 +1,1 @@
+r=(); for i in $(seq 1 13); do r+=("$(tp_row $i unit "case $i" behaviour)"); done; tp_repo "${r[@]}"; names=(); for i in $(seq 1 13); do names+=("case $i"); done; spec test/unit/many.spec.ts "${names[@]}"; git add -A && git commit -q -m t

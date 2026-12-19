@@ -1,0 +1,1 @@
+tp_repo "$(tp_row 1 unit "refuses a key without the scope")"; mkdir -p test/unit; echo "it.skip('refuses a key without the scope', () => {}); // PAY-005 needs the sandbox" > test/unit/key.spec.ts; git add -A && git commit -q -m t

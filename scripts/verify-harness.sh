@@ -49,6 +49,18 @@ run_trace() {
     *) fail "harness_trace.py $1 errored: $out" ;;
   esac
 }
+# run_tests <args>: the same, for the test checks (11-13) in harness_tests.py.
+TESTS_PY="$HERE/harness_tests.py"
+run_tests() {
+  out=$(python3 "$TESTS_PY" "$@" 2>&1) && rc=0 || rc=$?
+  msg=${out#* }
+  case "$rc" in
+    0) pass "$msg" ;;
+    1) fail "$msg" ;;
+    3) skip "$msg" ;;
+    *) fail "harness_tests.py $1 errored: $out" ;;
+  esac
+}
 
 # State resolution. Committed state (docs/harness) lets CI run the contract checks
 # instead of skipping them; the legacy local paths keep v2.6 consumers working.
@@ -318,6 +330,21 @@ if [ -n "$contract_file" ] && [ -f "$contract_file" ]; then
   run_trace trace "$contract_file" "$erd_dir"
 else
   skip "traceability (no active contract: name it in STATE.md or pass --contract)"
+fi
+
+# --- 11-13. tests: layout, plan and budget, focused/skipped, mocking (v2.7) ---
+# Repo conventions in the AGENTS.md ```tests block override the kit defaults (CON-12),
+# except the controls CON-13 makes non-overridable (focused tests, unexplained skips).
+if [ -n "$contract_file" ] && [ -f "$contract_file" ] && [ -n "${base:-}" ]; then
+  python3 "$TESTS_PY" notes "$contract_file" | sed 's/^/  /'
+  run_tests layout "$contract_file" "$base"
+  run_tests plan "$contract_file" "$base"
+  run_tests focus "$contract_file" "$base"
+  run_tests mocks "$contract_file" "$base"
+else
+  for c in "test layout" "test plan" "focused/skipped tests" "module-path mocking"; do
+    skip "$c (no active contract and base: name it in STATE.md or pass --contract, and --base)"
+  done
 fi
 
 # --- 10. STATE inbox does not reference finished work ------------------------

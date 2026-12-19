@@ -34,7 +34,11 @@ git submodule update --remote harness-kit
 Rules and skills are instructions to a model that can misread them under load. A gate is a fact.
 It checks ledger integrity, that skills and rules will load, that every `[GROUNDED]` path exists, that
 the diff is contained by the impact map, that RED was recorded and failed on an assertion, and that
-the contract's criteria trace back to an ERD slice and its quoted requirements (check 14).
+the contract's criteria trace back to an ERD slice and its quoted requirements (check 14), and that
+new tests sit in the repo's test roots, are all in the contract's approved test plan and within its
+budget, and add no focused tests, unexplained skips or module-path mocks (checks 11-13). The repo's
+own conventions, declared in its `AGENTS.md` Tests block, override the kit's test defaults; the
+focused-test and skip rules do not bend.
 **CI runs it again** — a local green is not evidence.
 
 Harness state is committed under `docs/harness/` (contracts, evidence, reviews, `STATE.md`), so CI
@@ -65,6 +69,7 @@ See `rules/README.md` for the ownership tiers and when to add a tenth.
 | `erd-authoring` | Defining a new product or feature **before** contracts exist — five gated stages |
 | `harness-onboard` | Adopting the kit into a repo; scaffolding `AGENTS.md` / `FEATURES.json` / `STATE.md` |
 | `sprint-contract` | Starting any non-trivial change — contract before code |
+| `test-plan` | Writing a contract's Tests-first section — one planned row per test, in the repo's layout and budget; `scripts/test-inventory.sh` diffs the suite after |
 | `code-quality-gate` | At VERIFY, on the diff, for `service` / `http-api` / `solidity-build` |
 | `code-audit` | Periodic whole-subsystem quality audit; behaviour-preserving |
 | `solidity-audit` | Contract security review; PoC required for High/Critical |

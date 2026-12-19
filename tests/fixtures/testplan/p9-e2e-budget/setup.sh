@@ -1,0 +1,1 @@
+r=(); for i in $(seq 1 6); do r+=("$(tp_row $i e2e "flow $i" behaviour)"); done; tp_repo "${r[@]}"; names=(); for i in $(seq 1 6); do names+=("flow $i"); done; spec test/e2e/flows.e2e-spec.ts "${names[@]}"; git add -A && git commit -q -m t

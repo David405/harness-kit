@@ -1,0 +1,1 @@
+export TP_AGENTS="$(printf '%s\n' '# fixture AGENTS' '' '```tests' 'mocking.module-path: allowed' '```')"; tp_repo "$(tp_row 1 unit "refuses a key without the scope")"; mkdir -p test/unit; printf "%s\n" "jest.mock('../payments/x');" "it('refuses a key without the scope', () => {});" > test/unit/key.spec.ts; git add -A && git commit -q -m t

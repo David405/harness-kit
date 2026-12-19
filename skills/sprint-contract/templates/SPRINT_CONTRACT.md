@@ -88,6 +88,8 @@ Do **not** paste this contract, `FEATURES.json` IDs, harness-review output, or
 
 - **Test files to create or extend:**
   - `<path/to/test>` — <what it asserts>
+- **Test plan:** the `## Test plan` table from `skills/test-plan/templates/TEST_PLAN.md`, below. A test
+  not in it fails gate check 12; files go under the repo's test roots (check 11).
 > **A test that never failed proves nothing.** It may be vacuous, or already passing. Record the real
 > run — command, exit code, and the failure message — not a prediction of it. A RED that failed on an
 > import or path error proves the test file is wrong, not that the behaviour is absent.

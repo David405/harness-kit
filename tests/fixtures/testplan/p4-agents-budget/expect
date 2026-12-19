@@ -1,0 +1,3 @@
+exit=1
+line=3 behaviour cases, budget 2
+line=tests: AGENTS.md overrides the kit default for: budget.behaviour

@@ -1,0 +1,2 @@
+exit=1
+line=FAIL  test layout: outside the declared test roots: src/key.spec.ts
