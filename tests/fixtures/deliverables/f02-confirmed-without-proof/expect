@@ -1,0 +1,2 @@
+exit=1
+line=FAIL  findings: F-1 is confirmed but has no proof (a P-n from the proof block, or a PoC file in the repo)

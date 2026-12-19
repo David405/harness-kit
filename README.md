@@ -51,6 +51,13 @@ than a setup error, and against the change, where it must pass (gate `--prove`).
 that are deleted, renamed or skipped need a row saying why (check 19); a declared `api-surface` may
 only grow (check 20); and a new README or THREAT_MODEL line using a claim word (`fixed`, `blocked`,
 `verified` and the like) must cite an ID with a passing evidence row (check 21).
+
+Handed-over work is checked against its brief. A contract's `deliverables` block lists each required
+file and section, and check 18 fails a missing one; steps only a person can do show as `HUMAN` and
+are never ticked by the agent. Findings go in a register (`templates/FINDINGS.md`) where each one is
+`confirmed` with a proof, `suspected` or `rejected` with a reason, and ends with an outcome (check 22).
+The `threat-model` skill writes THREAT_MODEL.md, and `AGENT_LOG.md` records which agent did what and
+how it was checked; an exported session is scanned for secrets before it is submitted.
 **CI runs it again** — a local green is not evidence.
 
 Harness state is committed under `docs/harness/` (contracts, evidence, reviews, `STATE.md`), so CI
@@ -81,6 +88,7 @@ See `rules/README.md` for the ownership tiers and when to add a tenth.
 | `erd-authoring` | Defining a new product or feature **before** contracts exist — five gated stages |
 | `harness-onboard` | Adopting the kit into a repo; scaffolding `AGENTS.md` / `FEATURES.json` / `STATE.md` |
 | `sprint-contract` | Starting any non-trivial change — contract before code |
+| `threat-model` | A brief asks for a threat model, or a change crosses a trust boundary — assets, actors, boundaries, entry points, STRIDE threats each tied to a mitigation or finding, residual risk, out of scope |
 | `test-plan` | Writing a contract's Tests-first section — one planned row per test, in the repo's layout and budget; `scripts/test-inventory.sh` diffs the suite after |
 | `code-quality-gate` | At VERIFY, on the diff, for `service` / `http-api` / `solidity-build` |
 | `code-audit` | Periodic whole-subsystem quality audit; behaviour-preserving |

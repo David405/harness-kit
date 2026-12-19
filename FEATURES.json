@@ -14,20 +14,12 @@
   },
   "features": [
     {
-      "id": "KIT-WORKFLOW-003A2a",
-      "name": "Fixes that prove themselves: prove-fix.sh, checks 19-21 (ERD-KIT-027 slice 3a)",
-      "priority": 5,
-      "verify": "bash tests/run.sh proof",
-      "status": "PENDING_REVIEW",
-      "notes": "From ERD-KIT-027 slice 3, first half (D1, 2026-12-19): AC-11, AC-12. 2026-12-19: BASELINE 125/125, RED 1/30, GREEN 156/156; strict gate green with --run-verify --prove; self-reviewed; awaiting David's PASS"
-    },
-    {
       "id": "KIT-WORKFLOW-003A2b",
       "name": "Deliverables: check 18 manifest, threat-model skill, findings register, AGENT_LOG (ERD-KIT-027 slice 3b)",
       "priority": 5,
       "verify": "bash tests/run.sh deliverables",
-      "status": "FAIL",
-      "notes": "From ERD-KIT-027 slice 3, second half (D1, 2026-12-19): AC-13"
+      "status": "PENDING_REVIEW",
+      "notes": "From ERD-KIT-027 slice 3, second half (D1, 2026-12-19): AC-13. 2026-12-19: BASELINE 156/156, RED 3/27, GREEN 183/183; strict gate green with --run-verify --prove; self-reviewed; awaiting David's PASS"
     },
     {
       "id": "KIT-WORKFLOW-003B",

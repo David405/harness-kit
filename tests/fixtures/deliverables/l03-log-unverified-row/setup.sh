@@ -1,0 +1,1 @@
+ev_base; agent_log '1 | Claude | the fix |  | '; mkdir -p docs; printf 'session: fixed the screening bug\n' > docs/session-export.md; manifest 'D-4 | file: AGENT_LOG.md | sections: @agent-log | export: docs/session-export.md'; ev_commit

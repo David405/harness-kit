@@ -268,3 +268,34 @@ vs_repo() {
   proof_block "P-1 | proves: AC-1 | files: test/unit/test_screen.py | cmd: python3 test/unit/test_screen.py"
   git add -A && git commit -q -m fix
 }
+
+# --- slice 3b: deliverables, findings register, agent log ----------------------
+# manifest <line...>: a deliverables block in FX-001.
+manifest() {
+  { echo; echo '```deliverables'; for l in "$@"; do echo "$l"; done; echo '```'; } >> docs/harness/contracts/FX-001.md
+}
+# tm_file [section-to-leave-out]: THREAT_MODEL.md with the seven threat-model sections.
+tm_file() {
+  : > THREAT_MODEL.md
+  for s in "Assets" "Actors" "Trust boundaries" "Entry points" "Threats" "Residual risk" "Out of scope"; do
+    [ "$s" = "${1:-}" ] && continue
+    printf '## %s\n\n- x\n\n' "$s" >> THREAT_MODEL.md
+  done
+}
+# register [--no-checked] <row...>: docs/harness/findings/FX-001.md
+#   row: "F-1 | High | src/svc.py | confirmed | fixed | P-1 | "
+register() {
+  checked=1; [ "${1:-}" = --no-checked ] && { checked=0; shift; }
+  mkdir -p docs/harness/findings
+  { echo "# FINDINGS — FX-001"; echo; echo "## Findings"; echo
+    echo "| F | Severity | Location | Status | Outcome | Proof | Reason |"; echo "|---|---|---|---|---|---|---|"
+    for r in "$@"; do echo "| $r |"; done
+    [ "$checked" = 1 ] && { echo; echo "## Checked, nothing found"; echo; echo "- replay protection"; }
+    } > docs/harness/findings/FX-001.md
+}
+# agent_log <row...>: AGENT_LOG.md; row: "1 | Claude (model) | the fix | AC-1 evidence row | "
+agent_log() {
+  { echo "# AGENT LOG"; echo; echo "## Steps"; echo
+    echo "| Step | Agent / model | Produced | Verified by | Corrected or rejected (why) |"; echo "|---|---|---|---|---|"
+    for r in "$@"; do echo "| $r |"; done; } > AGENT_LOG.md
+}

@@ -51,6 +51,9 @@ Before deep code review, locate and read the relevant contract:
    run. Then read the proof test: it fails at base for the reason the finding names, and it tests
    enough. A proof that only fails because a new file is missing is not proof (the script rejects it;
    check the markers weren't overridden to let it through).
+9c. **Deliverables and findings** — read checks 18 and 22, then the files themselves: the gate knows a
+   section exists, not that it says enough. A `confirmed` finding's proof reproduces it; a `suspected`
+   one is not presented as fact anywhere; every `HUMAN` step is listed for the human, not ticked.
 10. **Gate ran** — confirm `verify-harness.sh` exited 0 **in CI**, not only locally.
 
 If no contract exists (hotfix, drive-by), state that explicitly and review on production-readiness only.

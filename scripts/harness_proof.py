@@ -318,6 +318,10 @@ def cmd_claims(contract, base, state):
             out("SKIP", skip)
         return
     good = passing_ids(state, fid_of(contract))
+    from harness_deliverables import passing_findings  # here, not at the top: the two import each other
+    reg = passing_findings(contract, state)
+    if reg is not None:  # a findings register exists: F-n counts only when confirmed and fixed (slice 3b)
+        good = {i for i in good if not i.startswith("F-")} | reg
     problems, count = [], 0
     for path in CLAIM_FILES:
         if not os.path.isfile(path):

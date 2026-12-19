@@ -38,6 +38,9 @@ A Solidity security review → `solidity-audit`. A periodic quality audit → `c
    At VERIFY, write `docs/harness/evidence/<ID>.md` from `templates/EVIDENCE.md`: one row per AC
    with the command, exit, SHA and time. It is also the work log. Gate check 15 blocks
    PENDING_REVIEW on a missing or failing row.
+   For graded or handed-over work, copy the brief's required files and sections into a
+   ```deliverables block (gate check 18), with human-only steps as `human:` lines. Keep findings in
+   `templates/FINDINGS.md` (check 22) and agent use in `templates/AGENT_LOG.md`.
    For a fix, name its **proof tests** in a ```proof block: each must fail on an assertion against
    the original code and pass on yours (`scripts/prove-fix.sh`; gate `--prove`). Declare
    `api-surface:` when the public API must stay additive.
