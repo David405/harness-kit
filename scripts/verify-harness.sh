@@ -9,6 +9,7 @@
 #   ./verify-harness.sh --contract <id> # check a specific contract
 #   ./verify-harness.sh --base <ref>    # diff base (default: origin/HEAD, else origin/main or origin/master)
 #   ./verify-harness.sh --run-verify    # also run the active feature's FEATURES.json verify command
+#   ./verify-harness.sh --prove         # also run the contract's proof tests and api-surface at base and head
 #
 # Harness state (contracts, STATE.md) is read from the first of:
 #   $HARNESS_DIR · docs/harness (committed, v2.7 default) · skills/.harness · .harness (legacy)
@@ -16,14 +17,15 @@
 # CI and any editor hook invoke THIS script. Never reimplement a check elsewhere.
 set -u
 
-STRICT=0; CONTRACT=""; BASE=""; RUN_VERIFY=0
+STRICT=0; CONTRACT=""; BASE=""; RUN_VERIFY=0; PROVE=0
 while [ $# -gt 0 ]; do
   case "$1" in
     --strict) STRICT=1 ;;
     --contract) shift; CONTRACT="${1:-}" ;;
     --base) shift; BASE="${1:-}" ;;
     --run-verify) RUN_VERIFY=1 ;;
-    -h|--help) sed -n '2,15p' "$0"; exit 0 ;;
+    --prove) PROVE=1 ;;
+    -h|--help) sed -n '2,16p' "$0"; exit 0 ;;
     *) echo "unknown argument: $1" >&2; exit 2 ;;
   esac
   shift
@@ -71,10 +73,13 @@ run_tests() {
 
 # Evidence, PASS records, stale reviews and size budgets live in harness_evidence.py.
 EVIDENCE_PY="$HERE/harness_evidence.py"
-# run_ev <args>: report every "KIND msg" line the helper prints (it may print several).
-run_ev() {
-  ev_out=$(python3 "$EVIDENCE_PY" "$@" 2>&1); ev_rc=$?
-  if [ "$ev_rc" -ne 0 ]; then fail "harness_evidence.py $1 errored: $ev_out"; return; fi
+PROOF_PY="$HERE/harness_proof.py"
+# run_py <helper.py> <args>: report every "KIND msg" line the helper prints (it may print several).
+run_ev() { run_py "$EVIDENCE_PY" "$@"; }
+run_py() {
+  ev_py=$1; shift
+  ev_out=$(python3 "$ev_py" "$@" 2>&1); ev_rc=$?
+  if [ "$ev_rc" -ne 0 ]; then fail "$(basename "$ev_py") $1 errored: $ev_out"; return; fi
   while IFS= read -r ev_line; do
     case "$ev_line" in
       "PASS "*) pass "${ev_line#PASS }" ;;
@@ -390,6 +395,17 @@ else
   skip "evidence (no active contract: name it in STATE.md or pass --contract)"
 fi
 
+# --- 19, 21. changed tests are explained; claims cite passing evidence (v2.7) ---
+if [ -n "$contract_file" ] && [ -f "$contract_file" ]; then
+  pb=$(gate_base)
+  if [ -n "$pb" ] && git rev-parse --verify -q "$pb" >/dev/null 2>&1; then
+    run_py "$PROOF_PY" changed "$contract_file" "$pb" "${HDIR:-$(dirname "$CONTRACTS_DIR")}"
+    run_py "$PROOF_PY" claims "$contract_file" "$pb" "${HDIR:-$(dirname "$CONTRACTS_DIR")}"
+  else
+    skip "changed tests and claims (no base: pass --base, or run \`git remote set-head origin -a\`)"
+  fi
+fi
+
 # --- 11-13. tests: layout, plan and budget, focused/skipped, mocking (v2.7) ---
 # Repo conventions in the AGENTS.md ```tests block override the kit defaults (CON-12),
 # except the controls CON-13 makes non-overridable (focused tests, unexplained skips).
@@ -415,6 +431,21 @@ run_ev size
 if [ "$RUN_VERIFY" -eq 1 ]; then
   if [ -n "$contract_file" ] && [ -f "$contract_file" ]; then run_ev verify "$contract_file"
   else fail "--run-verify: no active contract"; fi
+fi
+
+# --- --prove: proof tests at base and head; 20. the API surface only grows -------
+if [ -n "$contract_file" ] && [ -f "$contract_file" ]; then
+  if [ "$PROVE" -eq 1 ]; then
+    pb=$(gate_base)
+    if [ -n "$pb" ] && git rev-parse --verify -q "$pb" >/dev/null 2>&1; then
+      run_py "$PROOF_PY" prove "$contract_file" "$pb"
+      run_py "$PROOF_PY" api "$contract_file" "$pb"
+    else
+      fail "--prove: no base (pass --base, or run \`git remote set-head origin -a\`)"
+    fi
+  else
+    run_py "$PROOF_PY" pending "$contract_file"
+  fi
 fi
 
 # --- 10. STATE inbox does not reference finished work ------------------------

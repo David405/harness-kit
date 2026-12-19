@@ -2,6 +2,8 @@
 
 ## Last run
 
+- 2026-12-19 — KIT-WORKFLOW-003A2a: BASELINE 125/125, RED 1/30, GREEN 156/156; strict gate green with --run-verify --prove; self-reviewed; PENDING_REVIEW
+- 2026-12-19 — KIT-GATES-003 merged (#27, 4baaea4); KIT-WORKFLOW-003A1c and KIT-GATES-003 PASS on David's decision; slice 3 split into A2a + A2b (D1)
 - 2026-12-19 — KIT-GATES-003 (F1, F4, F6): BASELINE 112/112, RED 3/15, GREEN 125/125; strict gate green with --run-verify; self-reviewed; PENDING_REVIEW
 - 2026-12-19 — KIT-WORKFLOW-003A1c merged (#26, 99bd37f); awaiting David's PASS
 - 2026-12-19 — KIT-WORKFLOW-003A1c: BASELINE 76/76, RED 1/32, GREEN 112/112; strict gate green with --run-verify; self-reviewed; PENDING_REVIEW
@@ -13,14 +15,14 @@
 
 ## Current contract
 
-- **Feature ID:** KIT-GATES-003
-- **Path:** `docs/harness/contracts/KIT-GATES-003.md`
-- **Profile:** hotfix
+- **Feature ID:** KIT-WORKFLOW-003A2a
+- **Path:** `docs/harness/contracts/KIT-WORKFLOW-003A2a.md`
+- **Profile:** service
 - **Status:** PENDING_REVIEW (2026-12-19); awaiting publish
 
 ## Current branch
 
-- **Feature branch:** fix/kit-gate-f1-f4-f6
+- **Feature branch:** feat/kit-027-s3-proof
 - **Confirmed by human:** yes, 2026-12-19
 
 ## Human-attention inbox

@@ -23,6 +23,22 @@ Branch `<feature-branch>` from `<default-branch>` at `<base-sha>`.
 - **RED** <utc>: <command>, exit <n>, <counts>; each new test failed on its expectation, not in setup.
 - **GREEN** <utc>: <command> → <counts>; baseline counts unchanged.
 
+## Proof
+
+> Paste `scripts/prove-fix.sh <contract>` output here. A claim citing `P-n` (gate check 21) needs
+> Base verdict `assertion` and Head verdict `pass`.
+
+| P | Proves | Base exit | Base verdict | Head exit | Head verdict | SHA | UTC |
+|---|---|---|---|---|---|---|---|
+
+## Changed tests
+
+> Every existing test this change deletes, renames, moves or skips (gate check 19), with why.
+> "Encoded insecure behaviour" is a reason; "was failing" is not.
+
+| Test | Change | Why |
+|---|---|---|
+
 ## Log
 
 > What changed and how it was verified, in order. Enough for someone in a later session to pick

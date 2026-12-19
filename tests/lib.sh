@@ -216,3 +216,55 @@ g_commit() {
   git add -A && git commit -q -m base && git push -q origin HEAD:main
   git checkout -q -b feat/x
 }
+
+# --- slice 3a: proof, changed tests, API surface, claims ----------------------
+# widen_map: FX-001's impact map declares src/**, test/** and README.md.
+widen_map() {
+  c=docs/harness/contracts/FX-001.md
+  # shellcheck disable=SC2016  # literal Markdown backticks
+  awk '$0 == "| `src/a.ts` | new | new |" { print "| `src/**` | code | new |"; print "| `test/**` | tests | new |"; print "| `README.md` | docs | new |"; next } { print }' "$c" > "$c.tmp" && mv "$c.tmp" "$c"
+}
+# proof_block <line...> / api_surface <cmd>: append to FX-001.
+proof_block() {
+  { echo; echo '```proof'; for l in "$@"; do echo "$l"; done; echo '```'; } >> docs/harness/contracts/FX-001.md
+}
+api_surface() { { echo; echo "api-surface: $1"; } >> docs/harness/contracts/FX-001.md; }
+# changed_rows <row...>: a Changed tests table in FX-001's evidence.
+changed_rows() {
+  { echo; echo "## Changed tests"; echo; echo "| Test | Change | Why |"; echo "|---|---|---|"
+    for r in "$@"; do echo "$r"; done; } >> docs/harness/evidence/FX-001.md
+}
+# ev_base: a v2.7 PENDING_REVIEW repo (one criterion, passing evidence, wide impact map), uncommitted.
+ev_base() {
+  ev_repo PENDING_REVIEW "AC-1 | slice: ERD-FX#1 | traces: R-1, R-2, CON-1 | observable: x"
+  widen_map
+  ev_file "$(ev_row AC-1 Pass)"
+}
+# svc <fixed|buggy>: the "vulnerable service": screen() should refuse sanctioned addresses.
+svc() {
+  mkdir -p src
+  if [ "$1" = fixed ]; then echo 'DENY = {"0xBAD"}' > src/svc.py; else echo 'DENY = set()' > src/svc.py; fi
+  printf '\n\ndef screen(addr):\n    return addr not in DENY\n' >> src/svc.py
+}
+# proof_test <real|fake|passes>: test/unit/test_screen.py
+#   real   — asserts the exploit is refused (fails at base on an assertion)
+#   fake   — imports a module that only exists at head (fails at base on import)
+#   passes — asserts something already true at base
+proof_test() {
+  mkdir -p test/unit
+  { echo 'import sys'; echo 'sys.path.insert(0, "src")'
+    case $1 in
+      real)   echo 'from svc import screen'; echo 'assert screen("0xBAD") is False, "a sanctioned address must be refused"' ;;
+      fake)   echo 'from deny_list import DENY'; echo 'assert "0xBAD" in DENY' ;;
+      passes) echo 'from svc import screen'; echo 'assert screen("0xGOOD") is True' ;;
+    esac; } > test/unit/test_screen.py
+  [ "$1" = fake ] && echo 'DENY = {"0xBAD"}' > src/deny_list.py
+  return 0
+}
+# vs_repo <fixed|buggy> <real|fake|passes>: base has the bug; feat/x has the proof (and the fix, if fixed).
+vs_repo() {
+  ev_base; svc buggy; ev_commit ""
+  svc "$1"; proof_test "$2"
+  proof_block "P-1 | proves: AC-1 | files: test/unit/test_screen.py | cmd: python3 test/unit/test_screen.py"
+  git add -A && git commit -q -m fix
+}

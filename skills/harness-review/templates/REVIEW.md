@@ -47,6 +47,10 @@ Before deep code review, locate and read the relevant contract:
 9a. **Evidence** — read gate check 15: every criterion has one row in `docs/harness/evidence/<ID>.md`,
    none Fail, every Waived row explained. Rerun at least one row's command yourself and compare
    its exit and key result. A row whose command can't reproduce its result is a finding.
+9b. **Proof** — run `scripts/prove-fix.sh <contract>` yourself for at least one P-n, or read its CI
+   run. Then read the proof test: it fails at base for the reason the finding names, and it tests
+   enough. A proof that only fails because a new file is missing is not proof (the script rejects it;
+   check the markers weren't overridden to let it through).
 10. **Gate ran** — confirm `verify-harness.sh` exited 0 **in CI**, not only locally.
 
 If no contract exists (hotfix, drive-by), state that explicitly and review on production-readiness only.

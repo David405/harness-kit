@@ -66,6 +66,9 @@ budget.behaviour: <12>
 budget.e2e: <5>
 budget.integration: <4>
 mocking.module-path: <banned | allowed>
+# Proof markers (prove-fix.sh), comma-separated; omit to use the kit lists:
+# proof.setup-errors: <Cannot find module, ModuleNotFoundError, SyntaxError, …>
+# proof.assertions: <AssertionError, expect(, Expected, …>
 # Not settable here (CON-13): focused tests, skips without a ledger ID, the test plan itself.
 ```
 - **Budgets:** this repo's numbers for gate checks 16 and 17. The kit ships none; leave a key out

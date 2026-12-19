@@ -14,20 +14,20 @@
   },
   "features": [
     {
-      "id": "KIT-WORKFLOW-003A1c",
-      "name": "EVIDENCE.md and checks 15-17; PASS evidence fields",
-      "priority": 4,
-      "verify": "bash tests/run.sh evidence",
-      "status": "PENDING_REVIEW",
-      "notes": "From ERD-KIT-027 slice 1c. 2026-12-19: BASELINE 76/76, RED 1/32, GREEN 112/112; strict gate green with --run-verify; self-reviewed; awaiting David's PASS"
-    },
-    {
-      "id": "KIT-WORKFLOW-003A2",
-      "name": "Proof controls: prove-fix, changed tests, additive API, claims, manifest, threat model, findings, agent log",
+      "id": "KIT-WORKFLOW-003A2a",
+      "name": "Fixes that prove themselves: prove-fix.sh, checks 19-21 (ERD-KIT-027 slice 3a)",
       "priority": 5,
       "verify": "bash tests/run.sh proof",
+      "status": "PENDING_REVIEW",
+      "notes": "From ERD-KIT-027 slice 3, first half (D1, 2026-12-19): AC-11, AC-12. 2026-12-19: BASELINE 125/125, RED 1/30, GREEN 156/156; strict gate green with --run-verify --prove; self-reviewed; awaiting David's PASS"
+    },
+    {
+      "id": "KIT-WORKFLOW-003A2b",
+      "name": "Deliverables: check 18 manifest, threat-model skill, findings register, AGENT_LOG (ERD-KIT-027 slice 3b)",
+      "priority": 5,
+      "verify": "bash tests/run.sh deliverables",
       "status": "FAIL",
-      "notes": "From ERD-KIT-027 slice 3; v2.7-rc after this"
+      "notes": "From ERD-KIT-027 slice 3, second half (D1, 2026-12-19): AC-13"
     },
     {
       "id": "KIT-WORKFLOW-003B",
@@ -68,14 +68,6 @@
       "verify": "bash tests/run.sh e2e",
       "status": "FAIL",
       "notes": "From ERD-KIT-027 slice 7; tag is human"
-    },
-    {
-      "id": "KIT-GATES-003",
-      "name": "Check 8: RED is a recorded run (F1); one default-branch lookup (F4, F6)",
-      "verify": "bash tests/run.sh gates",
-      "status": "PENDING_REVIEW",
-      "priority": 4,
-      "notes": "Hotfix from slice 1a's findings, before slice 3. 2026-12-19: BASELINE 112/112, RED 3/15, GREEN 125/125; strict gate green with --run-verify; self-reviewed; awaiting David's PASS"
     }
   ]
 }

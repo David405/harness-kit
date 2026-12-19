@@ -1,0 +1,2 @@
+exit=0
+line=PASS  proof P-1: fails at base on an assertion (exit 1), passes at head

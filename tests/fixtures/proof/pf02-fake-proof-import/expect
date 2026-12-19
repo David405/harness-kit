@@ -1,0 +1,2 @@
+line=FAIL  proof P-1: at base it fails on a setup error (ModuleNotFoundError), not an assertion
+line=prove-fix exit=1

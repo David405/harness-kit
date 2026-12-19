@@ -105,6 +105,20 @@ Do **not** paste this contract, `FEATURES.json` IDs, harness-review output, or
 - **Failure reason:** `<the assertion message — not "module not found">`
 - **Captured:** `<ISO-8601>`
 
+### Proof tests (fixes and security work)
+
+One line per proof test. `files` may not exist at base; `prove-fix.sh` copies only them into a clean
+checkout of the base, where the command must fail **on an assertion** (not a missing module or a
+syntax error), then runs it here, where it must pass. The gate runs it under `--prove`.
+
+```proof
+P-1 | proves: AC-<n> | files: <path/to/proof.test> | cmd: <command that runs only this test>
+```
+
+API shape that must only grow (one entry per line; removals need an Amendments row; gate check 20):
+
+api-surface: <command that prints routes / exported symbols, e.g. `node scripts/routes.js`>
+
 Gate check 8 (v2.7 contracts) needs a **recorded run**, not a prediction: a date-time, a non-zero
 exit, and no `<…>` placeholder left in this block. Paste what actually happened.
 

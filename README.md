@@ -44,6 +44,13 @@ file (check 1). PASS entries live in `FEATURES.archive.json`. Merged work left u
 and an AGENTS.md over its budget (check 17) are reported against numbers the repo declares in an
 AGENTS.md `budgets` block; the kit ships none. The evidence file is the work log: no separate log.
 `--run-verify` also runs the active feature's own `verify` command.
+
+A fix comes with its own proof. A contract names proof tests in a `proof` block; `scripts/prove-fix.sh`
+runs each against a clean checkout of the original code, where it must fail on an assertion rather
+than a setup error, and against the change, where it must pass (gate `--prove`). Existing tests
+that are deleted, renamed or skipped need a row saying why (check 19); a declared `api-surface` may
+only grow (check 20); and a new README or THREAT_MODEL line using a claim word (`fixed`, `blocked`,
+`verified` and the like) must cite an ID with a passing evidence row (check 21).
 **CI runs it again** — a local green is not evidence.
 
 Harness state is committed under `docs/harness/` (contracts, evidence, reviews, `STATE.md`), so CI

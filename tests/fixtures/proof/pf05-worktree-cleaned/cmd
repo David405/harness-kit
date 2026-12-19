@@ -1,0 +1,1 @@
+sh @KIT@/scripts/prove-fix.sh docs/harness/contracts/FX-001.md --base origin/main >/dev/null; echo "worktrees=$(git worktree list | wc -l | tr -d " ")"

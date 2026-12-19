@@ -1,0 +1,1 @@
+ev_base; mkdir -p test/unit; printf "it('one', () => {});\nit('two', () => {});\n" > test/unit/a.spec.ts; ev_commit; printf "it('one', () => {});\nit.skip('two', () => {}); // FX-001\n" > test/unit/a.spec.ts; git commit -qam skip
