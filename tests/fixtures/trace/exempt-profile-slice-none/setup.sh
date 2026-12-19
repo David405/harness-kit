@@ -1,0 +1,1 @@
+mkrepo; erd27 ERD-FX; git checkout -q -b feat/x; contract27 FX-001 "AC-1 | slice: none | traces: R-1 | observable: x"; sed -i.bak "s/- \[x\] \`service\`/- [x] \`hotfix\`/" docs/harness/contracts/FX-001.md; rm -f docs/harness/contracts/*.bak

@@ -1,0 +1,1 @@
+mkrepo; erd27 ERD-FX; git checkout -q -b feat/x; sed -i.bak "s/| R-1, R-2 |/| R-1 |/" docs/harness/erd/ERD-FX.md; rm -f docs/harness/erd/*.bak; contract27 FX-001 "AC-1 | slice: ERD-FX#1 | traces: R-1, R-2, CON-1 | observable: fixture"

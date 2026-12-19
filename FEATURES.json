@@ -234,16 +234,19 @@
       "name": "Gate under characterization tests; committed docs/harness state with legacy fallback",
       "priority": 1,
       "verify": "bash tests/run.sh && ./scripts/verify-harness.sh",
-      "status": "PENDING_REVIEW",
-      "notes": "From ERD-KIT-027 slice 1a. PENDING_REVIEW 2026-12-18 by the executor: 36/36 fixtures, strict gate green with 0 skipped. Evidence: docs/harness/evidence/KIT-WORKFLOW-003A1a.md"
+      "status": "PASS",
+      "passedAt": "2026-12-19",
+      "mergeSha": "0bba478d954f3bf946db3f21af0bf48007c17b96",
+      "reviewRef": "docs/harness/reviews/KIT-WORKFLOW-003A1a.md",
+      "notes": "PASS 2026-12-19 on David's decision; merged as #23 (merge 0bba478, change e2100dc); CI green on Linux and macOS (bash 3.2.57, 36/36). From ERD-KIT-027 slice 1a. PENDING_REVIEW 2026-12-18 by the executor: 36/36 fixtures, strict gate green with 0 skipped. Evidence: docs/harness/evidence/KIT-WORKFLOW-003A1a.md"
     },
     {
       "id": "KIT-WORKFLOW-003A1b",
       "name": "Intake in ERD S0, CON-n rules, criteria block, amendments, check 14",
       "priority": 2,
       "verify": "bash tests/run.sh trace",
-      "status": "FAIL",
-      "notes": "From ERD-KIT-027 slice 1b"
+      "status": "PENDING_REVIEW",
+      "notes": "From ERD-KIT-027 slice 1b. PENDING_REVIEW 2026-12-19 by the executor: 51/51 fixtures (dash and bash), strict gate green with 0 skipped, this contract passes check 14. Evidence: docs/harness/evidence/KIT-WORKFLOW-003A1b.md"
     },
     {
       "id": "KIT-WORKFLOW-003A1c",

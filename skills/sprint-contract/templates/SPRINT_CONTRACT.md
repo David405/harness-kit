@@ -38,9 +38,11 @@ Do **not** paste this contract, `FEATURES.json` IDs, harness-review output, or
 
 ## Design source
 
-- **ERD slice implemented:** `<ERD ref + slice number, or "none — no ERD for this work">`
-- When a slice is cited, its acceptance criteria are **inherited**, not rewritten. When there is none,
-  this contract's success criteria are the whole story and must be falsifiable on their own.
+- **ERD slice implemented:** `<ERD-ID>#<slice>`. Every build contract cites one (D10); only
+  `hotfix`, `ops-docs` and audit profiles may say `none`.
+- **Inherited rules:** the ERD's `CON-n` that this slice must actively satisfy. Inherited rules can't
+  be weakened here; changing one is an ERD amendment.
+- The slice's acceptance criteria are **inherited**, not rewritten: cite their `AC-n` in `traces`.
 
 ---
 
@@ -148,12 +150,16 @@ Green-after means nothing without green-before. A count that moved is a regressi
 ## Success criteria
 
 Each criterion must be **falsifiable** (command output, status+body, revert, log field, finding ID — not vague “clear error” / “unchanged”).
+One line per criterion in the fenced `criteria` block. Gate check 14 parses it: the slice must exist in
+the ERD, and every traced ID must be defined there (`R-n`, `CON-n`, `AC-n`, `G-n`, `Dn`).
 
-1. <...>
-2. <...>
-3. Diff confined to declared paths; `git status` shows only expected files.
-4. All work on confirmed feature branch `<name>` — not on default branch.
-5. All verify commands green.
+```criteria
+AC-1 | slice: <ERD-ID>#<slice> | traces: <ERD AC-n>, <R-n>, <CON-n> | observable: <command and the output that proves it>
+AC-2 | slice: <ERD-ID>#<slice> | traces: <...> | observable: <...>
+```
+
+Always also true (checked by the gate, not listed): the diff is confined to the Impact map and
+Amendments; work is on the confirmed feature branch; verify commands are green.
 
 ## Quality gates (tick or N/A)
 
@@ -191,6 +197,17 @@ authentication, user data, external input, or Solidity funds/authz/upgrades.>
 <Anything that must be answered before implementation. If none, write "None.">
 
 ---
+
+## Amendments
+
+> Every change to this contract after approval is a dated row here. For a v2.7 contract the gate
+> treats a file as in scope only if the Impact map or an Amendments row names it, and **fails if the
+> Impact map grew since the PR's base without a matching row** (check 7). The row makes the change
+> visible to the reviewer; it does not approve it.
+
+| Date | Change | Reason | Approved by |
+| --- | --- | --- | --- |
+| — | — | — | — |
 
 ## FEATURES.json entry
 

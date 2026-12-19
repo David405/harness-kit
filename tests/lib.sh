@@ -51,3 +51,75 @@ state() {
   # shellcheck disable=SC2016  # the backticks are literal Markdown
   printf '# HARNESS STATE\n\n## Current contract\n\n- **Path:** `%s`\n\n## Human-attention inbox\n\n- none\n' "$2" > "$1/STATE.md"
 }
+
+# erd27 <id>: a minimal v2.7 ERD at docs/harness/erd/<id>.md with Intake R-1, R-2,
+# CON-1, AC-1 (traces R-1, R-2) and slices 1 and 2. Fixtures sed it to break one thing.
+erd27() {
+  mkdir -p docs/harness/erd
+  cat > "docs/harness/erd/$1.md" <<'ERD'
+# Fixture — ERD
+
+## Intake
+
+| R-n | Source | Quote | Type | Explicit/Implied |
+|---|---|---|---|---|
+| R-1 | brief | "screen the destination" | functional | explicit |
+| R-2 | brief | "explainable decision" | functional | explicit |
+
+## Constraints and Rules
+
+| CON-n | Rule | Enforced by |
+|---|---|---|
+| CON-1 | Stay in TypeScript | review |
+
+## Goals and Non-Goals
+
+- **G-1** Block before broadcast.
+
+### Acceptance Criteria / Done Signals
+
+| AC | Done signal | Traces |
+|---|---|---|
+| AC-1 | blocked address never broadcast, with reason | R-1, R-2 |
+
+## Implementation plan: Feature slices
+
+| Slice | Working behaviour | Functional test | Notes |
+| --- | --- | --- | --- |
+| 1 | screening | test | |
+| 2 | audit | test | |
+ERD
+}
+
+# contract27 <id> <criteria-line>...: a v2.7 contract (criteria block, Amendments table)
+# at docs/harness/contracts/<id>.md with impact map row src/a.ts, pointed at by STATE.
+contract27() {
+  id=$1; shift
+  mkdir -p docs/harness/contracts
+  {
+    echo "# SPRINT CONTRACT — $id"
+    echo
+    echo "- [x] \`service\`"
+    echo
+    echo "### RED (recorded before EXECUTE)"
+    echo "\`npm test\` exit 1: AssertionError: expected 403, got 200"
+    echo
+    echo "## Impact map"
+    echo
+    echo "| Path | Change | Status |"
+    echo "|---|---|---|"
+    echo "| \`src/a.ts\` | new | new |"
+    echo
+    echo "## Success criteria"
+    echo
+    echo '```criteria'
+    for l in "$@"; do echo "$l"; done
+    echo '```'
+    echo
+    echo "## Amendments"
+    echo
+    echo "| Date | Change | Reason | Approved by |"
+    echo "|---|---|---|---|"
+  } > "docs/harness/contracts/$id.md"
+  state docs/harness "docs/harness/contracts/$id.md"
+}

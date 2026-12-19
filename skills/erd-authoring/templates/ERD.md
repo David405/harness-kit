@@ -15,6 +15,45 @@
 - **Approach:**
 - **MVP delivery shape:**
 
+## Intake
+
+> S0. Every requirement is quoted **verbatim** from its source (brief, PRD, ticket, the human's
+> message) with a stable ID. Paraphrase goes in the ERD, never here. Every `R-n` must be traced
+> by at least one acceptance criterion below (gate check 14).
+
+| R-n | Source | Quote | Type | Explicit/Implied |
+| --- | --- | --- | --- | --- |
+| R-1 | <brief, dated> | "<exact words>" | functional / non-functional / deliverable / constraint | explicit |
+
+### Rubric
+
+> Only when the work will be graded (an assignment, a tender). One row per rubric line. No rubric
+> given → write the inferred one, mark it INFERRED, and list it under Open Questions.
+
+| Rubric line | Weight | Requirements | How a grader would observe it |
+| --- | --- | --- | --- |
+|  |  |  |  |
+
+### Ambiguity log
+
+| # | Ambiguity | Default assumption | Cost if wrong |
+| --- | --- | --- | --- |
+|  |  |  |  |
+
+> **Stop rule.** While a required input is missing (the brief, the code, a rubric), keep a line
+> starting `BLOCKED: missing input` here. Check 14 refuses any contract that cites a BLOCKED ERD.
+
+## Constraints and Rules
+
+> Binding on every slice and contract under this ERD. Contracts inherit them **by ID** and may not
+> weaken them. Say how each is enforced: a gate check, a test, or "review" if only a person can.
+> A brownfield repo's own rules (learned at ONBOARD) go here and override kit defaults unless the
+> human says otherwise.
+
+| CON-n | Rule | Enforced by |
+| --- | --- | --- |
+| CON-1 |  |  |
+
 ## Goals and Non-Goals
 
 ### Goals
@@ -62,9 +101,11 @@ Diagrams and boundaries live in [`architecture.md`](./architecture.md).
 
 Each criterion must be falsifiable — name how it is verified, not "works correctly".
 
-| Criterion / signal | Source | Verification method | Owner |
-| --- | --- | --- | --- |
-|  |  |  |  |
+| AC | Criterion / signal | Traces | Verification method | Owner |
+| --- | --- | --- | --- | --- |
+| AC-1 |  | R-1 |  |  |
+
+> **Traces** lists the `R-n` (and `CON-n`) each criterion covers. Contracts cite these `AC-n` IDs.
 
 ## API / Data Contracts
 

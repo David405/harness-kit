@@ -38,16 +38,21 @@ The agent stops at every gate and waits for a human. Do not run stages together.
 
 | Stage | Produce | Gate |
 |-------|---------|------|
-| **S0 Frame** | Input inventory (brief, PRD, designs, tickets, related repos, code to reuse); executive summary; goals; **non-goals** | Human confirms the scope boundary |
+| **S0 Frame** | **Intake**: input inventory (brief, PRD, designs, tickets, related repos, code to reuse) with every requirement quoted verbatim as `R-n`, rubric if graded, ambiguity log, `BLOCKED: missing input` while anything required is missing; executive summary; goals; **non-goals** | Human confirms the scope boundary and that nothing is BLOCKED |
 | **S1 Decisions** | Every decision the ERD must lock — `Topic \| Options \| Recommendation \| Status`. **No design written yet** | Human locks or defers each; deferrals become Open Questions with an owner and needed-by |
 | **S2 Design** | `architecture.md` — mental model, diagram, boundaries, control flows, data ownership | Human confirms the shape |
-| **S3 Contracts** | ERD design sections: standards, API/event/data contracts, error model, acceptance criteria, risks | Human confirms contracts and falsifiable criteria |
+| **S3 Contracts** | ERD design sections: **Constraints and Rules** (`CON-n`, each with how it is enforced), standards, API/event/data contracts, error model, acceptance criteria (`AC-n`, each tracing its `R-n`), risks | Human confirms contracts and falsifiable criteria |
 | **S4 Slices** | `Implementation plan: Feature slices` **plus** the `FEATURES.json` seed | Human PASS |
 
 **S1 is the load-bearing stage.** Decisions elicited before prose is written are decisions that do
 not resurface later as a string of one-line lock contracts, or as reversals of already-written text.
 
 ## Rules that matter
+
+- **Every build contract cites an ERD slice (D10).** Work inside an existing ERD adds a slice by
+  ERD amendment (one row plus its `FEATURES.json` entry, human-approved) instead of skipping the
+  ERD. Only `hotfix` (with a retro contract), `ops-docs` and audit profiles may cite `slice: none`.
+  Gate check 14 enforces the chain: `R-n` → ERD `AC-n` → slice → contract criteria.
 
 - **Slices are written last**, only after S0–S3 are stable.
 - Slice 1 is scaffolding for a deployable service; **N/A** for a library, contract or docs target.
