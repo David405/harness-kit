@@ -25,6 +25,9 @@
 | --- | --- | --- | --- | --- |
 | R-1 | <brief, dated> | "<exact words>" | functional / non-functional / deliverable / constraint | explicit |
 
+Every requirement of type **deliverable** becomes a `D-n` line in the contract's deliverables block
+(file and the sections the brief names, or `human:` for steps only a person can do).
+
 ### Rubric
 
 > Only when the work will be graded (an assignment, a tender). One row per rubric line. No rubric

@@ -299,6 +299,17 @@
       "passedAt": "2026-12-19",
       "mergeSha": "4baaea409239591c07f070a3cab00a242e31dee1",
       "reviewRef": "docs/harness/reviews/KIT-GATES-003.md"
+    },
+    {
+      "id": "KIT-WORKFLOW-003A2a",
+      "name": "Fixes that prove themselves: prove-fix.sh, checks 19-21 (ERD-KIT-027 slice 3a)",
+      "priority": 5,
+      "verify": "bash tests/run.sh proof",
+      "status": "PASS",
+      "notes": "From ERD-KIT-027 slice 3, first half (D1, 2026-12-19): AC-11, AC-12. PASS 2026-12-19 on David's decision (\"yes\"); merged as #28 (merge 39ad5c3, change ca0a0cf); CI green on Linux and macOS",
+      "passedAt": "2026-12-19",
+      "mergeSha": "39ad5c3919fabcbcd75a523a4c869beec8cb84ec",
+      "reviewRef": "docs/harness/reviews/KIT-WORKFLOW-003A2a.md"
     }
   ],
   "description": "PASS entries, moved out of FEATURES.json (v2.7). Entries marked \"evidence\": \"pre-2.7\" were accepted before PASS needed passedAt, mergeSha and reviewRef."

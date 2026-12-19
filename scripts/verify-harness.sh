@@ -86,6 +86,7 @@ run_py() {
       "FAIL "*) fail "${ev_line#FAIL }" ;;
       "SKIP "*) skip "${ev_line#SKIP }" ;;
       "WARN "*) warn "${ev_line#WARN }" ;;
+      "HUMAN "*) printf '  HUMAN %s\n' "${ev_line#HUMAN }" ;;
       "INFO "*) printf '        %s\n' "${ev_line#INFO }" ;;
       "") ;;
       *) fail "harness_evidence.py $1: unexpected output: $ev_line" ;;
@@ -404,6 +405,12 @@ if [ -n "$contract_file" ] && [ -f "$contract_file" ]; then
   else
     skip "changed tests and claims (no base: pass --base, or run \`git remote set-head origin -a\`)"
   fi
+fi
+
+# --- 18. deliverables; 22. findings register (v2.7, when the contract asks) ----
+if [ -n "$contract_file" ] && [ -f "$contract_file" ]; then
+  run_py "$HERE/harness_deliverables.py" deliverables "$contract_file" "${HDIR:-$(dirname "$CONTRACTS_DIR")}"
+  run_py "$HERE/harness_deliverables.py" findings "$contract_file" "${HDIR:-$(dirname "$CONTRACTS_DIR")}"
 fi
 
 # --- 11-13. tests: layout, plan and budget, focused/skipped, mocking (v2.7) ---

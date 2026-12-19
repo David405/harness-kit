@@ -1,0 +1,1 @@
+ev_base; printf '## What changed\n\nx\n\n## Production differences\n\nx\n\n## Alerts\n\nx\n' > README.md; manifest 'D-1 | file: THREAT_MODEL.md | sections: @threat-model' 'D-2 | file: README.md | sections: What changed, Production differences, Alerts'; ev_commit

@@ -1,0 +1,3 @@
+exit=1
+line=FAIL  deliverables: D-4 docs/session-export.md:2 looks like a secret (GitHub token): redact it
+noline=ghp_abcdefghijklmnopqrstuvwxyz0123456789

@@ -105,6 +105,20 @@ Do **not** paste this contract, `FEATURES.json` IDs, harness-review output, or
 - **Failure reason:** `<the assertion message — not "module not found">`
 - **Captured:** `<ISO-8601>`
 
+### Deliverables (graded or handed-over work)
+
+One line per required file and its sections, from the brief at intake (gate check 18). `@threat-model`,
+`@findings` and `@agent-log` expand to those templates' sections. `human:` steps are shown, never
+marked done by the agent.
+
+```deliverables
+D-1 | file: THREAT_MODEL.md | sections: @threat-model
+D-2 | file: README.md | sections: <What changed>, <Production differences>, <Alerts>
+D-3 | file: docs/harness/findings/<ID>.md | sections: @findings
+D-4 | file: AGENT_LOG.md | sections: @agent-log | export: <docs/session-export.md>
+D-5 | human: <add collaborator …>
+```
+
 ### Proof tests (fixes and security work)
 
 One line per proof test. `files` may not exist at base; `prove-fix.sh` copies only them into a clean

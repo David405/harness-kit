@@ -1,0 +1,1 @@
+ev_base; proof_block 'P-1 | proves: AC-1 | files: test/unit/test_screen.py | cmd: python3 test/unit/test_screen.py'; register --no-checked "F-1 | High | src/svc.py | confirmed | fixed | P-1 | "; manifest 'D-3 | file: docs/harness/findings/FX-001.md | sections: @findings'; ev_commit
