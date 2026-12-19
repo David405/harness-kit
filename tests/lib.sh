@@ -299,3 +299,40 @@ agent_log() {
     echo "| Step | Agent / model | Produced | Verified by | Corrected or rejected (why) |"; echo "|---|---|---|---|---|"
     for r in "$@"; do echo "| $r |"; done; } > AGENT_LOG.md
 }
+
+# --- slice 7a: brownfield onboarding ----------------------------------------------
+# bf_repo [red]: a brownfield Node-style repo (no Node needed): colocated specs, CONTRIBUTING
+# rules, an ESLint config, a CI workflow, a CLAUDE.md. With "red", its tests fail.
+bf_repo() {
+  mkrepo
+  mkdir -p src scripts .github/workflows
+  printf '{\n  "name": "svc",\n  "scripts": {\n    "test": "sh scripts/test.sh",\n    "lint": "sh scripts/lint.sh"\n  }\n}\n' > package.json
+  echo '{}' > package-lock.json
+  echo 'export const screen = (a: string) => a !== "0xBAD";' > src/screen.ts
+  echo "it('refuses a sanctioned address', () => {});" > src/screen.spec.ts
+  if [ "${1:-}" = red ]; then printf 'echo "1 failing"\nexit 1\n' > scripts/test.sh
+  else printf 'echo "3 passing"\nexit 0\n' > scripts/test.sh; fi
+  echo 'exit 0' > scripts/lint.sh
+  # shellcheck disable=SC2016  # literal Markdown backticks
+  printf '# Contributing\n\n## Rules\n\n- Tests live next to the code they\n  test, as `*.spec.ts` files.\n- Never mock the database; use the docker test database.\n' > CONTRIBUTING.md
+  echo '{ "rules": { "no-console": "error" } }' > .eslintrc.json
+  printf 'name: ci\non: [push]\njobs:\n  test:\n    runs-on: ubuntu-latest\n    steps:\n      - run: npm ci\n      - run: npm test\n' > .github/workflows/ci.yml
+  printf '# Project notes\n\nAll money values are integers in kobo.\n' > CLAUDE.md
+  git add -A && git commit -q -m brownfield && git push -q origin main
+}
+# asis_erd <con-row...> [-- <divergence-row...>]: docs/harness/erd/ERD-ASIS.md
+#   con-row: "CON-1 | rule | CONTRIBUTING.md | quote"   divergence-row: "roots | src | CON-1"
+asis_erd() {
+  mkdir -p docs/harness/erd
+  { echo "# ERD-ASIS — svc: as-is"; echo; echo "## Constraints and Rules"; echo
+    echo "| CON | Rule | Source | Quote |"; echo "|---|---|---|---|"
+    while [ $# -gt 0 ] && [ "$1" != -- ]; do echo "| $1 |"; shift; done
+    [ "${1:-}" = -- ] && shift
+    echo; echo "## Divergences from kit defaults"; echo
+    echo "| Kit default | Repo | Source |"; echo "|---|---|---|"
+    for r in "$@"; do echo "| $r |"; done; } > docs/harness/erd/ERD-ASIS.md
+}
+# gate_mode <report-only|blocking>: add the Gate mode line to docs/harness/STATE.md
+gate_mode() {
+  printf '\n## Gate\n\n- **Gate mode:** %s\n' "$1" >> docs/harness/STATE.md
+}

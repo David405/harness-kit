@@ -40,6 +40,12 @@ NON_OVERRIDABLE = {
     "skip": "unexplained skips",
     "plan": "the test plan",
     "test-plan": "the test plan",
+    "proof": "proof tests",
+    "evidence": "evidence rows",
+    "red": "the recorded RED",
+    "amendments": "scope amendments",
+    "pass": "human-only PASS",
+    "gate-mode": "gate mode",
 }
 TEST_FILE = [
     r"\.(spec|test)\.(ts|tsx|js|jsx|mjs|cjs)$",

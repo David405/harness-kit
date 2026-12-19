@@ -2,6 +2,8 @@
 
 ## Last run
 
+- 2026-12-19 — KIT-ONBOARD-027A: BASELINE 183/183, RED 4/25, GREEN 208/208; strict gate green with --run-verify --prove; self-reviewed; PENDING_REVIEW
+- 2026-12-19 — KIT-WORKFLOW-003A2b merged (#29, cc0ebfe) and PASS on David's decision; slice 7 split into 027A + 027B (D1)
 - 2026-12-19 — KIT-WORKFLOW-003A2b: BASELINE 156/156, RED 3/27, GREEN 183/183; strict gate green with --run-verify --prove; self-reviewed; PENDING_REVIEW
 - 2026-12-19 — KIT-WORKFLOW-003A2a merged (#28, 39ad5c3) and PASS on David's decision
 - 2026-12-19 — KIT-WORKFLOW-003A2a: BASELINE 125/125, RED 1/30, GREEN 156/156; strict gate green with --run-verify --prove; self-reviewed; PENDING_REVIEW
@@ -17,14 +19,14 @@
 
 ## Current contract
 
-- **Feature ID:** KIT-WORKFLOW-003A2b
-- **Path:** `docs/harness/contracts/KIT-WORKFLOW-003A2b.md`
+- **Feature ID:** KIT-ONBOARD-027A
+- **Path:** `docs/harness/contracts/KIT-ONBOARD-027A.md`
 - **Profile:** service
 - **Status:** PENDING_REVIEW (2026-12-19); awaiting publish
 
 ## Current branch
 
-- **Feature branch:** feat/kit-027-s3b-deliverables
+- **Feature branch:** feat/kit-027-s7-onboard
 - **Confirmed by human:** yes, 2026-12-19
 
 ## Human-attention inbox

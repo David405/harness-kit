@@ -183,3 +183,4 @@ fi
 
 echo "harness-kit: linked $count skills into $MERGE_DIR"
 echo "  upgrade: git submodule update --remote $rel && ./$rel/scripts/setup-harness-kit.sh"
+echo "  next, for a repo with existing code: ONBOARD O1, ./$rel/scripts/onboard.sh detect (skills/harness-onboard)"

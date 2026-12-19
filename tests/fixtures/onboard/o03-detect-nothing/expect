@@ -1,0 +1,3 @@
+line=detect exit=0
+line=Nothing detected: no stack file, lockfile or command. Ask the human before going on (O1 gate).
+noline=- node
