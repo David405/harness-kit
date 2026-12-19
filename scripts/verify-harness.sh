@@ -8,6 +8,7 @@
 #   ./verify-harness.sh --strict        # a skip becomes a failure
 #   ./verify-harness.sh --contract <id> # check a specific contract
 #   ./verify-harness.sh --base <ref>    # diff base for scope containment (default: origin/HEAD)
+#   ./verify-harness.sh --run-verify    # also run the active feature's FEATURES.json verify command
 #
 # Harness state (contracts, STATE.md) is read from the first of:
 #   $HARNESS_DIR · docs/harness (committed, v2.7 default) · skills/.harness · .harness (legacy)
@@ -15,13 +16,14 @@
 # CI and any editor hook invoke THIS script. Never reimplement a check elsewhere.
 set -u
 
-STRICT=0; CONTRACT=""; BASE=""
+STRICT=0; CONTRACT=""; BASE=""; RUN_VERIFY=0
 while [ $# -gt 0 ]; do
   case "$1" in
     --strict) STRICT=1 ;;
     --contract) shift; CONTRACT="${1:-}" ;;
     --base) shift; BASE="${1:-}" ;;
-    -h|--help) sed -n '2,14p' "$0"; exit 0 ;;
+    --run-verify) RUN_VERIFY=1 ;;
+    -h|--help) sed -n '2,15p' "$0"; exit 0 ;;
     *) echo "unknown argument: $1" >&2; exit 2 ;;
   esac
   shift
@@ -30,6 +32,11 @@ done
 fails=0; skips=0
 pass() { printf '  PASS  %s\n' "$1"; }
 fail() { printf '  FAIL  %s\n' "$1"; fails=$((fails + 1)); }
+# warn: a report, not a violation; --strict makes it one (checks 16, 17).
+warn() {
+  if [ "$STRICT" -eq 1 ]; then fail "$1"
+  else printf '  WARN  %s\n' "$1"; fi
+}
 skip() {
   if [ "$STRICT" -eq 1 ]; then fail "$1 (skipped, and --strict is on)"
   else printf '  SKIP  %s\n' "$1"; skips=$((skips + 1)); fi
@@ -60,6 +67,32 @@ run_tests() {
     3) skip "$msg" ;;
     *) fail "harness_tests.py $1 errored: $out" ;;
   esac
+}
+
+# Evidence, PASS records, stale reviews and size budgets live in harness_evidence.py.
+EVIDENCE_PY="$HERE/harness_evidence.py"
+# run_ev <args>: report every "KIND msg" line the helper prints (it may print several).
+run_ev() {
+  ev_out=$(python3 "$EVIDENCE_PY" "$@" 2>&1); ev_rc=$?
+  if [ "$ev_rc" -ne 0 ]; then fail "harness_evidence.py $1 errored: $ev_out"; return; fi
+  while IFS= read -r ev_line; do
+    case "$ev_line" in
+      "PASS "*) pass "${ev_line#PASS }" ;;
+      "FAIL "*) fail "${ev_line#FAIL }" ;;
+      "SKIP "*) skip "${ev_line#SKIP }" ;;
+      "WARN "*) warn "${ev_line#WARN }" ;;
+      "INFO "*) printf '        %s\n' "${ev_line#INFO }" ;;
+      "") ;;
+      *) fail "harness_evidence.py $1: unexpected output: $ev_line" ;;
+    esac
+  done <<EOF
+$ev_out
+EOF
+}
+# gate_base: the diff base, for checks that need one outside the contract checks.
+gate_base() {
+  if [ -n "$BASE" ]; then echo "$BASE"
+  else git rev-parse --abbrev-ref origin/HEAD 2>/dev/null || echo origin/master; fi
 }
 
 # State resolution. Committed state (docs/harness) lets CI run the contract checks
@@ -120,6 +153,11 @@ PY
   fi
 else
   skip "FEATURES.json: not present"
+fi
+
+# --- 1b. PASS entries carry their proof (v2.7 ledger: FEATURES.archive.json) -------
+if [ -f FEATURES.json ] || [ -f FEATURES.archive.json ]; then
+  run_ev records "$(gate_base)"
 fi
 
 # --- 2. every PENDING_REVIEW has a contract ----------------------------------
@@ -332,6 +370,13 @@ else
   skip "traceability (no active contract: name it in STATE.md or pass --contract)"
 fi
 
+# --- 15. every criterion has a passing evidence row (v2.7) -------------------
+if [ -n "$contract_file" ] && [ -f "$contract_file" ]; then
+  run_ev evidence "$contract_file" "${HDIR:-$(dirname "$CONTRACTS_DIR")}"
+else
+  skip "evidence (no active contract: name it in STATE.md or pass --contract)"
+fi
+
 # --- 11-13. tests: layout, plan and budget, focused/skipped, mocking (v2.7) ---
 # Repo conventions in the AGENTS.md ```tests block override the kit defaults (CON-12),
 # except the controls CON-13 makes non-overridable (focused tests, unexplained skips).
@@ -345,6 +390,18 @@ else
   for c in "test layout" "test plan" "focused/skipped tests" "module-path mocking"; do
     skip "$c (no active contract and base: name it in STATE.md or pass --contract, and --base)"
   done
+fi
+
+# --- 16. merged work left in PENDING_REVIEW; 17. size budgets ------------------
+if [ -f FEATURES.json ] && git rev-parse --git-dir >/dev/null 2>&1; then
+  run_ev stale "$CONTRACTS_DIR" "$(gate_base)"
+fi
+run_ev size
+
+# --- --run-verify: the active feature's own verify command ----------------------
+if [ "$RUN_VERIFY" -eq 1 ]; then
+  if [ -n "$contract_file" ] && [ -f "$contract_file" ]; then run_ev verify "$contract_file"
+  else fail "--run-verify: no active contract"; fi
 fi
 
 # --- 10. STATE inbox does not reference finished work ------------------------
@@ -370,6 +427,10 @@ for line in text[start:]:
     section.append(line)
 
 feats = {f["id"]: f.get("status") for f in json.load(open("FEATURES.json")).get("features", [])}
+try:  # v2.7: PASS entries live in the archive
+    feats.update({f["id"]: f.get("status") for f in json.load(open("FEATURES.archive.json")).get("features", [])})
+except (OSError, ValueError):
+    pass
 
 # Only ids that exist in this ledger can be stale. An id absent from the ledger is
 # either planned work not yet created, or an id belonging to another repo, or part

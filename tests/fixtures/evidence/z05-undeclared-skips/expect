@@ -1,0 +1,3 @@
+exit=0
+line=SKIP  size: AGENTS.md (no agents-lines in the AGENTS.md budgets block)
+line=SKIP  size: active ledger (v2.6 ledger: no FEATURES.archive.json)

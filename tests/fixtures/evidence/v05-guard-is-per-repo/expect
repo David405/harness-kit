@@ -1,0 +1,2 @@
+exit=1
+line=FAIL  verify command for FX-001 (test -f no-such-file) exited 1

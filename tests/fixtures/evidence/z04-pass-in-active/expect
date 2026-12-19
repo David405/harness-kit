@@ -1,0 +1,3 @@
+exit=1
+line=WARN  size: active ledger holds PASS entries (move them to FEATURES.archive.json): FX-OLD
+line=FAIL  PASS records: FX-OLD: passedAt missing

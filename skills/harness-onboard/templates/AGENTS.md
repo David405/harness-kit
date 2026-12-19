@@ -68,6 +68,15 @@ budget.integration: <4>
 mocking.module-path: <banned | allowed>
 # Not settable here (CON-13): focused tests, skips without a ledger ID, the test plan itself.
 ```
+- **Budgets:** this repo's numbers for gate checks 16 and 17. The kit ships none; leave a key out
+  and that check skips with the reason. ONBOARD proposes values from the repo's history:
+
+```budgets
+stale-days: <days a merged feature may stay PENDING_REVIEW before it is reported>
+agents-lines: <maximum lines for this file>
+```
+- **Ledger:** `FEATURES.json` holds FAIL and PENDING_REVIEW; PASS entries move to
+  `FEATURES.archive.json` with `passedAt`, `mergeSha` and `reviewRef` (gate check 1)
 - **Lint / typecheck / clippy / fmt:** <as applicable>
 - **Commits:** <convention, e.g. conventional commits>
 - **Sprint contracts:** `docs/harness/contracts/<feature-id>.md`, committed (legacy repos: `skills/.harness/contracts/`, local)
