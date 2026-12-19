@@ -1,0 +1,1 @@
+mkrepo; erd27 ERD-FX; git checkout -q -b feat/x; git add -A; git commit -qm e; git push -q origin HEAD:main; contract27 FX-001 "AC-1 | slice: ERD-FX#1 | traces: R-1, R-2, CON-1 | observable: fixture"; mkdir -p src; echo a > src/a.ts; git add -A; git commit -qm c

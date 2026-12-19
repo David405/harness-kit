@@ -33,7 +33,8 @@ git submodule update --remote harness-kit
 
 Rules and skills are instructions to a model that can misread them under load. A gate is a fact.
 It checks ledger integrity, that skills and rules will load, that every `[GROUNDED]` path exists, that
-the diff is contained by the impact map, and that RED was recorded and failed on an assertion.
+the diff is contained by the impact map, that RED was recorded and failed on an assertion, and that
+the contract's criteria trace back to an ERD slice and its quoted requirements (check 14).
 **CI runs it again** — a local green is not evidence.
 
 Harness state is committed under `docs/harness/` (contracts, evidence, reviews, `STATE.md`), so CI
@@ -74,6 +75,18 @@ See `rules/README.md` for the ownership tiers and when to add a tenth.
 Each skill bundles its forms in `skills/<name>/templates/`.
 
 ## How the pieces fit
+
+The flow for building:
+
+```
+PLAN / RESEARCH  →  ERD  →  SPRINT CONTRACT (one slice)  →  TDD  →  VERIFY  →  REVIEW  →  human PASS / merge
+ Intake: R-n        CON-n rules, AC-n,     criteria block      RED → GREEN   gate     record
+ quoted verbatim    slices + FEATURES seed  cites ERD#slice
+```
+
+Check 14 holds the chain together: every contract criterion cites a real ERD slice and IDs the ERD
+defines, and every quoted requirement is covered by some criterion. A contract that widens its own
+Impact map in a PR without an **Amendments** row fails check 7.
 
 - **`AGENTS.md`** (in the consumer repo) — the single agent entrypoint; tool-agnostic, read natively.
 - **`FEATURES.json`** — the ledger. `FAIL` → `PENDING_REVIEW` → `PASS`; every `verify` is a runnable command.

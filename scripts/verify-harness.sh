@@ -35,6 +35,21 @@ skip() {
   else printf '  SKIP  %s\n' "$1"; skips=$((skips + 1)); fi
 }
 
+# v2.7 traceability and containment live in harness_trace.py (Markdown table parsing).
+HERE=$(cd "$(dirname "$0")" && pwd)
+TRACE="$HERE/harness_trace.py"
+# run_trace <args>: run the helper and report its one-line result as pass/fail/skip.
+run_trace() {
+  out=$(python3 "$TRACE" "$@" 2>&1) && rc=0 || rc=$?
+  msg=${out#* }
+  case "$rc" in
+    0) pass "$msg" ;;
+    1) fail "$msg" ;;
+    3) skip "$msg" ;;
+    *) fail "harness_trace.py $1 errored: $out" ;;
+  esac
+}
+
 # State resolution. Committed state (docs/harness) lets CI run the contract checks
 # instead of skipping them; the legacy local paths keep v2.6 consumers working.
 legacy_note=""
@@ -236,7 +251,12 @@ fi
 if [ -n "$contract_file" ] && [ -f "$contract_file" ] && git rev-parse --git-dir >/dev/null 2>&1; then
   base="$BASE"
   [ -n "$base" ] || base=$(git rev-parse --abbrev-ref origin/HEAD 2>/dev/null || echo origin/master)
-  if git rev-parse --verify -q "$base" >/dev/null; then
+  if git rev-parse --verify -q "$base" >/dev/null && python3 "$TRACE" is-v27 "$contract_file"; then
+    # v2.7 contract: only Impact map and Amendments rows declare files, and the impact
+    # map may not grow since base without an amendment (D1-R safeguard b).
+    state_dir=${HDIR:-$(dirname "$CONTRACTS_DIR")}
+    run_trace contain "$contract_file" "$base" "$state_dir"
+  elif git rev-parse --verify -q "$base" >/dev/null; then
     undeclared=""
     # Glob rows in the impact map (e.g. `tests/fixtures/**`) declare every file they match,
     # the same way check 6 already reads them.
@@ -290,6 +310,14 @@ if [ -n "$contract_file" ] && [ -f "$contract_file" ]; then
   fi
 else
   skip "RED artifact (no active contract: name it in STATE.md or pass --contract)"
+fi
+
+# --- 14. requirements trace to slices and contracts (v2.7) -------------------
+if [ -n "$contract_file" ] && [ -f "$contract_file" ]; then
+  erd_dir=${HDIR:-$(dirname "$CONTRACTS_DIR")}/erd
+  run_trace trace "$contract_file" "$erd_dir"
+else
+  skip "traceability (no active contract: name it in STATE.md or pass --contract)"
 fi
 
 # --- 10. STATE inbox does not reference finished work ------------------------

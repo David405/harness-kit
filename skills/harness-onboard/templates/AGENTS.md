@@ -58,7 +58,7 @@ src/           # <or crates/, contracts/, …>
 - **Test command:** <must pass before merge — stack-specific>
 - **Lint / typecheck / clippy / fmt:** <as applicable>
 - **Commits:** <convention, e.g. conventional commits>
-- **Sprint contracts:** `docs/harness/contracts/<feature-id>.md`, committed (legacy repos: `docs/harness/contracts/`)
+- **Sprint contracts:** `docs/harness/contracts/<feature-id>.md`, committed (legacy repos: `skills/.harness/contracts/`, local)
 - **Audit contracts:** the `solidity-audit` skill → contracts path
 - **Work-type profiles:** `service` | `http-api` | `solidity-build` | `solidity-audit` | `ops-docs` | `code-audit` | `product-erd`
 - **Always-on rules:** linked into the editor's rules directory and assembled into this file below;

@@ -19,6 +19,28 @@ v2.7 makes the **flow** the product:
 
 Every artifact carries IDs, so a chain runs unbroken from a quoted requirement to a passing, rerunnable check: **R → CON/AC → slice → contract AC → proof test → evidence row → review record → PASS.** An agent that strays breaks the chain, and a gate check fails.
 
+## Intake
+
+Quoted verbatim from David's messages (chat, 17–18 Dec 2026). Paraphrase lives in the rest of this ERD.
+
+| R-n | Source | Quote | Type | Explicit/Implied |
+| --- | --- | --- | --- | --- |
+| R-1 | David, 18 Dec 06:04 | "the goal of the harness-kit is to take away the freedom of the agents to hallucinate or stray away from the goal of the task while delivering the highest standard/quality of work and proof the work that has been done" | non-functional | explicit |
+| R-2 | David, 18 Dec 06:04 | "these changes should go into the harness-kit first before any it is onboarded or installed on any product" | constraint | explicit |
+| R-3 | David, 18 Dec 06:13 | "the flow for building is planning/research -> generates an erd with contstraints/rules/features -> sprint contract for a slice" | functional | explicit |
+| R-4 | David, 18 Dec 06:25 | "onboarding should include the agent learning the architecture, structure, constraint, best practices and rules of a project/repo and these should override the harness' own coding philosophies" … "unless otherwise states" | functional | explicit |
+| R-5 | David, 18 Dec 05:55 | "recommend a practical way to automate daily code reviews so the agent does not repeat old findings or create duplicate reports" | functional | explicit |
+| R-6 | David, 17 Dec | "all tests in done in a separate folder for the actual code, supports unit, e2e and integration tests but not too many test cases that a human cannot review or follow up" | functional | explicit |
+| R-7 | David, 17 Dec | "the tests should use fakes and real datasource where necessary" | functional | explicit |
+| R-8 | David, standing instruction | "always write a detailed log of changes and their verification after eac work" | deliverable | explicit |
+| R-9 | David, 18 Dec 05:55 | "Keep tasks, decisions, findings, verification results, and remaining work current and traceable across sessions." | non-functional | explicit |
+
+### Ambiguity log
+
+| # | Ambiguity | Default assumption | Cost if wrong |
+| --- | --- | --- | --- |
+| 1 | Interview assignment (Relay) not received | Plan the kit without it; run it through intake when it arrives | Medium: kit features it needs may be missing (mitigated by the §5.2 dry run in KIT-WORKFLOW-003) |
+
 ## Goals and Non-Goals
 
 ### Goals
@@ -92,28 +114,28 @@ Three layers change:
 
 The release is done when every AC below passes with an evidence row. Each traces to a goal and to the KIT-WORKFLOW-003 criterion it implements.
 
-| AC | Done signal | Goal | From |
-|---|---|---|---|
-| AC-1 | ERD S0 has an intake section: quoted requirements `R-n`, rubric mapping, ambiguity log, `BLOCKED: missing input` stop rule | G-1 | AC-P1, P2 |
-| AC-2 | ERD has a **Constraints and Rules** section with `CON-n`, each naming how it is enforced | G-1, G-3 | new |
-| AC-3 | Check 14: contract AC → ERD slice → R/CON, no orphans either way; a build contract without a slice fails (D10) | G-1, G-3 | AC-P3, C1 |
-| AC-4 | Contract `criteria` block parses; Amendments table; check 7 accepts an out-of-map file only with an amendment | G-3 | AC-C1, C2 |
-| AC-5 | `EVIDENCE.md` one row per AC; check 15 blocks PENDING_REVIEW on a missing or failing row | G-2 | AC-V1, V2, V3 |
-| AC-6 | PASS needs `passedAt`, `mergeSha`, `reviewRef` (check 1); stale PENDING_REVIEW warning (check 16) | G-2, G-4 | AC-T1, T2 |
-| AC-7 | State under `docs/harness/`; resume drill passes from a fresh clone | G-4 | AC-C3, T3 |
-| AC-8 | Size budget check 17 (AGENTS.md lines; ledger split into active and archive) | G-4 | AC-T4 |
-| AC-9 | Kit's own FEATURES `verify` fields are runnable commands; `tests/run.sh` runs every check's fixtures in CI | G-5 | new (kit finding) |
-| AC-10 | Test-plan skill and checks 11–13 (KIT-TEST-001) | G-3 | KIT-TEST-001 |
-| AC-11 | `prove-fix.sh`: proof tests fail on an assertion at base, pass at head | G-2, G-3 | AC-V4 |
-| AC-12 | Checks 19 (changed tests), 20 (additive API), 21 (claims cite evidence) | G-3 | AC-V5–V7 |
-| AC-13 | Check 18 deliverable manifest; threat-model skill; findings register; `AGENT_LOG.md` | G-2, G-3 | AC-P4, P5, R5, T5 |
-| AC-14 | Fresh-context review, REVIEW record, bypass rule, shared findings ledger | G-3 | AC-R1–R4 |
-| AC-15 | `publish-verify.sh` catches an orphan branch and a blob mismatch | G-2 | AC-I1, I2 |
-| AC-16 | Daily review: AC-D1–D6 pass on the seeded fixture repo, duplicate ≤ 5%, useful ≥ 50%, all planted Highs found | G-6 | AC-D1–D6 |
-| AC-17 | v2.6 consumer contract still passes the v2.7 gate (CON-5) | — | new |
-| AC-19 | ONBOARD O1–O6 on a fixture brownfield repo: detected commands run green; baseline test inventory recorded; as-is ERD lists the repo's architecture, structure and rules as CON-n with source quotes; ledger triaged; pre-existing findings fingerprinted; gate moves from report-only to blocking only on approval | G-1, G-4 | new (D13) |
-| AC-20 | Precedence: on a fixture whose repo declares its own test layout and style, the kit's defaults (e.g. KIT-TEST-001 layout check 11) defer to the repo and the divergence is recorded; a repo rule that tries to drop a CON-13 control is refused with the control named | G-3 | new (D12) |
-| AC-18 | End-to-end dry run: a fixture "assignment" goes through the whole flow, and every gate check runs and passes | G-1–G-5 | new |
+| AC | Done signal | Goal | From | Traces |
+|---|---|---|---|---|
+| AC-1 | ERD S0 has an intake section: quoted requirements `R-n`, rubric mapping, ambiguity log, `BLOCKED: missing input` stop rule | G-1 | AC-P1, P2 | R-3 |
+| AC-2 | ERD has a **Constraints and Rules** section with `CON-n`, each naming how it is enforced | G-1, G-3 | new | R-1, R-3 |
+| AC-3 | Check 14: contract AC → ERD slice → R/CON, no orphans either way; a build contract without a slice fails (D10) | G-1, G-3 | AC-P3, C1 | R-1, R-3 |
+| AC-4 | Contract `criteria` block parses; Amendments table; check 7 accepts an out-of-map file only with an amendment | G-3 | AC-C1, C2 | R-1 |
+| AC-5 | `EVIDENCE.md` one row per AC; check 15 blocks PENDING_REVIEW on a missing or failing row | G-2 | AC-V1, V2, V3 | R-1, R-8 |
+| AC-6 | PASS needs `passedAt`, `mergeSha`, `reviewRef` (check 1); stale PENDING_REVIEW warning (check 16) | G-2, G-4 | AC-T1, T2 | R-9 |
+| AC-7 | State under `docs/harness/`; resume drill passes from a fresh clone | G-4 | AC-C3, T3 | R-9 |
+| AC-8 | Size budget check 17 (AGENTS.md lines; ledger split into active and archive) | G-4 | AC-T4 | R-9 |
+| AC-9 | Kit's own FEATURES `verify` fields are runnable commands; `tests/run.sh` runs every check's fixtures in CI | G-5 | new (kit finding) | R-1 |
+| AC-10 | Test-plan skill and checks 11–13 (KIT-TEST-001) | G-3 | KIT-TEST-001 | R-6, R-7 |
+| AC-11 | `prove-fix.sh`: proof tests fail on an assertion at base, pass at head | G-2, G-3 | AC-V4 | R-1 |
+| AC-12 | Checks 19 (changed tests), 20 (additive API), 21 (claims cite evidence) | G-3 | AC-V5–V7 | R-1 |
+| AC-13 | Check 18 deliverable manifest; threat-model skill; findings register; `AGENT_LOG.md` | G-2, G-3 | AC-P4, P5, R5, T5 | R-1 |
+| AC-14 | Fresh-context review, REVIEW record, bypass rule, shared findings ledger | G-3 | AC-R1–R4 | R-1 |
+| AC-15 | `publish-verify.sh` catches an orphan branch and a blob mismatch | G-2 | AC-I1, I2 | R-1 |
+| AC-16 | Daily review: AC-D1–D6 pass on the seeded fixture repo, duplicate ≤ 5%, useful ≥ 50%, all planted Highs found | G-6 | AC-D1–D6 | R-5 |
+| AC-17 | v2.6 consumer contract still passes the v2.7 gate (CON-5) | — | new | R-2 |
+| AC-19 | ONBOARD O1–O6 on a fixture brownfield repo: detected commands run green; baseline test inventory recorded; as-is ERD lists the repo's architecture, structure and rules as CON-n with source quotes; ledger triaged; pre-existing findings fingerprinted; gate moves from report-only to blocking only on approval | G-1, G-4 | new (D13) | R-4 |
+| AC-20 | Precedence: on a fixture whose repo declares its own test layout and style, the kit's defaults (e.g. KIT-TEST-001 layout check 11) defer to the repo and the divergence is recorded; a repo rule that tries to drop a CON-13 control is refused with the control named | G-3 | new (D12) | R-4 |
+| AC-18 | End-to-end dry run: a fixture "assignment" goes through the whole flow, and every gate check runs and passes | G-1–G-5 | new | R-2, R-3 |
 
 ## API / Data Contracts (S3)
 

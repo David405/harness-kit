@@ -18,14 +18,18 @@ Focus on correctness over style. Challenge assumptions. Review the change like t
 Before deep code review, locate and read the relevant contract:
 
 0. **Locate the contract** — committed at `docs/harness/contracts/<ID>.md` (in the PR diff), or the
-   legacy local path `docs/harness/contracts/<ID>.md` for repos not yet moved. Read it from disk; flag tool attribution in PR title, body, or commits.
+   legacy local path `skills/.harness/contracts/<ID>.md` for repos not yet moved. Read it from disk; flag tool attribution in PR title, body, or commits.
 1. **Identify contract** — from branch name, commit messages, session context, or `FEATURES.json`
    (`PENDING_REVIEW` entry). Use `AUDIT_CONTRACT` for `solidity-audit`.
 2. **Work-type profile** — note which profile was declared; apply only the gates that apply.
 3. **Scope WILL** — list each promised item; mark **Met / Partial / Missing** with evidence from the diff.
 4. **Scope will NOT** — confirm no out-of-scope work shipped; flag scope creep as a finding.
 5. **File impact map** — compare contract table to actual changed files. Unexpected files or missing
-   promised changes → finding.
+   promised changes → finding. Read every **Amendments** row: an amendment that widened scope is
+   allowed only with a reason and a named approver; one the human didn't approve → finding.
+5a. **Traceability** — read gate check 14's output: each criterion cites a real ERD slice, its traced
+   IDs exist, and every ERD requirement is covered. A criterion that traces to the wrong requirement
+   (passes the gate, misses the intent) is a finding only a reviewer can catch.
 6. **Success criteria** — walk each falsifiable criterion; mark **Pass / Fail / Untested**. Quote the
    observable (command output, status + body, revert, log field, finding ID, etc.).
 7. **Quality gates** — trust-boundary, partial/optional, http-api schema/envelope, solidity-build,
