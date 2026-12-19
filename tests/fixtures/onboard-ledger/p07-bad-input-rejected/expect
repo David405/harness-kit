@@ -1,0 +1,3 @@
+line=fingerprint: line 2 is not "path:line[:col]: message" or findings JSON; nothing recorded
+line=exit=1
+line=ledger=absent

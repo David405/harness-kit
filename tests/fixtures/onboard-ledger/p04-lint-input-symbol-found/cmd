@@ -1,0 +1,1 @@
+sh @KIT@/scripts/onboard.sh fingerprint lint.txt; cat docs/harness/reviews/findings.events.jsonl

@@ -336,3 +336,26 @@ asis_erd() {
 gate_mode() {
   printf '\n## Gate\n\n- **Gate mode:** %s\n' "$1" >> docs/harness/STATE.md
 }
+
+# --- slice 7b: ledger triage and fingerprints -------------------------------------
+# sl_repo: a "stuck ledger": FX-001 merged with evidence; FX-002 contract only on feat/x;
+# FX-003 no contract; FX-004 merged without evidence; FX-005 PASS without proof fields.
+sl_repo() {
+  mkrepo
+  mkdir -p docs/harness/contracts docs/harness/evidence
+  for id in FX-001 FX-004; do echo "# SPRINT CONTRACT — $id" > "docs/harness/contracts/$id.md"; done
+  echo "# EVIDENCE — FX-001" > docs/harness/evidence/FX-001.md
+  f() { printf '{"id":"%s","name":"%s","verify":"bash tests/run.sh","status":"%s"}' "$1" "$1" "$2"; }
+  printf '{"project":"fixture","features":[%s,%s,%s,%s,%s]}\n' "$(f FX-001 PENDING_REVIEW)" "$(f FX-002 PENDING_REVIEW)" \
+    "$(f FX-003 PENDING_REVIEW)" "$(f FX-004 PENDING_REVIEW)" "$(f FX-005 PASS)" > FEATURES.json
+  git add -A && git commit -q -m "FX-001 FX-004 merged" && git push -q origin main
+  git checkout -q -b feat/x
+  echo "# SPRINT CONTRACT — FX-002" > docs/harness/contracts/FX-002.md
+  git add -A && git commit -q -m "FX-002 in progress"
+}
+# code_file: src/pay.ts with two functions; the second line of refund() is the flagged one.
+code_file() {
+  mkdir -p src
+  printf '%s\n' 'export function charge(n: number) {' '  return n;' '}' '' \
+    'export function refund(n: number) {' "${1:-  return n * 2; // TODO cap refunds}" '}' > src/pay.ts
+}

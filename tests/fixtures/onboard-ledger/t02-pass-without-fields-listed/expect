@@ -1,0 +1,2 @@
+line=## PASS entries without proof fields
+line=- FX-005: marked `pre-2.7` when the archive is created

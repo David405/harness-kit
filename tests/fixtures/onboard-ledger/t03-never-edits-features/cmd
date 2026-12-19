@@ -1,0 +1,1 @@
+sum1=$(cksum FEATURES.json); sh @KIT@/scripts/onboard.sh triage >/dev/null; [ "$sum1" = "$(cksum FEATURES.json)" ] && echo unchanged || echo CHANGED

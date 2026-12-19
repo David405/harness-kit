@@ -1,0 +1,1 @@
+sh @KIT@/scripts/onboard.sh fingerprint lint.txt >/dev/null; sh @KIT@/scripts/onboard.sh fingerprint lint.txt; echo "events=$(wc -l < docs/harness/reviews/findings.events.jsonl | tr -d " ")"

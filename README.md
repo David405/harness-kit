@@ -106,14 +106,18 @@ The flow for building:
 ```
 ONBOARD (once per repo)  →  PLAN / RESEARCH  →  ERD  →  SPRINT CONTRACT (one slice)  →  TDD  →  VERIFY  →  REVIEW  →  human PASS / merge
  O1 detect, O2 baseline,     Intake: R-n        CON-n rules, AC-n,     criteria block      RED → GREEN   gate     record
- O3 as-is ERD, O6 mode       quoted verbatim    slices + FEATURES seed  cites ERD#slice
+ O3 as-is ERD, O4 triage,   quoted verbatim    slices + FEATURES seed  cites ERD#slice
+ O5 fingerprints, O6 mode
 ```
 
 A repo that already has code is learned before any work: `scripts/onboard.sh detect` lists what it
 has, with sources; `onboard.sh baseline` records its tests as they are; and the agent writes an as-is
 ERD whose rules each quote the file they came from (check 23). Those rules, and the repo's own test
 layout and budgets, override the kit's defaults, and each override is recorded (check 24). The gate
-starts in report-only mode and only a human makes it blocking.
+starts in report-only mode and only a human makes it blocking. A repo with an existing ledger gets
+`onboard.sh triage`, a per-entry proposal the human decides; what the repo already knows is wrong is
+recorded by `onboard.sh fingerprint` as baseline findings, so later reviews don't report it as new.
+The findings ledger is append-only (check 25).
 
 Check 14 holds the chain together: every contract criterion cites a real ERD slice and IDs the ERD
 defines, and every quoted requirement is covered by some criterion. A contract that widens its own
