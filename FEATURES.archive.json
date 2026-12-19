@@ -321,6 +321,17 @@
       "passedAt": "2026-12-19",
       "mergeSha": "cc0ebfea3d3ddedacd70f303a050f0d8da51d9ea",
       "reviewRef": "docs/harness/reviews/KIT-WORKFLOW-003A2b.md"
+    },
+    {
+      "id": "KIT-ONBOARD-027A",
+      "name": "ONBOARD O1-O3, O6: learn the repo into an as-is ERD; precedence; gate mode (ERD-KIT-027 slice 7a)",
+      "priority": 9,
+      "verify": "bash tests/run.sh onboard",
+      "status": "PASS",
+      "notes": "From ERD-KIT-027 slice 7, first half (D1, 2026-12-19); v2.7-rc after this. PASS 2026-12-19 on David's decision (\"Yes\"); merged as #30 (merge bc0fe5a, change 6d53681); CI green on Linux and macOS. v2.7-rc milestone reached",
+      "passedAt": "2026-12-19",
+      "mergeSha": "bc0fe5a3d6b941e5b70b449f283c7cca34bec3a4",
+      "reviewRef": "docs/harness/reviews/KIT-ONBOARD-027A.md"
     }
   ],
   "description": "PASS entries, moved out of FEATURES.json (v2.7). Entries marked \"evidence\": \"pre-2.7\" were accepted before PASS needed passedAt, mergeSha and reviewRef."

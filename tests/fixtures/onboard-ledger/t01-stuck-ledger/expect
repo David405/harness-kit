@@ -1,0 +1,9 @@
+line=triage exit=0
+line=| FX-001 | PENDING_REVIEW | yes | yes | yes 
+line=| propose PASS | merged, with evidence |
+line=| FX-002 | PENDING_REVIEW | yes | no | no 
+line=| keep PENDING_REVIEW | contract not on main yet: open work |
+line=| FX-003 | PENDING_REVIEW | no | no | no 
+line=| propose FAIL | no contract, never merged |
+line=| FX-004 | PENDING_REVIEW | yes | no | yes 
+line=| needs a look | merged without evidence: was it reviewed? |

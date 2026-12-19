@@ -2,6 +2,8 @@
 
 ## Last run
 
+- 2026-12-19 — KIT-ONBOARD-027B: BASELINE 208/208, RED 3/19, GREEN 227/227; strict gate green with --run-verify --prove; self-reviewed; PENDING_REVIEW
+- 2026-12-19 — KIT-ONBOARD-027A merged (#30, bc0fe5a) and PASS on David's decision; v2.7-rc milestone reached (tag is David's)
 - 2026-12-19 — KIT-ONBOARD-027A: BASELINE 183/183, RED 4/25, GREEN 208/208; strict gate green with --run-verify --prove; self-reviewed; PENDING_REVIEW
 - 2026-12-19 — KIT-WORKFLOW-003A2b merged (#29, cc0ebfe) and PASS on David's decision; slice 7 split into 027A + 027B (D1)
 - 2026-12-19 — KIT-WORKFLOW-003A2b: BASELINE 156/156, RED 3/27, GREEN 183/183; strict gate green with --run-verify --prove; self-reviewed; PENDING_REVIEW
@@ -19,16 +21,17 @@
 
 ## Current contract
 
-- **Feature ID:** KIT-ONBOARD-027A
-- **Path:** `docs/harness/contracts/KIT-ONBOARD-027A.md`
+- **Feature ID:** KIT-ONBOARD-027B
+- **Path:** `docs/harness/contracts/KIT-ONBOARD-027B.md`
 - **Profile:** service
 - **Status:** PENDING_REVIEW (2026-12-19); awaiting publish
 
 ## Current branch
 
-- **Feature branch:** feat/kit-027-s7-onboard
+- **Feature branch:** feat/kit-027-s7b-ledger
 - **Confirmed by human:** yes, 2026-12-19
 
 ## Human-attention inbox
 
 - Turn on "Require review from Code Owners" for master (review finding R1)
+- Tag v2.7.0-rc.1 at bc0fe5a when ready (human-only)

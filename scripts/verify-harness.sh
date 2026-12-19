@@ -418,6 +418,9 @@ fi
 run_py "$HERE/harness_onboard.py" asis "${HDIR:-$(dirname "$CONTRACTS_DIR")}/erd"
 run_py "$HERE/harness_onboard.py" diverge "${HDIR:-$(dirname "$CONTRACTS_DIR")}/erd"
 
+# --- 25. the findings ledger is well-formed and append-only -----------------------
+run_py "$HERE/harness_findings.py" check "${HDIR:-docs/harness}" "$(gate_base)"
+
 # --- 11-13. tests: layout, plan and budget, focused/skipped, mocking (v2.7) ---
 # Repo conventions in the AGENTS.md ```tests block override the kit defaults (CON-12),
 # except the controls CON-13 makes non-overridable (focused tests, unexplained skips).

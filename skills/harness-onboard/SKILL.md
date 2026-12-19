@@ -45,23 +45,34 @@ human gate: stop, show what you found, and wait for approval before the next one
    is an open question, not a rule (gate check 23). Write the repo's conventions into the AGENTS.md
    `tests` and `budgets` blocks, and record each kit default they override under Divergences (check 24).
    **Gate:** the human reviews the as-is ERD and the blocks.
-4. **Scaffold, preserving what exists.** `AGENTS.md` is filled from `templates/AGENTS.md` with the
+4. **O4 Triage the ledger** (a repo that already has `FEATURES.json`). Run `scripts/onboard.sh
+   triage`. It writes `docs/harness/onboard/LEDGER_TRIAGE.md`: one row per open entry with the facts
+   (contract? evidence? merged, when? last commit mentioning it?) and a proposal (`propose PASS`,
+   `keep PENDING_REVIEW`, `propose FAIL`, `needs a look`), plus the PASS entries without proof fields
+   that the archive will mark `pre-2.7`. It changes nothing. **Gate:** the human fills the Decision
+   column; applying it to FEATURES.json is a separate change that says "on <human>'s decision".
+5. **O5 Fingerprint what was already wrong.** Collect what the repo already knows is wrong (lint
+   output in `path:line[:col]: message` form, an audit's findings as JSON) and run
+   `scripts/onboard.sh fingerprint <file>`. Each becomes a `baseline` event in
+   `docs/harness/reviews/findings.events.jsonl`, so the daily review never reports it as new. The
+   ledger is append-only (gate check 25). **Gate:** the human reads the baseline list: a real bug
+   recorded as baseline is hidden from the daily review, so anything serious becomes a FEATURES
+   entry instead.
+6. **Scaffold, preserving what exists.** `AGENTS.md` is filled from `templates/AGENTS.md` with the
    process from `templates/AGENT_PROCESS.md` embedded; **never overwrite** a filled `AGENTS.md`; add
    only what is missing. Seed `FEATURES.json` and `docs/harness/STATE.md` if absent (a repo keeping
    state in `skills/.harness/` is left there, with how to move it). If the root `README.md` holds real
    setup, move it to a setup doc and link it before writing the slim pointer.
-5. **O6 Gate mode.** Start with `- **Gate mode:** report-only` in `docs/harness/STATE.md`: the gate
+7. **O6 Gate mode.** Start with `- **Gate mode:** report-only` in `docs/harness/STATE.md`: the gate
    prints every result and exits 0, so existing failures are visible without blocking everyone on day
    one. **Gate:** when the human is ready, they set it to `blocking`. The gate never relaxes itself:
    a change that turns `blocking` back into `report-only` fails.
-6. **Verify:** `scripts/verify-harness.sh` runs; the as-is ERD's rules quote their sources; AGENTS.md
+8. **Verify:** `scripts/verify-harness.sh` runs; the as-is ERD's rules quote their sources; AGENTS.md
    names the stack, default branch and real commands; `FEATURES.json` parses; skill links resolve.
-
-O4 (ledger triage) and O5 (fingerprints of pre-existing findings) follow in KIT-ONBOARD-027B.
 
 New work after onboarding adds slices to `ERD-ASIS` by amendment, then contracts as usual.
 
 ## Forms
 
-`templates/ERD_ASIS.md` · `templates/DETECTED.md` · `templates/AGENTS.md` · `templates/AGENT_PROCESS.md` · `templates/FEATURES.json` ·
+`templates/ERD_ASIS.md` · `templates/DETECTED.md` · `templates/LEDGER_TRIAGE.md` · `templates/AGENTS.md` · `templates/AGENT_PROCESS.md` · `templates/FEATURES.json` ·
 `templates/STATE.md` · `templates/README_POINTER.md`

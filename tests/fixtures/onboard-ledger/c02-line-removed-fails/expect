@@ -1,0 +1,2 @@
+exit=1
+line=FAIL  findings ledger: line 1 was removed or changed since base (the ledger is append-only)

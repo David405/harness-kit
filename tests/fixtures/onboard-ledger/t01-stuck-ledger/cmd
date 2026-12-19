@@ -1,0 +1,1 @@
+sh @KIT@/scripts/onboard.sh triage; echo "triage exit=$?"; cat docs/harness/onboard/LEDGER_TRIAGE.md

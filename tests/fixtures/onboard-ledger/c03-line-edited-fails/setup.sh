@@ -1,0 +1,1 @@
+mkrepo; code_file; printf "src/pay.ts:6:3: TODO cap refunds\nsrc/pay.ts:2: magic return\n" > lint.txt; sh "$KIT/scripts/onboard.sh" fingerprint lint.txt >/dev/null; git add -A; git commit -qm ledger; git push -q origin main; git checkout -q -b feat/x; L=docs/harness/reviews/findings.events.jsonl; sed -i.b "1s/baseline/dismissed/" $L; rm -f $L.b; git commit -qam edit

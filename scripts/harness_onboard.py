@@ -5,6 +5,7 @@
   harness_onboard.py baseline <state> <command>     O2: run the repo's tests once -> <state>/onboard/BASELINE.md
   harness_onboard.py asis     <erd_dir>             check 23: as-is ERD rules quote their sources
   harness_onboard.py diverge  <erd_dir>             check 24: kit defaults the repo overrides are recorded
+  harness_onboard.py triage   <state>               O4: one row per open ledger entry -> <state>/onboard/LEDGER_TRIAGE.md
   harness_onboard.py mode     <state_file>          print the gate mode: report-only | blocking
   harness_onboard.py modecheck <state_file> <base>  gate mode only tightens (O6)
 
@@ -150,6 +151,61 @@ def cmd_baseline(state, command):
     print(f"baseline: `{command}` exited {r.returncode}{note} -> {path}")
 
 
+def cmd_triage(state):
+    """O4. Facts and a proposal per open entry; never edits FEATURES.json (CON-7, D3)."""
+    feats = []
+    for p in ("FEATURES.json", "FEATURES.archive.json"):
+        if os.path.isfile(p):
+            try:
+                feats += json.load(open(p, encoding="utf-8")).get("features", [])
+            except ValueError:
+                print(f"triage: {p} does not parse; fix it first")
+                sys.exit(1)
+    open_ = [f for f in feats if f.get("status") in ("PENDING_REVIEW", "FAIL")]
+    bare_pass = [f for f in feats if f.get("status") == "PASS"
+                 and not all(f.get(k) for k in ("passedAt", "mergeSha", "reviewRef")) and f.get("evidence") != "pre-2.7"]
+    if not open_ and not bare_pass:
+        print("triage: no open entries in FEATURES.json")
+        return
+    branch = default_branch()
+    ref = f"origin/{branch}" if git("rev-parse", "--verify", "-q", f"origin/{branch}").returncode == 0 else branch
+    contracts, evidence = os.path.join(state, "contracts"), os.path.join(state, "evidence")
+    o = ["# LEDGER TRIAGE — ONBOARD O4", "",
+         f"> `scripts/onboard.sh triage`, {time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())}, against `{ref}`.",
+         "> Facts from git and the state folder, and a **proposal** per entry. The human fills **Decision**;",
+         "> applying it to FEATURES.json is a separate change that credits them. This script changes nothing.", "",
+         "## Open entries", "",
+         "| ID | Status | Contract | Evidence | Merged | Last mention | Proposal | Reason | Decision |",
+         "|---|---|---|---|---|---|---|---|---|"]
+    for f in open_:
+        fid = f.get("id", "?")
+        c = os.path.join(contracts, fid + ".md")
+        has_c, has_e = os.path.isfile(c), os.path.isfile(os.path.join(evidence, fid + ".md"))
+        added = git("log", "--format=%cs", "--diff-filter=A", ref, "--", c).stdout.split()
+        merged = bool(added)
+        last = git("log", "-1", "--all", "--format=%h %cs", "-F", f"--grep={fid}").stdout.strip() or "none"
+        if f.get("status") == "FAIL":
+            prop, why = "keep FAIL", "open work"
+        elif not has_c and not merged:
+            prop, why = "propose FAIL", "no contract, never merged"
+        elif merged and has_e:
+            prop, why = "propose PASS", "merged, with evidence"
+        elif merged:
+            prop, why = "needs a look", "merged without evidence: was it reviewed?"
+        else:
+            prop, why = "keep PENDING_REVIEW", f"contract not on {branch} yet: open work"
+        when = f"yes ({added[-1]})" if merged else "no"
+        o.append(f"| {fid} | {f.get('status')} | {'yes' if has_c else 'no'} | {'yes' if has_e else 'no'} | {when} | {last} | {prop} | {why} |  |")
+    o += ["", "## PASS entries without proof fields", "",
+          "> No `passedAt`, `mergeSha` or `reviewRef`. The change that creates FEATURES.archive.json marks them",
+          "> `\"evidence\": \"pre-2.7\"` (gate check 1); the human signs this list off here.", ""]
+    o += [f"- {f.get('id')}: marked `pre-2.7` when the archive is created" for f in bare_pass] or ["- none"]
+    path = os.path.join(state, "onboard", "LEDGER_TRIAGE.md")
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    open(path, "w", encoding="utf-8").write("\n".join(o) + "\n")
+    print(f"triage: {len(open_)} open entr{'y' if len(open_) == 1 else 'ies'}, {len(bare_pass)} PASS without proof fields -> {path}")
+
+
 def asis_erds(erd_dir):
     if not os.path.isdir(erd_dir):
         return []
@@ -238,7 +294,7 @@ def cmd_modecheck(state_file, base):
 
 
 def main(argv):
-    cmds = {("detect", 1): cmd_detect, ("baseline", 2): cmd_baseline, ("asis", 1): cmd_asis,
+    cmds = {("triage", 1): cmd_triage, ("detect", 1): cmd_detect, ("baseline", 2): cmd_baseline, ("asis", 1): cmd_asis,
             ("diverge", 1): cmd_diverge, ("mode", 1): cmd_mode, ("modecheck", 2): cmd_modecheck}
     fn = cmds.get((argv[0], len(argv) - 1)) if argv else None
     if fn is None:
