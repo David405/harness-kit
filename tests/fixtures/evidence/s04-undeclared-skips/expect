@@ -1,0 +1,2 @@
+exit=0
+line=SKIP  stale review (no stale-days in the AGENTS.md budgets block)

@@ -44,6 +44,9 @@ Before deep code review, locate and read the relevant contract:
    assertion-shaped failure), a **BASELINE**, and a **GREEN** whose counts match the baseline. A
    predicted RED, or one that failed on an import error, is a finding. `N/A` is only valid when the
    sprint changed no behaviour.
+9a. **Evidence** — read gate check 15: every criterion has one row in `docs/harness/evidence/<ID>.md`,
+   none Fail, every Waived row explained. Rerun at least one row's command yourself and compare
+   its exit and key result. A row whose command can't reproduce its result is a finding.
 10. **Gate ran** — confirm `verify-harness.sh` exited 0 **in CI**, not only locally.
 
 If no contract exists (hotfix, drive-by), state that explicitly and review on production-readiness only.

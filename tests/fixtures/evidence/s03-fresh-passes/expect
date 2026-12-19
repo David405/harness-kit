@@ -1,0 +1,2 @@
+exit=0
+line=PASS  stale review (no PENDING_REVIEW merged more than 7 days ago)

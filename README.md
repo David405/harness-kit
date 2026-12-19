@@ -38,7 +38,12 @@ the contract's criteria trace back to an ERD slice and its quoted requirements (
 new tests sit in the repo's test roots, are all in the contract's approved test plan and within its
 budget, and add no focused tests, unexplained skips or module-path mocks (checks 11-13). The repo's
 own conventions, declared in its `AGENTS.md` Tests block, override the kit's test defaults; the
-focused-test and skip rules do not bend.
+focused-test and skip rules do not bend. Done means proven: a feature reaches PENDING_REVIEW only
+with an evidence row per criterion (check 15), and PASS only with `passedAt`, `mergeSha` and a review
+file (check 1). PASS entries live in `FEATURES.archive.json`. Merged work left unreviewed (check 16)
+and an AGENTS.md over its budget (check 17) are reported against numbers the repo declares in an
+AGENTS.md `budgets` block; the kit ships none. The evidence file is the work log: no separate log.
+`--run-verify` also runs the active feature's own `verify` command.
 **CI runs it again** — a local green is not evidence.
 
 Harness state is committed under `docs/harness/` (contracts, evidence, reviews, `STATE.md`), so CI

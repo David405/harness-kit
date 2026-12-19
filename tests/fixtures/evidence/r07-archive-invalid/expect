@@ -1,0 +1,2 @@
+exit=1
+line=FAIL  PASS records: FEATURES.archive.json does not parse

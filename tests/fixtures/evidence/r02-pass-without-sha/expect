@@ -1,0 +1,2 @@
+exit=1
+line=FAIL  PASS records: FX-OLD: mergeSha missing or not 40 hex

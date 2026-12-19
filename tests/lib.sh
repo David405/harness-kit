@@ -148,3 +148,46 @@ tp_row() { echo "| T$1 | $2 | $3 | AC-1 | ${4:-behaviour} | none | fixture |"; }
 
 # spec <path> <name>...: a Jest-style spec file with one it() per name
 spec() { mkdir -p "$(dirname "$1")"; f=$1; shift; { for n in "$@"; do echo "it('$n', () => {});"; done; } > "$f"; }
+
+# --- slice 1c: evidence and ledger fixtures -------------------------------------
+# ev_repo <status> [criteria-line...]: a v2.7 contract FX-001 (two criteria by default)
+# whose feature has <status>; nothing committed yet (call ev_commit when done).
+ev_repo() {
+  st=$1; shift
+  mkrepo; erd27 ERD-FX
+  if [ $# -eq 0 ]; then
+    set -- "AC-1 | slice: ERD-FX#1 | traces: R-1, R-2, CON-1 | observable: one" \
+           "AC-2 | slice: ERD-FX#1 | traces: R-1, CON-1 | observable: two"
+  fi
+  contract27 FX-001 "$@"
+  ledger "$st"
+}
+# ev_row <AC> <Result> [Note] [SHA] [UTC]: one Criteria row.
+ev_row() {
+  echo "| $1 | \`bash tests/run.sh\` | 0 | 3/3 | ${4:-0bba478} | ${5:-2026-12-19T10:00:00Z} | $2 | ${3:-} |"
+}
+# ev_file <row...>: docs/harness/evidence/FX-001.md with a Criteria table and a Log.
+ev_file() {
+  mkdir -p docs/harness/evidence
+  { echo "# EVIDENCE — FX-001"; echo; echo "## Criteria"; echo
+    echo "| AC | Command / check | Exit | Key result | SHA | UTC | Result | Note |"
+    echo "|---|---|---|---|---|---|---|---|"
+    for r in "$@"; do echo "$r"; done
+    echo; echo "## Log"; echo; echo "- fixture"; } > docs/harness/evidence/FX-001.md
+}
+# archive <json-entries>: FEATURES.archive.json holding the given feature objects.
+archive() {
+  printf '{"project":"fixture","features":[%s]}\n' "$1" > FEATURES.archive.json
+}
+# budgets <key: value...>: an AGENTS.md with a budgets block.
+budgets() {
+  { echo "# fixture AGENTS"; echo; echo '```budgets'; for l in "$@"; do echo "$l"; done; echo '```'; } > AGENTS.md
+}
+# ev_commit [date]: commit everything on main (optionally dated), push, branch feat/x.
+ev_commit() {
+  git add -A
+  if [ -n "${1:-}" ]; then GIT_AUTHOR_DATE=$1 GIT_COMMITTER_DATE=$1 git commit -q -m base
+  else git commit -q -m base; fi
+  git push -q origin HEAD:main
+  git checkout -q -b feat/x
+}

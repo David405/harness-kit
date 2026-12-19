@@ -35,6 +35,9 @@ A Solidity security review → `solidity-audit`. A periodic quality audit → `c
    Do not create or check out anything until the human replies. Never implement on the default branch.
 4. **Lock decisions**, or record them Open with an owner and a needed-by.
 5. **Tests first.** Name the failing tests and the repo's real verify commands from `AGENTS.md`.
+   At VERIFY, write `docs/harness/evidence/<ID>.md` from `templates/EVIDENCE.md`: one row per AC
+   with the command, exit, SHA and time. It is also the work log. Gate check 15 blocks
+   PENDING_REVIEW on a missing or failing row.
    Plan them with the `test-plan` skill: a `## Test plan` table (one row per test, its level, the
    criterion it traces to, behaviour or proof), within the repo's layout and budget. Gate checks
    11-13 hold the change to the approved plan.

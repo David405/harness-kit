@@ -2,7 +2,7 @@ name: harness
 
 # Deliberately narrow. CI checks what lives in the repo; it does not read anything
 # authored in a pull request body, and it does not execute a contract's VERIFY
-# block. Since v2.7 harness state is committed under docs/harness/, so the
+# block; it runs the active feature's FEATURES.json verify command (--run-verify). Since v2.7 harness state is committed under docs/harness/, so the
 # contract checks (grounded paths, scope containment, RED) run here too.
 
 permissions:
@@ -18,7 +18,7 @@ jobs:
     # a here-document with backticks inside $( ) broke bash 3.2 and Linux CI never saw it.
     runs-on: macos-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Gate fixtures on macOS sh
         run: |
           sh --version | head -1 || true
@@ -30,7 +30,7 @@ jobs:
   verify:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           fetch-depth: 0          # scope containment needs the merge base
 
@@ -45,14 +45,16 @@ jobs:
       - name: Harness discipline
         run: |
           test -x scripts/verify-harness.sh || chmod +x scripts/verify-harness.sh
-          ./scripts/verify-harness.sh --base "origin/${{ github.base_ref }}"
+          # --run-verify: the active feature's FEATURES.json verify command runs here, where
+          # its result can't be edited. It is repo content, like the fixtures; the job is read-only.
+          ./scripts/verify-harness.sh --base "origin/${{ github.base_ref }}" --run-verify
 
       - name: What this run did not cover
         if: always()
         run: |
           cat <<'NOTE'
           Not covered by CI, by design:
-            - the contract's own VERIFY block (CI never executes commands taken from a contract)
+            - the contract's own VERIFY block (CI runs only the ledger's verify command, never a contract's)
             - contract checks for repos still on legacy local state (skills/.harness/): those skip
 
           A green run here says the discipline checks passed. It is not a review: the reviewer
