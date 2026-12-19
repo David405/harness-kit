@@ -68,6 +68,14 @@
       "verify": "bash tests/run.sh e2e",
       "status": "FAIL",
       "notes": "From ERD-KIT-027 slice 7; tag is human"
+    },
+    {
+      "id": "KIT-GATES-003",
+      "name": "Check 8: RED is a recorded run (F1); one default-branch lookup (F4, F6)",
+      "verify": "bash tests/run.sh gates",
+      "status": "PENDING_REVIEW",
+      "priority": 4,
+      "notes": "Hotfix from slice 1a's findings, before slice 3. 2026-12-19: BASELINE 112/112, RED 3/15, GREEN 125/125; strict gate green with --run-verify; self-reviewed; awaiting David's PASS"
     }
   ]
 }
