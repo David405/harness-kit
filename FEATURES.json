@@ -14,14 +14,6 @@
   },
   "features": [
     {
-      "id": "KIT-WORKFLOW-003A2b",
-      "name": "Deliverables: check 18 manifest, threat-model skill, findings register, AGENT_LOG (ERD-KIT-027 slice 3b)",
-      "priority": 5,
-      "verify": "bash tests/run.sh deliverables",
-      "status": "PENDING_REVIEW",
-      "notes": "From ERD-KIT-027 slice 3, second half (D1, 2026-12-19): AC-13. 2026-12-19: BASELINE 156/156, RED 3/27, GREEN 183/183; strict gate green with --run-verify --prove; self-reviewed; awaiting David's PASS"
-    },
-    {
       "id": "KIT-WORKFLOW-003B",
       "name": "Independent review record and bypass rule",
       "priority": 6,
@@ -46,12 +38,20 @@
       "notes": "From ERD-KIT-027 slice 6"
     },
     {
-      "id": "KIT-ONBOARD-027",
-      "name": "Brownfield ONBOARD O1-O6: learn repo conventions into an as-is ERD; precedence over kit defaults",
+      "id": "KIT-ONBOARD-027A",
+      "name": "ONBOARD O1-O3, O6: learn the repo into an as-is ERD; precedence; gate mode (ERD-KIT-027 slice 7a)",
       "priority": 9,
       "verify": "bash tests/run.sh onboard",
+      "status": "PENDING_REVIEW",
+      "notes": "From ERD-KIT-027 slice 7, first half (D1, 2026-12-19); v2.7-rc after this. 2026-12-19: BASELINE 183/183, RED 4/25, GREEN 208/208; strict gate green with --run-verify --prove; self-reviewed; awaiting David's PASS"
+    },
+    {
+      "id": "KIT-ONBOARD-027B",
+      "name": "ONBOARD O4-O5: ledger triage; fingerprint pre-existing findings (ERD-KIT-027 slice 7b)",
+      "priority": 9,
+      "verify": "bash tests/run.sh onboard-ledger",
       "status": "FAIL",
-      "notes": "From ERD-KIT-027 slice 7; v2.7-rc after this"
+      "notes": "From ERD-KIT-027 slice 7, second half (D1, 2026-12-19)"
     },
     {
       "id": "KIT-RELEASE-027",

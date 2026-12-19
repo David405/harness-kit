@@ -1,0 +1,4 @@
+line=baseline: `sh scripts/test.sh` exited 0
+line=- **Exit:** 0
+line=3 passing
+line=- **SHA:**

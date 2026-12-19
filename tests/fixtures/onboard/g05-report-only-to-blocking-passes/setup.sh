@@ -1,0 +1,1 @@
+ev_repo PENDING_REVIEW; ev_file "$(ev_row AC-1 Pass)" "$(ev_row AC-2 Pass)"; gate_mode report-only; ev_commit; sed -i.b 's/Gate mode:\*\* report-only/Gate mode:** blocking/' docs/harness/STATE.md; rm -f docs/harness/STATE.md.b; git commit -qam tighten

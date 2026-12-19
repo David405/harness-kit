@@ -1,0 +1,2 @@
+exit=1
+line=FAIL  gate mode: blocking at base, report-only here (only a human relaxes it, on the default branch)

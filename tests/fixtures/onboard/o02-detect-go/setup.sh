@@ -1,0 +1,1 @@
+mkrepo; printf 'module example.com/svc\n\ngo 1.22\n' > go.mod; touch go.sum; printf 'package svc\n' > svc.go; printf 'package svc\nimport "testing"\nfunc TestScreen(t *testing.T) {}\n' > svc_test.go; printf 'test:\n\tgo test ./...\n' > Makefile; git add -A; git commit -qm go

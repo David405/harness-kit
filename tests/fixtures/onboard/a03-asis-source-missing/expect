@@ -1,0 +1,2 @@
+exit=1
+line=CON-1: source docs/adr/0001.md does not exist

@@ -1,0 +1,10 @@
+line=detect exit=0
+line=- **Default branch:** main
+line=- node (`package.json`)
+line=- npm (`package-lock.json`)
+line=| test | `sh scripts/test.sh` | `package.json:4` |
+line=| ci | `npm test` | `.github/workflows/ci.yml:8` |
+line=- **Layout:** colocated (`src/screen.spec.ts`)
+line=- `CONTRIBUTING.md`
+line=- `CLAUDE.md`
+line=- `.eslintrc.json`

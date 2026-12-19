@@ -1,0 +1,1 @@
+sh @KIT@/scripts/onboard.sh detect >/dev/null; echo "detect exit=$?"; cat docs/harness/onboard/DETECTED.md

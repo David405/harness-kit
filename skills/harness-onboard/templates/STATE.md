@@ -7,6 +7,13 @@
 
 - <timestamp> — <what the session did>
 
+## Gate
+
+- **Gate mode:** report-only
+
+> ONBOARD O6. `report-only`: the gate prints every result and exits 0. A human changes it to
+> `blocking` when the repo is ready; a change can never turn it back (the gate fails that).
+
 ## Current contract
 
 - **Feature ID:** <AREA-NNN or AUDIT-NNN or "none">

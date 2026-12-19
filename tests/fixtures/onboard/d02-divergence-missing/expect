@@ -1,0 +1,2 @@
+exit=1
+line=FAIL  divergences: the AGENTS.md Tests block overrides roots, but ERD-ASIS has no Divergences row for it

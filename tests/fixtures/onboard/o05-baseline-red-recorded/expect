@@ -1,0 +1,4 @@
+line=baseline: `sh scripts/test.sh` exited 1 (recorded as it is, not fixed)
+line=- **Exit:** 1
+line=1 failing
+line=onboard exit=0

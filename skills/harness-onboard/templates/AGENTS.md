@@ -57,7 +57,8 @@ src/           # <or crates/, contracts/, …>
 - **Install / run:** <e.g. `bun install && bun dev` / `cargo build` / `forge build`>
 - **Test command:** <must pass before merge — stack-specific>
 - **Tests:** planned in each contract with the `test-plan` skill (gate checks 11-13). This repo's
-  conventions, learned at ONBOARD, override the kit defaults; delete lines that match the default:
+  conventions, learned at ONBOARD O3 (`docs/harness/erd/ERD-ASIS.md`), override the kit defaults;
+  record each override under the as-is ERD's Divergences (check 24). Delete lines that match the default:
 
 ```tests
 # Where tests live, how many a contract may add, how they fake things. Omit a key to use the kit default.

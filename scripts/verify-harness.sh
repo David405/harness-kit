@@ -31,7 +31,7 @@ while [ $# -gt 0 ]; do
   shift
 done
 
-fails=0; skips=0
+fails=0; skips=0; blocks=0
 pass() { printf '  PASS  %s\n' "$1"; }
 fail() { printf '  FAIL  %s\n' "$1"; fails=$((fails + 1)); }
 # warn: a report, not a violation; --strict makes it one (checks 16, 17).
@@ -87,6 +87,7 @@ run_py() {
       "SKIP "*) skip "${ev_line#SKIP }" ;;
       "WARN "*) warn "${ev_line#WARN }" ;;
       "HUMAN "*) printf '  HUMAN %s\n' "${ev_line#HUMAN }" ;;
+      "BLOCK "*) fail "${ev_line#BLOCK }"; blocks=$((blocks + 1)) ;;
       "INFO "*) printf '        %s\n' "${ev_line#INFO }" ;;
       "") ;;
       *) fail "harness_evidence.py $1: unexpected output: $ev_line" ;;
@@ -413,6 +414,10 @@ if [ -n "$contract_file" ] && [ -f "$contract_file" ]; then
   run_py "$HERE/harness_deliverables.py" findings "$contract_file" "${HDIR:-$(dirname "$CONTRACTS_DIR")}"
 fi
 
+# --- 23. as-is ERD rules quote their sources; 24. divergences recorded (ONBOARD) ---
+run_py "$HERE/harness_onboard.py" asis "${HDIR:-$(dirname "$CONTRACTS_DIR")}/erd"
+run_py "$HERE/harness_onboard.py" diverge "${HDIR:-$(dirname "$CONTRACTS_DIR")}/erd"
+
 # --- 11-13. tests: layout, plan and budget, focused/skipped, mocking (v2.7) ---
 # Repo conventions in the AGENTS.md ```tests block override the kit defaults (CON-12),
 # except the controls CON-13 makes non-overridable (focused tests, unexplained skips).
@@ -528,10 +533,30 @@ else
   skip "branch discipline (not a git repo)"
 fi
 
+# --- gate mode (ONBOARD O6): report-only until a human makes it blocking ------
+state_file="${HDIR:-$(dirname "$CONTRACTS_DIR")}/STATE.md"
+gate_mode=blocking
+if [ -f "$state_file" ]; then
+  gate_mode=$(python3 "$HERE/harness_onboard.py" mode "$state_file")
+  mb=$(gate_base)
+  if [ -n "$mb" ] && git rev-parse --verify -q "$mb" >/dev/null 2>&1; then
+    run_py "$HERE/harness_onboard.py" modecheck "$state_file" "$mb"
+  fi
+fi
+
 echo
+if [ "$fails" -gt 0 ] && [ "$gate_mode" = report-only ] && [ "$blocks" -eq 0 ]; then
+  echo "harness verify: REPORT-ONLY: $fails failure(s), $skips skipped"
+  echo "(not blocking: Gate mode is report-only; a human sets it to blocking in $state_file)"
+  exit 0
+fi
 if [ "$fails" -gt 0 ]; then
   echo "harness verify: $fails failure(s), $skips skipped"
   exit 1
+fi
+if [ "$gate_mode" = report-only ]; then
+  echo "harness verify: green ($skips skipped; Gate mode is report-only)"
+  exit 0
 fi
 echo "harness verify: green ($skips skipped)"
 exit 0

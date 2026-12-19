@@ -1,0 +1,1 @@
+sh @KIT@/scripts/onboard.sh baseline "sh scripts/test.sh"; echo "onboard exit=$?"; cat docs/harness/onboard/BASELINE.md
