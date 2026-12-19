@@ -9,6 +9,7 @@ tables and JSON, kept out of shell (finding F7).
   harness_evidence.py stale    <contracts_dir> <base>    check 16: merged but never reviewed
   harness_evidence.py size                               check 17: AGENTS.md budget; no PASS in the active ledger
   harness_evidence.py verify   <contract>                --run-verify: run the feature's verify command
+  harness_evidence.py red      <contract>                check 8 (v2.7): RED is a recorded run
 
 Output: one or more lines "PASS|FAIL|SKIP|WARN <msg>" for the gate to report. Exit 0, or
 2 on a usage error. WARN is a report that --strict turns into a failure.
@@ -283,6 +284,47 @@ def cmd_size():
         out(k, m if k != "PASS" else "size: " + m)
 
 
+# ---- check 8 for v2.7 contracts: RED is a recorded run -------------------------
+
+NO_BEHAVIOUR = ("ops-docs", "code-audit", "product-erd")
+DATETIME = re.compile(r"\b\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2})?(\.\d+)?(Z|[+-]\d{2}:?\d{2})?")
+EXIT_NONZERO = re.compile(r"\bexit(?:\s+code)?\b[*:=\s`]*([1-9]\d*)\b|\bexit=([1-9]\d*)\b", re.I)
+PLACEHOLDER = re.compile(r"<[^<>\n]{2,}>")
+
+
+def cmd_red(contract):
+    from harness_trace import profile  # noqa: E402
+    text = read(contract)
+    body = section(text, r"^#{2,4}\s+RED\b")
+    if not body and not re.search(r"^#{2,4}\s+RED\b", text, re.M):
+        out("FAIL", "RED: no RED section (record the failing run before EXECUTE)")
+        return
+    joined = "\n".join(body)
+    prof = profile(text) or "unknown"
+    if re.search(r"^\s*(\*\*)?N/A\b", joined, re.M):
+        if prof in NO_BEHAVIOUR:
+            out("PASS", f"RED: declared N/A (profile {prof} changes no behaviour)")
+        else:
+            out("FAIL", f"RED: N/A is only for ops-docs, code-audit or product-erd (profile: {prof})")
+        return
+    holes = sorted(set(PLACEHOLDER.findall(joined)))
+    if holes:
+        out("FAIL", "RED: unfilled placeholder(s): " + ", ".join(holes))
+        return
+    missing = []
+    when = DATETIME.search(joined)
+    ex = EXIT_NONZERO.search(joined)
+    if not when:
+        missing.append("no date-time")
+    if not ex:
+        missing.append("no non-zero exit")
+    if missing:
+        out("FAIL", "RED: not a recorded run: " + "; ".join(missing) +
+            " (record the real command, its exit code and when it ran)")
+        return
+    out("PASS", f"RED: recorded run ({when.group(0)}, exit {ex.group(1) or ex.group(2)})")
+
+
 # ---- --run-verify ---------------------------------------------------------------
 
 def cmd_verify(contract):
@@ -313,7 +355,7 @@ def cmd_verify(contract):
 
 def main(argv):
     cmds = {("records", 1): cmd_records, ("evidence", 2): cmd_evidence, ("stale", 2): cmd_stale,
-            ("size", 0): cmd_size, ("verify", 1): cmd_verify}
+            ("size", 0): cmd_size, ("verify", 1): cmd_verify, ("red", 1): cmd_red}
     fn = cmds.get((argv[0], len(argv) - 1)) if argv else None
     if fn is None:
         print(__doc__, file=sys.stderr)

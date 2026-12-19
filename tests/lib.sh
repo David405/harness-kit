@@ -102,7 +102,7 @@ contract27() {
     echo "- [x] \`service\`"
     echo
     echo "### RED (recorded before EXECUTE)"
-    echo "\`npm test\` exit 1: AssertionError: expected 403, got 200"
+    echo "2026-12-19T10:00:00Z: \`npm test\` exit 1: AssertionError: expected 403, got 200"
     echo
     echo "## Impact map"
     echo
@@ -189,5 +189,30 @@ ev_commit() {
   if [ -n "${1:-}" ]; then GIT_AUTHOR_DATE=$1 GIT_COMMITTER_DATE=$1 git commit -q -m base
   else git commit -q -m base; fi
   git push -q origin HEAD:main
+  git checkout -q -b feat/x
+}
+
+# --- KIT-GATES-003: RED and default-branch fixtures ---------------------------
+# set_red <line...>: replace the body of FX-001's RED section with the given lines.
+set_red() {
+  c=docs/harness/contracts/FX-001.md
+  printf '%s\n' "$@" > .red.tmp
+  awk 'FNR == NR { body = body $0 "\n"; next }
+       /^### RED/ { print; print ""; printf "%s", body; print ""; skip = 1; next }
+       skip && /^#/ { skip = 0 }
+       !skip { print }' .red.tmp "$c" > "$c.tmp" && mv "$c.tmp" "$c" && rm -f .red.tmp
+}
+# set_profile <name>: FX-001's work-type profile.
+set_profile() {
+  c=docs/harness/contracts/FX-001.md
+  sed "s/^- \[x\] \`service\`/- [x] \`$1\`/" "$c" > "$c.tmp" && mv "$c.tmp" "$c"
+}
+# g_repo: a v2.7 fixture repo with FX-001, committed on main and pushed; on feat/x.
+g_repo() {
+  mkrepo; erd27 ERD-FX
+  contract27 FX-001 "AC-1 | slice: ERD-FX#1 | traces: R-1, R-2, CON-1 | observable: x"
+}
+g_commit() {
+  git add -A && git commit -q -m base && git push -q origin HEAD:main
   git checkout -q -b feat/x
 }

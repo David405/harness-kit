@@ -1,1 +1,0 @@
-git init -q -b main .; echo a > a; git add -A; git commit -q -m i; contract skills/.harness/contracts FX-001 "| \`b\` | new | new |"; state skills/.harness skills/.harness/contracts/FX-001.md; git checkout -q -b feat/x; echo c > c; git add c; git commit -q -m c

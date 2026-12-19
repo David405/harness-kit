@@ -105,7 +105,11 @@ Do **not** paste this contract, `FEATURES.json` IDs, harness-review output, or
 - **Failure reason:** `<the assertion message — not "module not found">`
 - **Captured:** `<ISO-8601>`
 
-**N/A** only when this sprint changes no behaviour (`ops-docs`, `code-audit`, `product-erd`).
+Gate check 8 (v2.7 contracts) needs a **recorded run**, not a prediction: a date-time, a non-zero
+exit, and no `<…>` placeholder left in this block. Paste what actually happened.
+
+**N/A** only when this sprint changes no behaviour (`ops-docs`, `code-audit`, `product-erd`); check 8
+fails it under any other profile.
 
 ### BASELINE (recorded before EXECUTE — behaviour changes only)
 

@@ -7,7 +7,7 @@
 #   ./verify-harness.sh                 # skip contract checks when no contract is reachable
 #   ./verify-harness.sh --strict        # a skip becomes a failure
 #   ./verify-harness.sh --contract <id> # check a specific contract
-#   ./verify-harness.sh --base <ref>    # diff base for scope containment (default: origin/HEAD)
+#   ./verify-harness.sh --base <ref>    # diff base (default: origin/HEAD, else origin/main or origin/master)
 #   ./verify-harness.sh --run-verify    # also run the active feature's FEATURES.json verify command
 #
 # Harness state (contracts, STATE.md) is read from the first of:
@@ -89,10 +89,19 @@ run_ev() {
 $ev_out
 EOF
 }
-# gate_base: the diff base, for checks that need one outside the contract checks.
+# default_ref: the remote default branch as one ref (origin/master), or nothing.
+# Not `git rev-parse --abbrev-ref origin/HEAD || echo …`: with no origin/HEAD that prints
+# "origin/HEAD" AND fails, giving a two-line base (F4) and a default branch "HEAD" (F6).
+default_ref() {
+  r=$(git symbolic-ref -q --short refs/remotes/origin/HEAD 2>/dev/null) || r=""
+  if [ -n "$r" ] && git rev-parse --verify -q "$r" >/dev/null 2>&1; then echo "$r"; return; fi
+  for r in origin/main origin/master; do
+    if git rev-parse --verify -q "$r" >/dev/null 2>&1; then echo "$r"; return; fi
+  done
+}
+# gate_base: the diff base: --base, else the default branch, else nothing.
 gate_base() {
-  if [ -n "$BASE" ]; then echo "$BASE"
-  else git rev-parse --abbrev-ref origin/HEAD 2>/dev/null || echo origin/master; fi
+  if [ -n "$BASE" ]; then echo "$BASE"; else default_ref; fi
 }
 
 # State resolution. Committed state (docs/harness) lets CI run the contract checks
@@ -299,9 +308,10 @@ fi
 
 # --- 7. diff is contained by the impact map ----------------------------------
 if [ -n "$contract_file" ] && [ -f "$contract_file" ] && git rev-parse --git-dir >/dev/null 2>&1; then
-  base="$BASE"
-  [ -n "$base" ] || base=$(git rev-parse --abbrev-ref origin/HEAD 2>/dev/null || echo origin/master)
-  if git rev-parse --verify -q "$base" >/dev/null && python3 "$TRACE" is-v27 "$contract_file"; then
+  base=$(gate_base)
+  if [ -z "$base" ]; then
+    skip "diff containment (no base: pass --base, or run \`git remote set-head origin -a\`)"
+  elif git rev-parse --verify -q "$base" >/dev/null && python3 "$TRACE" is-v27 "$contract_file"; then
     # v2.7 contract: only Impact map and Amendments rows declare files, and the impact
     # map may not grow since base without an amendment (D1-R safeguard b).
     state_dir=${HDIR:-$(dirname "$CONTRACTS_DIR")}
@@ -346,7 +356,10 @@ else
 fi
 
 # --- 8. RED was recorded, and failed for the right reason --------------------
-if [ -n "$contract_file" ] && [ -f "$contract_file" ]; then
+if [ -n "$contract_file" ] && [ -f "$contract_file" ] && python3 "$TRACE" is-v27 "$contract_file"; then
+  # v2.7: a recorded run, not a prediction or an unfilled template (F1).
+  run_ev red "$contract_file"
+elif [ -n "$contract_file" ] && [ -f "$contract_file" ]; then
   if grep -q 'RED (recorded before EXECUTE)' "$contract_file"; then
     if grep -qi 'N/A' "$(printf %s "$contract_file")" && grep -A4 'RED (recorded before EXECUTE)' "$contract_file" | grep -qi 'N/A'; then
       pass "RED: declared N/A (no behaviour change)"
@@ -462,13 +475,16 @@ fi
 # --- 9. branch discipline -----------------------------------------------------
 if git rev-parse --git-dir >/dev/null 2>&1; then
   cur=$(git branch --show-current 2>/dev/null || echo "")
-  def=$(git rev-parse --abbrev-ref origin/HEAD 2>/dev/null | sed 's|^origin/||')
-  [ -n "$def" ] || def=master
+  def=$(default_ref); def=${def#origin/}; guessed=""
+  if [ -z "$def" ]; then
+    # Unknown default: treat main and master as default, so dirty work there still fails (F6, D2).
+    case "$cur" in main|master) def=$cur; guessed="; guessed: no origin/HEAD, origin/main or origin/master" ;; esac
+  fi
   if [ -z "$cur" ]; then skip "branch discipline (detached HEAD)"
   elif [ "$cur" != "$def" ]; then pass "on a feature branch ($cur)"
   else
-    if [ -z "$(git status --porcelain 2>/dev/null)" ]; then pass "on $def and clean"
-    else fail "uncommitted implementation on the default branch ($def)"; fi
+    if [ -z "$(git status --porcelain 2>/dev/null)" ]; then pass "on $def and clean$guessed"
+    else fail "uncommitted implementation on the default branch ($def$guessed)"; fi
   fi
 else
   skip "branch discipline (not a git repo)"

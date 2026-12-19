@@ -1,0 +1,2 @@
+exit=1
+line=FAIL  RED: N/A is only for ops-docs, code-audit or product-erd (profile: hotfix)
