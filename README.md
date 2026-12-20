@@ -130,6 +130,15 @@ in branch protection so a merge past a red check is logged, and "require branche
 before merging", since CI checks the PR's head rather than its merge with the base (`harness-review`
 skill: exact scope).
 
+**Publishing is checked, not trusted.** Between "tested here" and "merged" the work passes through a
+patch, a copy, a push and a merge, and each can change what lands. `scripts/publish-verify.sh` compares
+git objects, so a match means byte-identical content. Before a PR (`--branch <ref> --base <ref> --tree
+<tested tree>`) it fails an orphan branch, a base that has moved since testing (rebase, re-test and
+review again), any file that differs from the tested tree (named, with both blob IDs) and an
+attribution trailer. After the merge (`--merged <commit> --into <base> --tree <tested tree> --head <PR head>`) it
+checks the commit is on base, the merged tree and the second parent and prints the author for you to confirm.
+It changes nothing and never pushes; publishing, merging and tagging stay with the human.
+
 Check 14 holds the chain together: every contract criterion cites a real ERD slice and IDs the ERD
 defines, and every quoted requirement is covered by some criterion. A contract that widens its own
 Impact map in a PR without an **Amendments** row fails check 7.

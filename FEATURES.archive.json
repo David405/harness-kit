@@ -343,6 +343,17 @@
       "passedAt": "2026-12-19",
       "mergeSha": "c953fe6ea0f39bddb929f9623ee1f63379001637",
       "reviewRef": "docs/harness/reviews/KIT-ONBOARD-027B.md"
+    },
+    {
+      "id": "KIT-WORKFLOW-003B",
+      "name": "Independent review record and bypass rule",
+      "priority": 6,
+      "verify": "bash tests/run.sh review",
+      "status": "PASS",
+      "notes": "From ERD-KIT-027 slice 4. BASELINE 227/227, RED 1/20, GREEN 270/270; fresh-context reviews: changes, changes, ship (review 3; records in docs/harness/reviews/). PASS 2026-12-20 on David's decision (\"proceed\"); merged as #32 (merge ff00f03, change 93c1f49); CI green on Linux and macOS, first CI run with --strict and check 26. Review 3's Lows carried to KIT-WORKFLOW-003C",
+      "passedAt": "2026-12-20",
+      "mergeSha": "ff00f03036773a5c5837ecb96fb4bee4f6f9de4b",
+      "reviewRef": "docs/harness/reviews/KIT-WORKFLOW-003B.md"
     }
   ],
   "description": "PASS entries, moved out of FEATURES.json (v2.7). Entries marked \"evidence\": \"pre-2.7\" were accepted before PASS needed passedAt, mergeSha and reviewRef."

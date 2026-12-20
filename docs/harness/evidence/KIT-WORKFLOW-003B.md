@@ -15,6 +15,11 @@ Branch `feat/kit-027-s4-review` from `master` at `c953fe6`. Committed locally fo
 | AC-5 | read `skills/harness-review/SKILL.md`, `templates/REVIEW.md`, `skills/sprint-contract/SKILL.md`, README, kit `AGENTS.md` | 0 | packet, fresh context, record header, verdicts, bypass rule and branch protection described; kit AGENTS.md records the D2 review step | c953fe6 | 2026-12-19T16:17:40Z | Pass | |
 | AC-6 | `bash tests/run.sh` (sh, dash, `bash --posix`, symlinked TMPDIR); self-test; shellcheck; `./scripts/verify-harness.sh --strict --base origin/master --run-verify --prove` before the review | 0 · 1 · 0 · 1 | 270/270 each; self-test exits 1; shellcheck clean; strict gate: every check passes except check 26, which needs the review this evidence goes into | c953fe6 | 2026-12-20T06:10:31Z | Pass | Check 26 itself runs after the review: in the publish script's strict gate and in CI. Not claimed here (review 2, R5) |
 
+Correction, 2026-12-20 (KIT-WORKFLOW-003C, from 003B's review 3, R4): the SHA and UTC on AC-1 to AC-5
+are those of the first GREEN run (c953fe6, 2026-12-19T16:17:40Z). Amendments 4 and 5 changed the
+code after that, and the rows were not re-stamped. The final runs that cover them are the four-way
+suites of 2026-12-20T06:10:31Z (270/270) and review 3 (ship). The rows stay as written: this is history.
+
 ## BASELINE / RED / GREEN
 
 - **BASELINE** 2026-12-19T15:29:43Z, clean checkout of `c953fe6`: 227/227.

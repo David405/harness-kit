@@ -380,3 +380,20 @@ rv_record() {
 rv_ok() { rv_record fresh "Reviewer agent (fresh context)" "Executor agent" ship; }
 # rv_change: a committed code change on feat/x after the base (so there is something to review).
 rv_change() { mkdir -p src; echo "export const a = 1;" > src/a.ts; git add -A && git commit -q -m change; }
+
+# --- slice 5: publish-verify ----------------------------------------------------------
+# pv_repo: main (pushed to origin) plus feat/x, which adds src/a.ts. ../tree holds feat/x's
+# tree: the tree that was tested.
+pv_repo() {
+  mkrepo
+  git checkout -q -b feat/x
+  mkdir -p src; echo "export const a = 1;" > src/a.ts
+  git add -A && git commit -q -m "feat: a"
+  git rev-parse 'HEAD^{tree}' > ../tree
+}
+# pv_merge: merge feat/x into main with a merge commit, as GitHub does; ../head holds the branch head.
+pv_merge() {
+  git rev-parse feat/x > ../head
+  git checkout -q main
+  git merge -q --no-ff -m "Merge pull request #1 from feat/x" feat/x
+}

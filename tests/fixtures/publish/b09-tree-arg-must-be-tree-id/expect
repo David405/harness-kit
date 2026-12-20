@@ -1,0 +1,3 @@
+exit=1
+line=FAIL  --tree must be a 40-hex tree ID (got feat/x)
+noline=publish-verify: ok

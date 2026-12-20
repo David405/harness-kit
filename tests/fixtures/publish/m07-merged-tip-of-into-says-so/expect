@@ -1,0 +1,3 @@
+exit=0
+line=INFO  main is the tip of main: the on-base check is trivially true here; --head ties it to the branch
+line=PASS  second parent is the branch head

@@ -14,20 +14,12 @@
   },
   "features": [
     {
-      "id": "KIT-WORKFLOW-003B",
-      "name": "Independent review record and bypass rule",
-      "priority": 6,
-      "verify": "bash tests/run.sh review",
-      "status": "PENDING_REVIEW",
-      "notes": "From ERD-KIT-027 slice 4. 2026-12-19: BASELINE 227/227, RED 1/20, GREEN 270/270; fresh-context reviews 1 and 2 returned changes, fixed; review 3 pending; awaiting David's PASS"
-    },
-    {
       "id": "KIT-WORKFLOW-003C",
       "name": "publish-verify.sh",
       "priority": 7,
       "verify": "bash tests/run.sh publish",
-      "status": "FAIL",
-      "notes": "From ERD-KIT-027 slice 5"
+      "status": "PENDING_REVIEW",
+      "notes": "From ERD-KIT-027 slice 5. BASELINE 270/270, RED 0/24; reviews 1-4 changes (amendments 1-5; publish-patch.sh taken out of v2.7, option A); GREEN 296/296 four ways; fresh-context review 5 pending"
     },
     {
       "id": "KIT-WORKFLOW-003D",
@@ -35,7 +27,7 @@
       "priority": 8,
       "verify": "bash tests/run.sh daily-review",
       "status": "FAIL",
-      "notes": "From ERD-KIT-027 slice 6"
+      "notes": "From ERD-KIT-027 slice 6; Deferred to v2.8 on David's decision, 2026-12-20 (\"proceed with defaults\"): not part of the v2.7 release"
     },
     {
       "id": "KIT-RELEASE-027",
@@ -43,7 +35,7 @@
       "priority": 10,
       "verify": "bash tests/run.sh e2e",
       "status": "FAIL",
-      "notes": "From ERD-KIT-027 slice 7; tag is human"
+      "notes": "From ERD-KIT-027 slice 8 (the release row; corrected 2026-12-20, review 4 R7); tag is human; Kept lean on David's decision, 2026-12-20: AC-18 dry run, CHANGELOG, version bump; F16 suite speed deferred"
     }
   ]
 }

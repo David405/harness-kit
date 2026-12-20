@@ -6,6 +6,7 @@ Shared by ONBOARD O5 (slice 7b) and the daily review (slice 6). Design: KIT-WORK
   harness_findings.py fp                          read one finding (JSON) on stdin, print its fingerprint
   harness_findings.py fingerprint <state> <input> O5: record pre-existing findings as `baseline` events
   harness_findings.py record <state> <source> <input>  a review or the daily review: new findings as `open` events
+  harness_findings.py resolve <state> <REV-id> <source> <sha>  mark a recorded finding fixed (a `fixed` event)
   harness_findings.py check <state> [<base>]      check 25: the ledger is well-formed and append-only
 
 fp = sha256(category | path | symbol | sha256(normalised snippet)). The snippet is normalised by
@@ -153,6 +154,33 @@ def cmd_fingerprint(state, input_path, event="baseline", source=None, label="fin
     print(f"{label}: {len(new)} new {event} finding(s), {len(seen)} already recorded{ids} -> {path}")
 
 
+def cmd_resolve(state, rid, source, sha=""):
+    """Append a `fixed` event for a finding already in the ledger: same ID, same fingerprint.
+    The fixing commit is required (review 2, R8): HEAD before the fix would name the wrong one."""
+    if not sha:
+        print("resolve: give the commit that fixes it: harness_findings.py resolve <state> <REV-id> <source> <sha>")
+        sys.exit(1)
+    r = git("rev-parse", "--verify", "-q", f"{sha}^{{commit}}")
+    if r.returncode != 0:
+        print(f"resolve: {sha} is not a commit here; nothing recorded")
+        sys.exit(1)
+    sha = r.stdout.strip()  # review 3, R4: the full SHA, never a name like HEAD
+    path = ledger_path(state)
+    prior = [e for e in read_events(path) if e.get("id") == rid]
+    if not prior:
+        print(f"resolve: {rid} is not in the findings ledger; nothing recorded")
+        sys.exit(1)
+    if prior[-1].get("event") == "fixed":
+        print(f"resolve: {rid} is already fixed; nothing recorded")
+        sys.exit(1)
+    e = dict(prior[-1])
+    e.update(event="fixed", sha=sha,
+             at=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), by=source, source=source)
+    with open(path, "a", encoding="utf-8") as fh:
+        fh.write(json.dumps({k: e[k] for k in FIELDS + ("source",) if k in e}, ensure_ascii=False) + "\n")
+    print(f"resolve: {rid} marked fixed ({source}) -> {path}")
+
+
 def cmd_check(state, base):
     path = ledger_path(state)
     if not os.path.isfile(path):
@@ -203,6 +231,8 @@ def main(argv):
         cmd_fingerprint(argv[1], argv[2]); sys.exit(0)
     if len(argv) == 4 and argv[0] == "record":
         cmd_fingerprint(argv[1], argv[3], event="open", source=argv[2], label="record"); sys.exit(0)
+    if len(argv) in (4, 5) and argv[0] == "resolve":  # a missing sha gets its own message
+        cmd_resolve(*argv[1:]); sys.exit(0)
     if len(argv) in (2, 3) and argv[0] == "check":
         cmd_check(argv[1], argv[2] if len(argv) == 3 else ""); sys.exit(0)
     print(__doc__, file=sys.stderr)

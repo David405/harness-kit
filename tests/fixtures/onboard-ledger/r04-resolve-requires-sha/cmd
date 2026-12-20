@@ -1,0 +1,1 @@
+H=@KIT@/scripts/harness_findings.py; S=$(git rev-parse --short HEAD); python3 $H record docs/harness review:FX-001 f.json >/dev/null; python3 $H resolve docs/harness REV-0001 contract:FX-002; python3 $H resolve docs/harness REV-0001 contract:FX-002 nope; echo "lines=$(wc -l < docs/harness/reviews/findings.events.jsonl | tr -d " ")"

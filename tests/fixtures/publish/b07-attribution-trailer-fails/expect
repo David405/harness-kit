@@ -1,0 +1,3 @@
+exit=1
+line=FAIL  attribution in commit
+line=PASS  tree equals the tested tree

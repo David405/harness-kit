@@ -2,7 +2,14 @@
 
 ## Last run
 
-- 2026-12-19 — KIT-WORKFLOW-003B: BASELINE 227/227, RED 1/20, GREEN 270/270; fresh-context reviews 1 and 2 returned changes, fixed; review 3 pending; PENDING_REVIEW
+- 2026-12-20 — KIT-WORKFLOW-003C: review 4 changes; amendment 5 (David, option A) took publish-patch.sh out of v2.7; GREEN 296/296 four ways; review 5 next
+- 2026-12-20 — KIT-WORKFLOW-003C: review 3 changes; amendment 4 (David) fixed R1–R6; GREEN 316/316 four ways; review 4 next
+- 2026-12-20 — KIT-WORKFLOW-003C: review 2 changes; amendment 3 (option A, David) and amendment 2 approved; GREEN 312/312 four ways (amendment 3); review 3 next. KIT-WORKFLOW-003D deferred to v2.8; KIT-RELEASE-027 kept lean
+- 2026-12-20 — KIT-WORKFLOW-003C: review 1 changes; amendment 1 (David) fixed R1–R13 test-first; GREEN 309/309 four ways; review 2 next
+- 2026-12-20 — KIT-WORKFLOW-003C: BASELINE 270/270, RED 0/24, GREEN 294/294 four ways; fresh-context review next; PENDING_REVIEW
+- 2026-12-20 — KIT-WORKFLOW-003C approved by David (D1–D4 as proposed)
+- 2026-12-20 — KIT-WORKFLOW-003B merged (#32, ff00f03) and PASS on David's decision; review 3 (fresh context) returned ship
+- 2026-12-19 — KIT-WORKFLOW-003B: BASELINE 227/227, RED 1/20, GREEN 270/270; fresh-context reviews 1 and 2 returned changes, fixed; PENDING_REVIEW (review 3 then returned ship)
 - 2026-12-19 — KIT-ONBOARD-027B merged (#31, c953fe6) and PASS on David's decision
 - 2026-12-19 — KIT-ONBOARD-027B: BASELINE 208/208, RED 3/19, GREEN 227/227; strict gate green with --run-verify --prove; self-reviewed; PENDING_REVIEW
 - 2026-12-19 — KIT-ONBOARD-027A merged (#30, bc0fe5a) and PASS on David's decision; v2.7-rc milestone reached (tag is David's)
@@ -23,15 +30,15 @@
 
 ## Current contract
 
-- **Feature ID:** KIT-WORKFLOW-003B
-- **Path:** `docs/harness/contracts/KIT-WORKFLOW-003B.md`
+- **Feature ID:** KIT-WORKFLOW-003C
+- **Path:** `docs/harness/contracts/KIT-WORKFLOW-003C.md`
 - **Profile:** service
-- **Status:** PENDING_REVIEW (2026-12-19); awaiting publish
+- **Status:** PENDING_REVIEW (2026-12-20); fresh-context review 5 next
 
 ## Current branch
 
-- **Feature branch:** feat/kit-027-s4-review
-- **Confirmed by human:** yes, 2026-12-19
+- **Feature branch:** feat/kit-027-s5-publish-verify
+- **Confirmed by human:** yes, 2026-12-20
 
 ## Human-attention inbox
 

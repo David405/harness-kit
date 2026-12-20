@@ -1,0 +1,2 @@
+exit=1
+line=FAIL  feat/x is not on main: it was never merged there

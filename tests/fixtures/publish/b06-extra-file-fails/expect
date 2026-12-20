@@ -1,0 +1,2 @@
+exit=1
+line=FAIL  file not in the tested tree: src/c.ts
