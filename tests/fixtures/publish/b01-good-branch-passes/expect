@@ -1,0 +1,6 @@
+exit=0
+line=PASS  feat/x shares history with main
+line=PASS  feat/x is built on the current tip of main
+line=PASS  tree equals the tested tree
+line=PASS  no attribution in main..feat/x
+line=publish-verify: ok

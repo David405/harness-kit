@@ -23,7 +23,9 @@ AGENTS.md from `skills/harness-onboard/templates/AGENTS.md`; this file is not co
   `scripts/review-pack.sh` and launches a subagent given only the packet, which writes
   `docs/harness/reviews/<ID>.md` (David's standing permission, KIT-WORKFLOW-003B D2). Its verdict
   and findings are relayed to David unedited.
-- **Publishing:** David pushes and merges. PASS is his.
+- **Publishing:** the executor delivers a patch and a publish script that runs
+  `scripts/publish-verify.sh --branch` before its push prompt; David runs it, pushes on `y` and merges.
+  After the merge, check what landed with `scripts/publish-verify.sh --merged`. PASS is his.
 
 ## Budgets
 

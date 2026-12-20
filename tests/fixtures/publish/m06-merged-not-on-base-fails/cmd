@@ -1,0 +1,1 @@
+sh @KIT@/scripts/publish-verify.sh --merged feat/x --into main --tree "$(cat ../tree)" --head "$(cat ../head)"

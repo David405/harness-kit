@@ -1,0 +1,4 @@
+line=resolve: REV-0001 marked fixed (contract:FX-002)
+line="event": "fixed"
+line="source": "contract:FX-002"
+line=PASS findings ledger (2 events, 1 findings

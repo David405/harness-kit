@@ -1,0 +1,2 @@
+exit=1
+line=FAIL  feat/x has no common history with main (an orphan branch)

@@ -1,0 +1,1 @@
+H=@KIT@/scripts/harness_findings.py; python3 $H record docs/harness review:FX-001 f.json >/dev/null; python3 $H resolve docs/harness REV-0001 contract:FX-002 HEAD; tail -1 docs/harness/reviews/findings.events.jsonl | python3 -c "import json,re,sys; print(\"sha: full\" if re.fullmatch(\"[0-9a-f]{40}\", json.loads(sys.stdin.read())[\"sha\"]) else \"sha: not full\")"

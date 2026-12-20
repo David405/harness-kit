@@ -1,0 +1,5 @@
+exit=0
+line=PASS  tree equals the tested tree
+line=PASS  second parent is the branch head
+line=INFO  author: fixture <fixture@example.invalid>
+line=publish-verify: ok

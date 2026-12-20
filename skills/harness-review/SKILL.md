@@ -64,6 +64,11 @@ it is a v2.7 contract whose feature is **PENDING_REVIEW**. Otherwise:
 - feature set to PASS **in this change**: passes only for a bookkeeping-only change (recording a PASS
   after merge); with any other file it fails. PASS is recorded after merge, by a human.
 
+Accepted limit: a PR that edits the gate itself (`scripts/`) is checked by the edited gate, so it can
+pass check 26 by weakening it. Such a change is visible in the diff a reviewer reads, and CI runs the
+gate from the PR head on purpose; the human merging it is the check. A renamed file counts at its old
+path too (`--no-renames`), so moving work into `evidence/` doesn't make it bookkeeping.
+
 **Base** must be the merge base of the change with the gate's base, not any ancestor.
 
 So a PR passes CI without an independent review only if none of its contract checks apply and CI isn't

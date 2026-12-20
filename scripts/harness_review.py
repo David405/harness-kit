@@ -174,7 +174,8 @@ def work_files(state, base):
     mb = git("merge-base", base, "HEAD").stdout.strip()
     if not mb:
         return []
-    files = git("diff", "--name-only", mb, "HEAD").stdout.split()
+    # --no-renames (review 3, REV-0002): a work file moved into evidence/ shows as deleted
+    files = git("diff", "--no-renames", "--name-only", mb, "HEAD").stdout.split()
     return [f for f in files if not bookkeeping(state, f)]
 
 
@@ -188,6 +189,16 @@ def base_status(fid, base):
     return None
 
 
+HEAD_SYNONYMS = {"sev": "severity", "state": "status"}
+
+
+def head_cell(cell):
+    """A header cell as a plain lower-case name (review 3, REV-0001): bold, backticks and a trailing
+    parenthetical such as 'Status (open/fixed)' don't hide a findings table."""
+    c = re.sub(r"\s*\([^)]*\)\s*$", "", clean(cell)).strip().lower()
+    return HEAD_SYNONYMS.get(c, c)
+
+
 def tables(text):
     """Every Markdown table in the text: (lower-cased header, rows)."""
     found, block = [], []
@@ -197,7 +208,7 @@ def tables(text):
             continue
         rows = [l for l in block if not re.match(r"^\|[\s:|-]+\|$", l.strip())]
         if len(rows) >= 1:
-            found.append(([c.lower() for c in split_row(rows[0])], [split_row(l) for l in rows[1:]]))
+            found.append(([head_cell(c) for c in split_row(rows[0])], [split_row(l) for l in rows[1:]]))
         block = []
     return found
 
@@ -227,6 +238,8 @@ def cmd_check(contract, state, base=""):
         elif work:
             out("FAIL", f"independent review: this change touches {shown}, but its active contract {fid} was "
                         "already PASS at base: point STATE.md at a contract for this work")
+        else:
+            out("PASS", f"independent review ({fid} already PASS at base; this change touches only bookkeeping)")
         return
     path = record_path(contract, state)
     if not os.path.isfile(path):
