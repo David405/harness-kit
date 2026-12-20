@@ -1,0 +1,2 @@
+exit=1
+line=findings must be rows in the Findings table (found the heading '### Critical: keys logged in plain text')

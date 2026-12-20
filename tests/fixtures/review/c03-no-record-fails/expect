@@ -1,0 +1,2 @@
+exit=1
+line=FAIL  independent review: no review record at docs/harness/reviews/FX-001.md (build a packet with scripts/review-pack.sh and have someone who did not build it review it)

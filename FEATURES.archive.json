@@ -332,6 +332,17 @@
       "passedAt": "2026-12-19",
       "mergeSha": "bc0fe5a3d6b941e5b70b449f283c7cca34bec3a4",
       "reviewRef": "docs/harness/reviews/KIT-ONBOARD-027A.md"
+    },
+    {
+      "id": "KIT-ONBOARD-027B",
+      "name": "ONBOARD O4-O5: ledger triage; fingerprint pre-existing findings (ERD-KIT-027 slice 7b)",
+      "priority": 9,
+      "verify": "bash tests/run.sh onboard-ledger",
+      "status": "PASS",
+      "notes": "From ERD-KIT-027 slice 7, second half (D1, 2026-12-19). PASS 2026-12-19 on David's decision (\"record pass\"); merged as #31 (merge c953fe6, change 0b978c9); CI green on Linux and macOS",
+      "passedAt": "2026-12-19",
+      "mergeSha": "c953fe6ea0f39bddb929f9623ee1f63379001637",
+      "reviewRef": "docs/harness/reviews/KIT-ONBOARD-027B.md"
     }
   ],
   "description": "PASS entries, moved out of FEATURES.json (v2.7). Entries marked \"evidence\": \"pre-2.7\" were accepted before PASS needed passedAt, mergeSha and reviewRef."

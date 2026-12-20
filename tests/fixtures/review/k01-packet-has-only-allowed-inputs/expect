@@ -1,0 +1,9 @@
+line=## Contract
+line=## Evidence
+line=## AGENTS.md
+line=## Diff
+line=export const a = 1;
+noline=SECRET-TRANSCRIPT
+noline=UNCHANGED-FILE-MARKER
+line=# SPRINT CONTRACT — FX-001
+line=# EVIDENCE — FX-001

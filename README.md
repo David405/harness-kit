@@ -119,6 +119,17 @@ starts in report-only mode and only a human makes it blocking. A repo with an ex
 recorded by `onboard.sh fingerprint` as baseline findings, so later reviews don't report it as new.
 The findings ledger is append-only (check 25).
 
+Work is reviewed by someone who didn't build it. `scripts/review-pack.sh` gives the reviewer only the
+contract, evidence, AGENTS.md and diff, and prints the tree being reviewed. Check 26 then requires a
+fresh-context or human review whose reviewer differs from the builder, whose tree is exactly what
+merges, with a `ship` verdict and no open High or Critical finding. It applies to the active
+contract at PENDING_REVIEW; with `--strict` (as the kit's CI runs it) a PR with no applicable contract
+fails rather than passing quietly, and a feature set to PASS in the same change fails. On a solo repo
+every merge is a bypass of human approval, so this runs on every PR; require the `verify` status check
+in branch protection so a merge past a red check is logged, and "require branches to be up to date
+before merging", since CI checks the PR's head rather than its merge with the base (`harness-review`
+skill: exact scope).
+
 Check 14 holds the chain together: every contract criterion cites a real ERD slice and IDs the ERD
 defines, and every quoted requirement is covered by some criterion. A contract that widens its own
 Impact map in a PR without an **Amendments** row fails check 7.

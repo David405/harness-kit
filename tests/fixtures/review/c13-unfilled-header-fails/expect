@@ -1,0 +1,4 @@
+exit=1
+line=Reviewer is a placeholder
+line=Context must be exactly fresh or human
+line=Verdict must be exactly ship, changes or block

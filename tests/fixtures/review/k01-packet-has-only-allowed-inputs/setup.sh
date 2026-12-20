@@ -1,0 +1,1 @@
+ev_base; echo "UNCHANGED-FILE-MARKER" > untouched.md; ev_commit; rv_change; printf 'notes/\n' > .gitignore; mkdir -p notes; echo 'SECRET-TRANSCRIPT' > notes/session.md; git add .gitignore; git commit -qm ignore

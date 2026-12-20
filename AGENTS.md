@@ -19,6 +19,10 @@ AGENTS.md from `skills/harness-onboard/templates/AGENTS.md`; this file is not co
 - **Portability:** must run under macOS `sh` (bash 3.2) and Linux `sh` (dash): no here-document
   holding backticks inside `$( )`; compare paths after resolving links.
 - **Tools:** bash, git, grep, sed, python3 only (ERD-KIT-027 CON-4).
+- **Review:** each slice is reviewed in fresh context: the executor builds the packet with
+  `scripts/review-pack.sh` and launches a subagent given only the packet, which writes
+  `docs/harness/reviews/<ID>.md` (David's standing permission, KIT-WORKFLOW-003B D2). Its verdict
+  and findings are relayed to David unedited.
 - **Publishing:** David pushes and merges. PASS is his.
 
 ## Budgets

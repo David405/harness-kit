@@ -5,6 +5,7 @@ Shared by ONBOARD O5 (slice 7b) and the daily review (slice 6). Design: KIT-WORK
 
   harness_findings.py fp                          read one finding (JSON) on stdin, print its fingerprint
   harness_findings.py fingerprint <state> <input> O5: record pre-existing findings as `baseline` events
+  harness_findings.py record <state> <source> <input>  a review or the daily review: new findings as `open` events
   harness_findings.py check <state> [<base>]      check 25: the ledger is well-formed and append-only
 
 fp = sha256(category | path | symbol | sha256(normalised snippet)). The snippet is normalised by
@@ -116,36 +117,40 @@ def cmd_fp():
     print(fingerprint(f["category"], f["file"].replace("\\", "/"), f["symbol"], snippet_hash(f["snippet"])))
 
 
-def cmd_fingerprint(state, input_path):
+def cmd_fingerprint(state, input_path, event="baseline", source=None, label="fingerprint"):
     findings, err = parse_input(input_path)
     if err:
-        print(f"fingerprint: {err}; nothing recorded")
+        print(f"{label}: {err}; nothing recorded")
         sys.exit(1)
     path = ledger_path(state)
     events = read_events(path)
-    known = {e["fp"] for e in events}
+    known = {e["fp"]: e["id"] for e in events}
     nums = [int(e["id"].split("-")[1]) for e in events if re.match(r"^REV-\d+$", e.get("id", ""))]
     nxt = max(nums, default=0) + 1
     sha = git("rev-parse", "--short", "HEAD").stdout.strip() or "no commit"
     when = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
-    new, seen = [], 0
+    new, seen = [], []
     for f in findings:
         h = snippet_hash(f["snippet"])
         fp = fingerprint(f["category"], f["path"], f["symbol"], h)
         if fp in known:
-            seen += 1
+            seen.append(known[fp])
             continue
-        known.add(fp)
-        e = {"id": f"REV-{nxt:04d}", "event": "baseline", "fp": fp, "category": f["category"], "path": f["path"],
+        rid = f"REV-{nxt:04d}"
+        known[fp] = rid
+        e = {"id": rid, "event": event, "fp": fp, "category": f["category"], "path": f["path"],
              "symbol": f["symbol"], "snippet_hash": h, "severity": f["severity"], "claim": f["claim"],
-             "sha": sha, "at": when, "by": "onboard O5"}
+             "sha": sha, "at": when, "by": source or "onboard O5"}
+        if source:
+            e["source"] = source
         nxt += 1
-        new.append(json.dumps({k: e[k] for k in FIELDS}, ensure_ascii=False))
+        new.append(json.dumps({k: e[k] for k in FIELDS + ("source",) if k in e}, ensure_ascii=False))
     if new:
         os.makedirs(os.path.dirname(path), exist_ok=True)
         with open(path, "a", encoding="utf-8") as fh:
             fh.write("\n".join(new) + "\n")
-    print(f"fingerprint: {len(new)} new baseline finding(s), {seen} already recorded -> {path}")
+    ids = f" ({', '.join(dict.fromkeys(seen))})" if seen and source else ""
+    print(f"{label}: {len(new)} new {event} finding(s), {len(seen)} already recorded{ids} -> {path}")
 
 
 def cmd_check(state, base):
@@ -196,6 +201,8 @@ def main(argv):
         cmd_fp(); sys.exit(0)
     if len(argv) == 3 and argv[0] == "fingerprint":
         cmd_fingerprint(argv[1], argv[2]); sys.exit(0)
+    if len(argv) == 4 and argv[0] == "record":
+        cmd_fingerprint(argv[1], argv[3], event="open", source=argv[2], label="record"); sys.exit(0)
     if len(argv) in (2, 3) and argv[0] == "check":
         cmd_check(argv[1], argv[2] if len(argv) == 3 else ""); sys.exit(0)
     print(__doc__, file=sys.stderr)
