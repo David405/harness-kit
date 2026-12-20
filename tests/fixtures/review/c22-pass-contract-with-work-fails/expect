@@ -1,0 +1,2 @@
+exit=1
+line=FAIL  independent review: this change touches src/a.ts, but its active contract FX-001 was already PASS at base: point STATE.md at a contract for this work

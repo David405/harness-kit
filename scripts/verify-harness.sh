@@ -397,6 +397,11 @@ else
   skip "evidence (no active contract: name it in STATE.md or pass --contract)"
 fi
 
+# --- 26. an independent review covers exactly this tree (v2.7, PENDING_REVIEW) ---
+if [ -n "$contract_file" ] && [ -f "$contract_file" ]; then
+  run_py "$HERE/harness_review.py" check "$contract_file" "${HDIR:-$(dirname "$CONTRACTS_DIR")}" "$(gate_base)"
+fi
+
 # --- 19, 21. changed tests are explained; claims cite passing evidence (v2.7) ---
 if [ -n "$contract_file" ] && [ -f "$contract_file" ]; then
   pb=$(gate_base)

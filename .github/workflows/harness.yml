@@ -33,6 +33,9 @@ jobs:
       - uses: actions/checkout@v5
         with:
           fetch-depth: 0          # scope containment needs the merge base
+          # the PR's own head, not GitHub's merge with the base: check 26 compares the tree a
+          # reviewer saw with the tree that merges, and a merge ref changes whenever the base moves
+          ref: ${{ github.event.pull_request.head.sha }}
 
       - name: Gate fixtures (every check has a passing and a failing case)
         run: |
@@ -43,12 +46,18 @@ jobs:
           fi
 
       - name: Harness discipline
+        env:
+          # via env, never ${{ }} inside run: (GitHub's guidance on untrusted input in scripts)
+          HEAD_REF: ${{ github.head_ref || github.ref_name }}
         run: |
           test -x scripts/verify-harness.sh || chmod +x scripts/verify-harness.sh
+          # name the branch (the checkout is detached), so branch discipline runs rather than skips
+          git checkout -q -B "$HEAD_REF"
           # --run-verify: the active feature's FEATURES.json verify command runs here, where
           # its result can't be edited. It is repo content, like the fixtures; the job is read-only.
           # --prove: the contract's proof tests and api-surface run at base and head, the same trust.
-          ./scripts/verify-harness.sh --base "origin/${{ github.base_ref }}" --run-verify --prove
+          # --strict: a skip fails, so a PR with no active contract or no review can't pass quietly
+          ./scripts/verify-harness.sh --strict --base "origin/${{ github.base_ref }}" --run-verify --prove
 
       - name: What this run did not cover
         if: always()

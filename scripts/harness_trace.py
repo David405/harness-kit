@@ -174,6 +174,8 @@ def cmd_contain(contract, base, state_dir):
         os.path.normpath(os.path.join(state_dir, "STATE.md")),
         os.path.normpath(os.path.join(state_dir, "evidence", cid + ".md")),
         os.path.normpath(os.path.join(state_dir, "reviews", cid + ".md")),
+        # the shared findings ledger: appended by reviews and the daily review, append-only (check 25)
+        os.path.normpath(os.path.join(state_dir, "reviews", "findings.events.jsonl")),
     }
     changed = [l for l in git("diff", "--name-only", f"{base}...HEAD").stdout.splitlines() if l]
     undeclared = [f for f in changed if os.path.normpath(f) not in bookkeeping and not matches(f, impact | amended)]

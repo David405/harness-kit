@@ -1,0 +1,1 @@
+ev_base; mkdir -p docs/harness/reviews; echo '# REVIEW' > docs/harness/reviews/FX-001.md; python3 -c "import json;d=json.load(open('FEATURES.json'));d['features'][0].update(status='PASS',passedAt='2026-12-19',mergeSha='0'*40,reviewRef='docs/harness/reviews/FX-001.md');json.dump(d,open('FEATURES.json','w'))"; ev_commit; rv_change

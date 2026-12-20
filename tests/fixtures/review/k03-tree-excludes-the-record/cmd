@@ -1,0 +1,1 @@
+a=$(python3 @KIT@/scripts/harness_review.py tree docs/harness/contracts/FX-001.md --worktree); mkdir -p docs/harness/reviews; echo x > docs/harness/reviews/FX-001.md; b=$(python3 @KIT@/scripts/harness_review.py tree docs/harness/contracts/FX-001.md --worktree); [ "$a" = "$b" ] && echo same || echo different

@@ -37,7 +37,8 @@ A Solidity security review → `solidity-audit`. A periodic quality audit → `c
 5. **Tests first.** Name the failing tests and the repo's real verify commands from `AGENTS.md`.
    At VERIFY, write `docs/harness/evidence/<ID>.md` from `templates/EVIDENCE.md`: one row per AC
    with the command, exit, SHA and time. It is also the work log. Gate check 15 blocks
-   PENDING_REVIEW on a missing or failing row.
+   PENDING_REVIEW on a missing or failing row. Then hand `scripts/review-pack.sh`'s packet to a
+   reviewer who didn't build it (`harness-review`, fresh context); check 26 needs their record.
    For graded or handed-over work, copy the brief's required files and sections into a
    ```deliverables block (gate check 18), with human-only steps as `human:` lines. Keep findings in
    `templates/FINDINGS.md` (check 22) and agent use in `templates/AGENT_LOG.md`.

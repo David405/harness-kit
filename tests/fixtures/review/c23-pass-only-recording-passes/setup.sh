@@ -1,0 +1,1 @@
+ev_base; ev_commit; rv_change; rv_ok; git push -q origin HEAD:main; git checkout -q -B feat/y; python3 -c "import json;d=json.load(open('FEATURES.json'));d['features'][0].update(status='PASS',passedAt='2026-12-19',mergeSha='0'*40,reviewRef='docs/harness/reviews/FX-001.md');json.dump(d,open('FEATURES.json','w'))"; git commit -qam 'record PASS'

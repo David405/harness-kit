@@ -359,3 +359,24 @@ code_file() {
   printf '%s\n' 'export function charge(n: number) {' '  return n;' '}' '' \
     'export function refund(n: number) {' "${1:-  return n * 2; // TODO cap refunds}" '}' > src/pay.ts
 }
+
+# --- slice 4: independent review ----------------------------------------------------
+# rv_record <context> <reviewer> <executor> <verdict> [finding-row...]: write FX-001's review
+# record for the current tree (the record itself left out) and commit it.
+#   finding-row: "REV-0001 | High | what | open"
+rv_record() {
+  ctx=$1; who=$2; exe=$3; verdict=$4; shift 4
+  tree=$(python3 "$KIT/scripts/harness_review.py" tree docs/harness/contracts/FX-001.md --worktree)
+  base=$(git rev-parse origin/main)
+  mkdir -p docs/harness/reviews
+  { echo "# REVIEW — FX-001"; echo
+    echo "- **Reviewer:** $who"; echo "- **Context:** $ctx"; echo "- **Executor:** $exe"
+    echo "- **Base:** $base"; echo "- **Reviewed tree:** $tree"; echo "- **Verdict:** $verdict"; echo
+    echo "## Findings"; echo; echo "| ID | Severity | Finding | Status |"; echo "|---|---|---|---|"
+    for r in "$@"; do echo "| $r |"; done; } > docs/harness/reviews/FX-001.md
+  git add -A && git commit -q -m review
+}
+# rv_ok: a passing fresh-context review of the current tree.
+rv_ok() { rv_record fresh "Reviewer agent (fresh context)" "Executor agent" ship; }
+# rv_change: a committed code change on feat/x after the base (so there is something to review).
+rv_change() { mkdir -p src; echo "export const a = 1;" > src/a.ts; git add -A && git commit -q -m change; }

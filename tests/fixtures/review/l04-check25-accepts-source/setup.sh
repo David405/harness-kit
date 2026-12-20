@@ -1,0 +1,1 @@
+mkrepo; printf '%s' '[{"category":"money-flow","file":"src/pay.ts","symbol":"refund","snippet":"return n * 2;","claim":"refund not capped","severity":"high"}]' > f.json; python3 "$KIT/scripts/harness_findings.py" record docs/harness review:FX-001 f.json >/dev/null; git add -A; git commit -qm l; git push -q origin HEAD:main; git checkout -q -b feat/x

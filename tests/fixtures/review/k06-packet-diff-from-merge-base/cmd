@@ -1,0 +1,1 @@
+sh @KIT@/scripts/review-pack.sh docs/harness/contracts/FX-001.md --base origin/main --out p.md >/dev/null; cat p.md

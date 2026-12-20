@@ -18,8 +18,8 @@
       "name": "Independent review record and bypass rule",
       "priority": 6,
       "verify": "bash tests/run.sh review",
-      "status": "FAIL",
-      "notes": "From ERD-KIT-027 slice 4"
+      "status": "PENDING_REVIEW",
+      "notes": "From ERD-KIT-027 slice 4. 2026-12-19: BASELINE 227/227, RED 1/20, GREEN 270/270; fresh-context reviews 1 and 2 returned changes, fixed; review 3 pending; awaiting David's PASS"
     },
     {
       "id": "KIT-WORKFLOW-003C",
@@ -36,14 +36,6 @@
       "verify": "bash tests/run.sh daily-review",
       "status": "FAIL",
       "notes": "From ERD-KIT-027 slice 6"
-    },
-    {
-      "id": "KIT-ONBOARD-027B",
-      "name": "ONBOARD O4-O5: ledger triage; fingerprint pre-existing findings (ERD-KIT-027 slice 7b)",
-      "priority": 9,
-      "verify": "bash tests/run.sh onboard-ledger",
-      "status": "PENDING_REVIEW",
-      "notes": "From ERD-KIT-027 slice 7, second half (D1, 2026-12-19). 2026-12-19: BASELINE 208/208, RED 3/19, GREEN 227/227; strict gate green with --run-verify --prove; self-reviewed; awaiting David's PASS"
     },
     {
       "id": "KIT-RELEASE-027",

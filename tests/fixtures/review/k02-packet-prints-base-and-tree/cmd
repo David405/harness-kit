@@ -1,0 +1,1 @@
+out=$(sh @KIT@/scripts/review-pack.sh docs/harness/contracts/FX-001.md --base origin/main); echo "$out"; p=$(echo "$out" | sed -n "s/^packet: //p"); t=$(python3 @KIT@/scripts/harness_review.py tree docs/harness/contracts/FX-001.md --worktree); echo "$out" | grep -q "Reviewed tree: $t" && echo tree-matches

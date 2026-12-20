@@ -7,6 +7,41 @@
 > Dual purpose: (1) production merge gate for the PR diff; (2) **contract compliance**
 > against the approved sprint or audit contract.
 
+## Record header (gate check 26)
+
+Write the review to `docs/harness/reviews/<ID>.md` and start it with this header. Copy **Base** and
+**Reviewed tree** from `scripts/review-pack.sh`'s output; they tie this review to exactly the code
+that merges.
+
+- **Reviewer:** <you: agent and model, or your name>
+- **Context:** fresh | human   (`self` is allowed for drafts and never passes)
+- **Executor:** <who built the change>
+- **Base:** <commit>
+- **Reviewed tree:** <tree hash>
+- **Verdict:** ship | changes | block
+
+## Findings
+
+| ID | Severity | Finding | Status |
+|---|---|---|---|
+| <REV-nnnn or R1> | Critical / High / Medium / Low | <what, where> | open / fixed / disputed |
+
+> Field values are exact: `Context` is `fresh` or `human`, `Verdict` is `ship`, `changes` or `block`,
+> and no `<placeholder>` is left. An **open** High or Critical (status starting with "open", however
+> formatted) fails check 26 whatever the verdict. The check fails closed: a finding blocks unless its
+> severity is clearly Medium or Low, or its status is clearly fixed, disputed or resolved.
+>
+> To record findings in the shared ledger, so the same issue found later by the daily review keeps
+> its ID: write them as JSON, `[{"category": "security", "file": "src/x.ts", "symbol": "fn",
+> "snippet": "<the flagged line, verbatim>", "claim": "<what's wrong>", "severity": "high"}]`
+> (category: correctness, security, money-flow, data-integrity, concurrency, error-handling,
+> test-gap, performance, maintainability, docs-drift), save it **outside the repo** (for example
+> `$TMPDIR/findings.json`, so committing it can't move the reviewed tree), then run
+> `scripts/harness_findings.py record docs/harness review:<ID> "$TMPDIR/findings.json"`. The ledger is not part
+> of the reviewed tree, so recording doesn't void the review.
+
+---
+
 You are a Senior Staff Engineer reviewing this pull request as if you own the entire system after it merges.
 
 Focus on correctness over style. Challenge assumptions. Review the change like the engineer who will be paged if it fails.
@@ -255,9 +290,11 @@ Explain why.
 
 ## 13. Findings
 
-For every issue include:
+Every issue is a **row in the Findings table** at the top (ID, severity, one line, status); gate
+check 26 reads only that table, and fails a `### Critical:` / `### High:` heading used instead. Give
+details under `## Finding details`, one `#### <ID>: <short title>` per finding, with:
 
-**Severity:** Critical / Major / Minor / Nit
+**Severity:** Critical / High / Medium / Low (the same word as in the table)
 
 **Location:** `<file>` and `<function>`
 
@@ -290,9 +327,9 @@ Highlight good engineering decisions, including:
 
 <Architectural goal, problem being solved, and key assumptions.>
 
-## Findings
+## Finding details
 
-### <Severity>: <short title>
+#### <ID>: <short title>
 
 **Location:** <file and function>
 
