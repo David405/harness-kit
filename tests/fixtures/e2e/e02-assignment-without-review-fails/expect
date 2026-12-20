@@ -1,0 +1,3 @@
+exit=1
+line=FAIL  independent review: no review record at docs/harness/reviews/FX-001.md
+line=harness verify: 1 failure(s), 0 skipped

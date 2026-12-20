@@ -3,7 +3,7 @@
 A reusable, **tool-agnostic** framework for AI-assisted engineering — contract-first, TDD when
 behaviour changes, multi-language (TypeScript, Rust, Go, Solidity build + audit).
 
-**Kit v2.6** — the process ships as **skills**, adopted as a **git submodule**. Skills stay canonical
+**Kit v2.7** — the process ships as **skills**, adopted as a **git submodule**. Skills stay canonical
 here, so an upgrade is a pointer bump, not a per-repo edit.
 
 ## Adopt
@@ -23,6 +23,8 @@ Setup creates **symlinks only** — no copies, so nothing drifts. Then open an a
 git submodule update --remote harness-kit
 ./harness-kit/scripts/setup-harness-kit.sh
 ```
+
+What changed in each version, and what a v2.6 repo needs to know: [CHANGELOG.md](CHANGELOG.md).
 
 ## Gates
 

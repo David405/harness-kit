@@ -14,14 +14,6 @@
   },
   "features": [
     {
-      "id": "KIT-WORKFLOW-003C",
-      "name": "publish-verify.sh",
-      "priority": 7,
-      "verify": "bash tests/run.sh publish",
-      "status": "PENDING_REVIEW",
-      "notes": "From ERD-KIT-027 slice 5. BASELINE 270/270, RED 0/24; reviews 1-4 changes (amendments 1-5; publish-patch.sh taken out of v2.7, option A); GREEN 296/296 four ways; fresh-context review 5 pending"
-    },
-    {
       "id": "KIT-WORKFLOW-003D",
       "name": "Daily review with fingerprint dedupe",
       "priority": 8,
@@ -34,7 +26,7 @@
       "name": "v2.7 end-to-end dry run and release",
       "priority": 10,
       "verify": "bash tests/run.sh e2e",
-      "status": "FAIL",
+      "status": "PENDING_REVIEW",
       "notes": "From ERD-KIT-027 slice 8 (the release row; corrected 2026-12-20, review 4 R7); tag is human; Kept lean on David's decision, 2026-12-20: AC-18 dry run, CHANGELOG, version bump; F16 suite speed deferred"
     }
   ]

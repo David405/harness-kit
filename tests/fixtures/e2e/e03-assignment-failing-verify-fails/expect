@@ -1,0 +1,3 @@
+exit=1
+line=FAIL  verify command for FX-001 (bash tests/run.sh) exited 1
+line=harness verify: 1 failure(s), 0 skipped
