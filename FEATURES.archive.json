@@ -354,6 +354,17 @@
       "passedAt": "2026-12-20",
       "mergeSha": "ff00f03036773a5c5837ecb96fb4bee4f6f9de4b",
       "reviewRef": "docs/harness/reviews/KIT-WORKFLOW-003B.md"
+    },
+    {
+      "id": "KIT-WORKFLOW-003C",
+      "name": "publish-verify.sh",
+      "priority": 7,
+      "verify": "bash tests/run.sh publish",
+      "status": "PASS",
+      "notes": "From ERD-KIT-027 slice 5. BASELINE 270/270, RED 0/24; fresh-context reviews: changes x4 (amendments 1-5; publish-patch.sh built and taken out of v2.7), then ship (review 5, six Lows carried to KIT-RELEASE-027); GREEN 296/296 four ways. PASS 2026-12-20 on David's decision (\"proceed\"); merged as #33 (merge ea4d919, change b738740); publish-verify --merged ok; CI run #14 green incl. macOS",
+      "passedAt": "2026-12-20",
+      "mergeSha": "ea4d9197c6d01649472ca885079ac3e56eca9a19",
+      "reviewRef": "docs/harness/reviews/KIT-WORKFLOW-003C.md"
     }
   ],
   "description": "PASS entries, moved out of FEATURES.json (v2.7). Entries marked \"evidence\": \"pre-2.7\" were accepted before PASS needed passedAt, mergeSha and reviewRef."

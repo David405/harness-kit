@@ -2,6 +2,9 @@
 
 ## Last run
 
+- 2026-12-20 — KIT-RELEASE-027: review 1 changes (amendment 1: full assignment, e03, CHANGELOG corrections; RED 1/3, GREEN 299/299); review 2 changes (amendment 2: real test plan and claim, upgrade steps for PASS entries; RED 2/3); review 3 next
+- 2026-12-20 — KIT-RELEASE-027 (slice 8, lean release) approved by David; RED 0/2 (no e2e helper); e2e, CHANGELOG, v2.7; fresh-context review next; PENDING_REVIEW
+- 2026-12-20 — KIT-WORKFLOW-003C merged (#33, ea4d919) and PASS on David's decision; publish-verify --merged ok
 - 2026-12-20 — KIT-WORKFLOW-003C: review 4 changes; amendment 5 (David, option A) took publish-patch.sh out of v2.7; GREEN 296/296 four ways; review 5 next
 - 2026-12-20 — KIT-WORKFLOW-003C: review 3 changes; amendment 4 (David) fixed R1–R6; GREEN 316/316 four ways; review 4 next
 - 2026-12-20 — KIT-WORKFLOW-003C: review 2 changes; amendment 3 (option A, David) and amendment 2 approved; GREEN 312/312 four ways (amendment 3); review 3 next. KIT-WORKFLOW-003D deferred to v2.8; KIT-RELEASE-027 kept lean
@@ -30,14 +33,14 @@
 
 ## Current contract
 
-- **Feature ID:** KIT-WORKFLOW-003C
-- **Path:** `docs/harness/contracts/KIT-WORKFLOW-003C.md`
+- **Feature ID:** KIT-RELEASE-027
+- **Path:** `docs/harness/contracts/KIT-RELEASE-027.md`
 - **Profile:** service
-- **Status:** PENDING_REVIEW (2026-12-20); fresh-context review 5 next
+- **Status:** PENDING_REVIEW (2026-12-20); fresh-context review next
 
 ## Current branch
 
-- **Feature branch:** feat/kit-027-s5-publish-verify
+- **Feature branch:** feat/kit-027-s8-release
 - **Confirmed by human:** yes, 2026-12-20
 
 ## Human-attention inbox

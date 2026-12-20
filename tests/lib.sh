@@ -397,3 +397,52 @@ pv_merge() {
   git checkout -q main
   git merge -q --no-ff -m "Merge pull request #1 from feat/x" feat/x
 }
+
+
+# --- slice 8: end to end ------------------------------------------------------------------
+# e2e_repo: a fixture "assignment" carried through the whole v2.7 flow, committed on feat/x.
+# At base: an ERD with a slice; an approved contract (criteria, RED, an impact map with a grounded
+# row, a test plan row for the proof test, an API surface, a proof block, a deliverables manifest); skills, rules and
+# budgets; an as-is ERD quoting the repo's own rule, with a divergence; a buggy service; a threat
+# model, README sections and a findings register; an earlier
+# feature's PASS record with its review; one open finding in the ledger. On feat/x: the fix, a
+# proof test that fails at base and passes at head, one new endpoint, a README claim citing F-1, the finding resolved against
+# the fix, and (unless E2E_NO_REVIEW=1) a fresh-context review of the exact tree.
+# E2E_VERIFY_FAIL=1 makes the feature's verify command fail.
+e2e_repo() {
+  ev_base
+  c=docs/harness/contracts/FX-001.md
+  # shellcheck disable=SC2016  # literal Markdown backticks
+  awk '$0 == "| `src/**` | code | new |" { print "| `README.md` | the readme | [GROUNDED] |" } $0 != "| `README.md` | docs | new |" { print }' "$c" > "$c.tmp" && mv "$c.tmp" "$c"
+  { echo; echo "## Test plan"; echo
+    echo "| ID | Level | Behaviour | Traces to | Kind | Stand-ins | Why this level |"
+    echo "|---|---|---|---|---|---|---|"
+    echo "| T1 | unit | refuses a sanctioned address | AC-1 | proof | none | the screen function alone |"; } >> "$c"
+  mkdir -p skills/demo rules tests docs/harness/reviews src
+  printf -- '---\nname: demo\ndescription: fixture skill\n---\n\n# demo\n' > skills/demo/SKILL.md
+  printf -- '---\ndescription: fixture rule\nalwaysApply: true\nglobs: ""\n---\n\n- be careful\n' > rules/demo.mdc
+  if [ "${E2E_VERIFY_FAIL:-}" = 1 ]; then printf '#!/bin/sh\necho "fixtures: 0/1 passed"\nexit 1\n' > tests/run.sh
+  else printf '#!/bin/sh\necho "fixtures: 1/1 passed"\n' > tests/run.sh; fi
+  budgets "stale-days: 7" "agents-lines: 150"
+  echo "# REVIEW — FX-000 (shipped earlier)" > docs/harness/reviews/FX-000.md
+  archive '{"id":"FX-000","status":"PASS","passedAt":"2026-12-18","mergeSha":"0000000000000000000000000000000000000000","reviewRef":"docs/harness/reviews/FX-000.md"}'
+  svc buggy
+  printf 'GET /screen\nPOST /broadcast\n' > src/api.txt; api_surface 'cat src/api.txt'
+  proof_block "P-1 | proves: AC-1 | files: test/unit/test_screen.py | cmd: python3 test/unit/test_screen.py"
+  printf '## What changed\n\nx\n\n## Production differences\n\nx\n\n## Alerts\n\nx\n' > README.md; tm_file
+  printf '# Contributing\n\nEvery screening change ships with a test that fails without it.\n' > CONTRIBUTING.md
+  asis_erd "CON-1 | Fixes come with a failing test | CONTRIBUTING.md | Every screening change ships with a test that fails without it." -- \
+    "Tests under test/ | Tests under test/unit/ | CONTRIBUTING.md"
+  register "F-1 | High | src/svc.py | confirmed | fixed | P-1 | "
+  manifest 'D-1 | file: THREAT_MODEL.md | sections: @threat-model' 'D-2 | file: README.md | sections: What changed, Production differences, Alerts' 'D-3 | file: docs/harness/findings/FX-001.md | sections: @findings'
+  printf '%s' '[{"category":"security","file":"src/svc.py","symbol":"screen","snippet":"return addr not in DENY","claim":"sanctioned addresses are not refused","severity":"high"}]' > ../f.json
+  python3 -B "$KIT/scripts/harness_findings.py" record docs/harness review:FX-000 ../f.json >/dev/null
+  ev_commit
+  svc fixed; proof_test real
+  printf 'GET /screen\nPOST /broadcast\nGET /health\n' > src/api.txt
+  echo 'Blocked sanctioned addresses (F-1).' >> README.md
+  git add -A && git commit -q -m fix
+  python3 -B "$KIT/scripts/harness_findings.py" resolve docs/harness REV-0001 contract:FX-001 HEAD >/dev/null
+  git add -A && git commit -q -m "ledger: REV-0001 fixed"
+  if [ "${E2E_NO_REVIEW:-}" != 1 ]; then rv_ok; fi
+}
