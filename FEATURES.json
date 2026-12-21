@@ -20,14 +20,6 @@
       "verify": "bash tests/run.sh daily-review",
       "status": "FAIL",
       "notes": "From ERD-KIT-027 slice 6; Deferred to v2.8 on David's decision, 2026-12-20 (\"proceed with defaults\"): not part of the v2.7 release"
-    },
-    {
-      "id": "KIT-RELEASE-027",
-      "name": "v2.7 end-to-end dry run and release",
-      "priority": 10,
-      "verify": "bash tests/run.sh e2e",
-      "status": "PENDING_REVIEW",
-      "notes": "From ERD-KIT-027 slice 8 (the release row; corrected 2026-12-20, review 4 R7); tag is human; Kept lean on David's decision, 2026-12-20: AC-18 dry run, CHANGELOG, version bump; F16 suite speed deferred"
     }
   ]
 }

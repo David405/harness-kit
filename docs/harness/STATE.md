@@ -2,6 +2,7 @@
 
 ## Last run
 
+- 2026-12-21 — KIT-RELEASE-027 merged (#34, 47f6dca) and PASS on David's decision; review 3 (fresh context) returned ship; publish-verify --merged ok; v2.7.0 tag next (human)
 - 2026-12-20 — KIT-RELEASE-027: review 1 changes (amendment 1: full assignment, e03, CHANGELOG corrections; RED 1/3, GREEN 299/299); review 2 changes (amendment 2: real test plan and claim, upgrade steps for PASS entries; RED 2/3); review 3 next
 - 2026-12-20 — KIT-RELEASE-027 (slice 8, lean release) approved by David; RED 0/2 (no e2e helper); e2e, CHANGELOG, v2.7; fresh-context review next; PENDING_REVIEW
 - 2026-12-20 — KIT-WORKFLOW-003C merged (#33, ea4d919) and PASS on David's decision; publish-verify --merged ok
@@ -36,14 +37,15 @@
 - **Feature ID:** KIT-RELEASE-027
 - **Path:** `docs/harness/contracts/KIT-RELEASE-027.md`
 - **Profile:** service
-- **Status:** PENDING_REVIEW (2026-12-20); fresh-context review next
+- **Status:** PASS (2026-12-21)
 
 ## Current branch
 
-- **Feature branch:** feat/kit-027-s8-release
-- **Confirmed by human:** yes, 2026-12-20
+- **Feature branch:** chore/kit-release-027-pass (bookkeeping only)
+- **Confirmed by human:** proposed 2026-12-21, awaiting David
 
 ## Human-attention inbox
 
 - Turn on "Require review from Code Owners" for master (review finding R1)
 - Tag v2.7.0-rc.1 at bc0fe5a when ready (human-only)
+- Tag v2.7.0 at 47f6dca (human-only)
