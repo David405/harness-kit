@@ -365,6 +365,17 @@
       "passedAt": "2026-12-20",
       "mergeSha": "ea4d9197c6d01649472ca885079ac3e56eca9a19",
       "reviewRef": "docs/harness/reviews/KIT-WORKFLOW-003C.md"
+    },
+    {
+      "id": "KIT-RELEASE-027",
+      "name": "v2.7 end-to-end dry run and release",
+      "priority": 10,
+      "verify": "bash tests/run.sh e2e",
+      "status": "PASS",
+      "notes": "From ERD-KIT-027 slice 8 (the release row; corrected 2026-12-20, review 4 R7); tag is human; Kept lean on David's decision, 2026-12-20: AC-18 dry run, CHANGELOG, version bump; F16 suite speed deferred. Fresh-context reviews: changes x2 (amendments 1-2), then ship (review 3, ten Lows open, none Medium or above). PASS 2026-12-21 on David's decision (\"record as pass\"); merged as #34 (merge 47f6dca, change 12a9be3); reviewed tree 0e7b04c recomputed from master; publish-verify --merged ok",
+      "passedAt": "2026-12-21",
+      "mergeSha": "47f6dca4a61c34398c16531d7d43c90dd3c88604",
+      "reviewRef": "docs/harness/reviews/KIT-RELEASE-027.md"
     }
   ],
   "description": "PASS entries, moved out of FEATURES.json (v2.7). Entries marked \"evidence\": \"pre-2.7\" were accepted before PASS needed passedAt, mergeSha and reviewRef."
